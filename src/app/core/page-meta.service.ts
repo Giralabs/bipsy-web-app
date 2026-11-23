@@ -2,9 +2,9 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
+import { SITE_URL } from './site-url';
 
-/** The public origin. Canonicals, og:url and structured data always point here, never at a preview. */
-export const SITE_URL = 'https://bipsy.es';
+export { SITE_URL };
 
 /**
  * What a page tells search engines and link previews about itself.
@@ -13,7 +13,7 @@ export const SITE_URL = 'https://bipsy.es';
  * values in `index.html`.
  */
 export interface PageSeo {
-  /** Tab title, shown as «{title} · Bipsy». Left out: the site title from `index.html`. */
+  /** Tab title, shown as «{title} | Bipsy». Left out: the site title from `index.html`. */
   title?: string;
   /** Title used as is, for pages whose title already carries the brand. Wins over [title]. */
   fullTitle?: string;
@@ -73,8 +73,34 @@ function attrOf(key: string): 'name' | 'property' {
   return key.startsWith('og:') ? 'property' : 'name';
 }
 
-/** Marks the JSON-LD scripts this service injected, so it only ever removes its own. */
+/**
+ * Marks the JSON-LD scripts this service owns, so it only ever removes its
+ * own. `api/negocio.ts` marks the ones it serves the same way.
+ */
 const JSON_LD_ATTR = 'data-page-jsonld';
+
+/**
+ * When a business page comes from `api/negocio.ts`, its head already carries
+ * that business's title and tags, and the site-wide ones from `index.html`
+ * travel in this block instead. Read from here, the next page (the home, after
+ * navigating inside the app) gets Bipsy's title back and not the business's.
+ */
+const SITE_DEFAULTS_ID = 'site-defaults';
+
+interface SiteDefaults {
+  title?: string;
+  tags?: Record<string, string | null>;
+}
+
+function readSiteDefaults(document: Document): SiteDefaults | null {
+  const raw = document.getElementById(SITE_DEFAULTS_ID)?.textContent;
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as SiteDefaults;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Título de la pestaña y `noindex` para las pantallas que no son contenido:
@@ -97,8 +123,11 @@ export class PageMetaService {
   // service, so injecting it back would be a dependency cycle.
   private readonly document = inject(DOCUMENT);
 
+  /** What a server-rendered business page set aside from `index.html`, if this is one. */
+  private readonly siteDefaults = readSiteDefaults(this.document);
+
   /** El de `index.html`, leído antes de que nadie lo toque. */
-  private readonly defaultTitle = this.title.getTitle();
+  private readonly defaultTitle = this.siteDefaults?.title ?? this.title.getTitle();
 
   /**
    * The site-wide tags from `index.html`, read before anyone touches them.
@@ -107,7 +136,11 @@ export class PageMetaService {
   private readonly defaultTags = new Map<string, string | null>(
     MANAGED_TAGS.map(key => [
       key,
-      key === 'og:url' ? null : this.meta.getTag(`${attrOf(key)}="${key}"`)?.content ?? null,
+      key === 'og:url'
+        ? null
+        : this.siteDefaults?.tags
+          ? this.siteDefaults.tags[key] ?? null
+          : this.meta.getTag(`${attrOf(key)}="${key}"`)?.content ?? null,
     ]),
   );
 
@@ -145,7 +178,7 @@ export class PageMetaService {
    */
   apply(seo: PageSeo): () => void {
     const ticket = ++this.owner;
-    const title = seo.fullTitle ?? (seo.title ? `${seo.title} · Bipsy` : this.defaultTitle);
+    const title = seo.fullTitle ?? (seo.title ? `${seo.title} | Bipsy` : this.defaultTitle);
     this.title.setTitle(title);
 
     if (seo.noindex) {

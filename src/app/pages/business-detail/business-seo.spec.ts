@@ -41,19 +41,46 @@ const schedule: ScheduleDayResponse[] = [
 type Json = Record<string, any>;
 
 describe('business-seo', () => {
-  it('titles the page «{name} en {city} · Pide cita en Bipsy»', () => {
-    expect(businessTitle(business())).toBe('Barbería Luna en Sevilla · Pide cita en Bipsy');
+  it('titles the page «{name} en {city} | Reserva tu cita online en Bipsy»', () => {
+    expect(businessTitle(business())).toBe('Barbería Luna en Sevilla | Reserva tu cita online en Bipsy');
     expect(businessTitle(business({ name: 'Barbería Sevilla Centro' })))
-      .toBe('Barbería Sevilla Centro · Pide cita en Bipsy');
+      .toBe('Barbería Sevilla Centro | Reserva tu cita online en Bipsy');
     expect(businessTitle(business({ city: undefined, province: undefined })))
-      .toBe('Barbería Luna · Pide cita en Bipsy');
+      .toBe('Barbería Luna | Reserva tu cita online en Bipsy');
+  });
+
+  it('adds the category when the name does not say it, and the stars only with reviews', () => {
+    expect(businessTitle(business({ name: 'Luna' })))
+      .toBe('Luna, barbería en Sevilla | Reserva tu cita online en Bipsy');
+    expect(businessTitle(business({ name: 'Luna', averageRating: 4.75, reviewCount: 23 })))
+      .toBe('Luna, barbería en Sevilla ★ 4,8 | Reserva tu cita online en Bipsy');
+    expect(businessTitle(business({ name: 'Luna', averageRating: 4, reviewCount: 0 }))).not.toContain('★');
+  });
+
+  it('shortens the title to fit a search result', () => {
+    const long = business({ name: 'Peluquería y Estética Avanzada Hermanos García', averageRating: 4.9, reviewCount: 8 });
+    const title = businessTitle(long);
+    expect(title.length).toBeLessThanOrEqual(65);
+    expect(title).toContain('Peluquería y Estética Avanzada Hermanos García');
+    expect(title).not.toContain('·');
   });
 
   it('only mentions the rating when there are real reviews', () => {
     expect(businessDescription(business())).not.toContain('reseña');
     expect(businessDescription(business({ averageRating: 4.75, reviewCount: 23 })))
-      .toContain('4,8 de 5 en 23 reseñas.');
+      .toContain('★ 4,8 de 5 con 23 reseñas.');
     expect(businessDescription(business({ averageRating: 4, reviewCount: 0 }))).not.toContain('de 5');
+  });
+
+  it('says where prices start, from the active services with a price', () => {
+    expect(businessDescription(business({ name: 'Luna' }), services))
+      .toBe('Reserva en Luna, barbería en Sevilla, en un minuto y sin llamar. Servicios desde 15 €. Elige día y hora y listo.');
+    expect(businessDescription(business(), [])).not.toContain('desde');
+  });
+
+  it('keeps the description within what a search result shows', () => {
+    const long = business({ name: 'Peluquería y Estética Avanzada Hermanos García', averageRating: 4.9, reviewCount: 8 });
+    expect(businessDescription(long, services).length).toBeLessThanOrEqual(160);
   });
 
   it('uses the most specific type for the category', () => {

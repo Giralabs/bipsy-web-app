@@ -22,7 +22,7 @@ export const HOME_SEO: PageSeo = {
 };
 
 export const SEARCH_SEO: PageSeo = {
-  fullTitle: 'Buscar barberías, peluquerías y estética cerca de ti · Bipsy',
+  fullTitle: 'Barberías, peluquerías y estética cerca de ti | Reserva en Bipsy',
   description:
     'Busca barberías, peluquerías, centros de estética, uñas y más negocios cerca de ti. ' +
     'Filtra por zona, día y hora o a domicilio, y pide cita online en Bipsy.',

@@ -23,7 +23,7 @@ export const appConfig: ApplicationConfig = {
       withNavigationErrorHandler(onNavigationError),
     ),
     provideHttpClient(withFetch()),
-    // Cada página con su título en la pestaña: «Mis citas · Bipsy». Es lo
+    // Cada página con su título en la pestaña: «Mis citas | Bipsy». Es lo
     // primero que anuncia el lector de pantalla al llegar.
     { provide: TitleStrategy, useClass: BipsyTitleStrategy },
     // Explorar se aparta al salir y vuelve tal cual al regresar (ver la clase).

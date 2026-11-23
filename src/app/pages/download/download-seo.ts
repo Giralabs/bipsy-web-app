@@ -9,7 +9,7 @@ export function downloadSeo(app: BipsyApp): PageSeo {
 
   if (app === 'business') {
     return {
-      title: 'Bipsy Business, la app para negocios',
+      fullTitle: 'Bipsy Business | La app de citas para barberías y peluquerías',
       path: '/descargar/negocio',
       description:
         `Descarga Bipsy Business ${where}: la app con la que barberías, peluquerías y ` +
@@ -17,7 +17,7 @@ export function downloadSeo(app: BipsyApp): PageSeo {
     };
   }
   return {
-    title: 'Descargar la app',
+    fullTitle: `Descarga gratis Bipsy ${where} | Pide cita sin llamar`,
     path: '/descargar',
     description:
       `Descarga gratis la app de Bipsy ${where} y pide cita en barberías, peluquerías ` +
