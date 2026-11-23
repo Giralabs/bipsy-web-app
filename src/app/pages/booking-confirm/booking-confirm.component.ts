@@ -12,7 +12,8 @@ import { BookingToConfirm, isAwaitingCustomer } from '../../models/confirm.model
 import { ButtonComponent } from '../../components/button/button.component';
 import { AddCardSheetComponent } from '../../components/add-card-sheet/add-card-sheet.component';
 import { DeadlineCountdownComponent } from '../../components/deadline-countdown/deadline-countdown.component';
-import { capitalize, euros, longDate, parseLocal, time } from '../../shared/dates';
+import { capitalize, longDate, parseLocal, time } from '../../shared/dates';
+import { bookingPriceLabel } from '../../shared/prices';
 
 /** Por qué la cita ya no espera respuesta, dicho para quien lo lee. */
 interface Resolved {
@@ -189,10 +190,9 @@ export class BookingConfirmComponent implements OnInit {
   get priceLabel(): string | null {
     // Misma regla que `bookingPrice`: `priceCents` manda y `price` queda por
     // compatibilidad. Escrita aquí porque aquella espera el tipo de la lista.
+    // Con rango (V137), «20–35 € · precio a confirmar» hasta que lo pone.
     const b = this.booking;
-    if (!b) return null;
-    if (typeof b.priceCents === 'number') return euros(b.priceCents / 100);
-    return typeof b.price === 'number' ? euros(b.price) : null;
+    return b ? bookingPriceLabel(b) : null;
   }
 
   get needsPolicy(): boolean {

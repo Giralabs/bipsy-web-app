@@ -18,6 +18,7 @@ import { BookingAddress, isAddressReady } from '../../models/booking-extras.mode
 import { ServiceArea, outOfServiceArea } from '../../models/address-picker.models';
 import { stripOneLine } from '../../repositories/booking-extras.repository';
 import { euros, longDate, parseLocal, time } from '../../shared/dates';
+import { centsPriceLabel } from '../../shared/prices';
 
 interface Closed {
   title: string;
@@ -167,7 +168,7 @@ export class WaitlistOfferComponent implements OnInit {
 
   get priceLabel(): string | null {
     const cents = this.offer?.priceCents;
-    return typeof cents === 'number' ? euros(cents / 100) : null;
+    return typeof cents === 'number' ? centsPriceLabel(cents, this.offer?.priceMaxCents) : null;
   }
 
   get needsPolicy(): boolean {

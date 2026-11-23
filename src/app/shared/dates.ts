@@ -82,6 +82,19 @@ export function euros(value: number): string {
   return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value);
 }
 
+/**
+ * Rango de un servicio de precio variable (V137): «20–35 €». El símbolo solo al
+ * final, como se dice, y cada extremo con decimales solo si los tiene.
+ */
+export function euroRange(min: number, max: number): string {
+  const cifra = (v: number) =>
+    new Intl.NumberFormat('es-ES', {
+      minimumFractionDigits: Number.isInteger(v) ? 0 : 2,
+      maximumFractionDigits: 2,
+    }).format(v);
+  return `${cifra(min)}–${cifra(max)} €`;
+}
+
 /** "45 min" o "1 h 15 min". */
 export function duration(minutes: number): string {
   if (minutes < 60) return `${minutes} min`;

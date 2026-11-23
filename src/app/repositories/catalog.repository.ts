@@ -133,15 +133,21 @@ export class CatalogRepository {
    * servidor devuelve los huecos de cualquier profesional y dice en
    * `availableWorkerIds` quién puede con cada uno.
    */
+  /**
+   * `excludeBookingId`: la cita que se está moviendo (V135), para que su propia
+   * hora salga libre. Con él la petición va CON sesión: el servidor solo lo
+   * atiende si la cita es de quien pregunta, y sin sesión lo ignoraría.
+   */
   async availability(
     serviceId: number,
     date: string,
     workerId?: number,
+    excludeBookingId?: number,
   ): Promise<AvailabilityResponse> {
     const res = await this.api.get<AvailabilityResponse>(
       `/services/${serviceId}/availability`,
-      { date, workerId },
-      false,
+      { date, workerId, excludeBookingId },
+      excludeBookingId !== undefined,
     );
     // El backend manda "HH:mm:ss"; en pantalla los segundos sobran y hacen
     // que dos horas iguales no se comparen iguales.

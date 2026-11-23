@@ -96,6 +96,21 @@
           </p>
         }
 
+        <!-- ══ Cambio de hora que pide el negocio (V135): lo único que espera
+             algo del cliente, así que va antes que todo lo demás. ══ -->
+        @if (booking.changeProposal && isFuture && booking.status !== 'CANCELED') {
+          <app-change-proposal
+            [proposal]="booking.changeProposal"
+            [currentStart]="booking.startDateTime"
+            [currentWorkerName]="booking.workerName"
+            [accepting]="acceptingChange"
+            [rejecting]="rejectingChange"
+            (accept)="acceptChange()"
+            (reject)="rejectChange()"
+            (pick)="reschedule()"
+          ></app-change-proposal>
+        }
+
         <!-- ══ Acciones, en el orden de `_Actions` ══ -->
         <div class="m__actions">
           @if (actionError) {

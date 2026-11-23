@@ -131,6 +131,8 @@
                 Cambiar la cita ahora cuesta <strong>{{ feeAmount }}</strong>: quedan menos de
                 {{ fee!.windowHours }} h y el negocio cobra el {{ fee!.feePercent }} % del servicio.
                 Se cargará en tu tarjeta guardada.
+              } @else if (requestedByBusiness) {
+                Te lo ha pedido el negocio: cambiarla no te cuesta nada.
               } @else {
                 Cambiar la cita ahora no tiene ningún coste.
               }

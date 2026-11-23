@@ -189,6 +189,31 @@ export interface ServiceResponse {
   serviceMode?: 'AT_BUSINESS' | 'AT_CUSTOMER' | 'BOTH';
   /** Recargo por ir a casa del cliente, en céntimos. Viene a 0 si no se desplaza. */
   homeSurchargeCents?: number;
+  /**
+   * Precio variable (V137): con `VARIABLE`, `price` es el mínimo y `priceMax`
+   * el máximo. Un servidor anterior no manda nada y todo es precio fijo.
+   */
+  priceType?: 'FIXED' | 'VARIABLE';
+  priceMax?: number | null;
+  variablePriceMoment?: VariablePriceMoment | null;
+}
+
+export type VariablePriceMoment = 'ON_ACCEPT' | 'ON_ARRIVAL';
+
+/** El máximo de un servicio de precio variable, o null si es fijo. */
+export function servicePriceMax(service: ServiceResponse): number | null {
+  return service.priceType === 'VARIABLE' && typeof service.priceMax === 'number'
+    ? service.priceMax
+    : null;
+}
+
+/** El rango de una cita de precio variable (V137), tal como lo congeló. */
+export interface VariablePriceView {
+  minCents: number;
+  maxCents: number;
+  /** El negocio todavía no ha puesto el precio final. */
+  pending: boolean;
+  moment?: VariablePriceMoment | null;
 }
 
 // ----- WORKERS --------------------
@@ -303,6 +328,8 @@ export interface BookingResponse {
   endDateTime: string;
   price?: number;
   priceCents?: number | null;
+  /** El rango si es de precio variable (V137). Con `pending`, `priceCents` es el mínimo. */
+  variablePrice?: VariablePriceView | null;
   status: BookingStatus;
   notes?: string;
   cancelReason?: string;
@@ -318,6 +345,25 @@ export interface BookingResponse {
   address?: BookingResponseAddress | null;
   /** Quien se presenta, si no es el titular. Null = viene quien reservó. */
   attendeeName?: string | null;
+  /** El cambio de hora que pide el negocio y espera respuesta, o null (V135). */
+  changeProposal?: ChangeProposalView | null;
+}
+
+/**
+ * Un cambio de hora que pide el negocio (V135). La cita NO cambia hasta que el
+ * cliente contesta; si no contesta antes de `expiresAt`, se queda como está.
+ */
+export interface ChangeProposalView {
+  /** NEW_TIME: una hora concreta. PICK_NEW_TIME: que la elija el cliente. */
+  kind: 'NEW_TIME' | 'PICK_NEW_TIME';
+  /** ISO local sin zona. Null en PICK_NEW_TIME. */
+  proposedStart?: string | null;
+  proposedEnd?: string | null;
+  proposedWorkerId?: number | null;
+  proposedWorkerName?: string | null;
+  /** Instant con Z. */
+  expiresAt: string;
+  message?: string | null;
 }
 
 /** `AddressDto` tal como viaja en la cita. `oneLine` lo compone el servidor. */
@@ -380,6 +426,7 @@ export function bookingPrice(booking: BookingResponse): number | null {
   if (typeof booking.priceCents === 'number') return booking.priceCents / 100;
   return typeof booking.price === 'number' ? booking.price : null;
 }
+
 
 /** Una cita está viva mientras no se haya cancelado ni marcado como no-show. */
 export function isBookingActive(booking: BookingResponse): boolean {
@@ -577,7 +624,8 @@ export interface PrivacySettings {
 /** Lado de la conversación. Nunca se compara contra el rol del usuario. */
 export type ChatSide = 'CUSTOMER' | 'BUSINESS' | 'SYSTEM';
 
-export type ChatMessageKind = 'TEXT' | 'IMAGE' | 'FILE' | 'SYSTEM';
+/** SERVICE y BOOKING_PROPOSAL los manda el negocio desde el hilo (V136). */
+export type ChatMessageKind = 'TEXT' | 'IMAGE' | 'FILE' | 'SYSTEM' | 'SERVICE' | 'BOOKING_PROPOSAL';
 
 /**
  * Archivo de un mensaje.
@@ -600,6 +648,20 @@ export interface BookingContextView {
   serviceName: string;
   startDateTime: string;
   status: string;
+  /** Hasta cuándo puede aceptarla, si espera al cliente (V136). Instant con Z. */
+  confirmExpiresAt?: string | null;
+}
+
+/** El servicio que recomienda el negocio en el hilo (V136). */
+export interface ServiceContextView {
+  id: number;
+  name: string;
+  priceCents?: number | null;
+  /** Máximo si es de precio variable (V137); `priceCents` es entonces el mínimo. */
+  priceMaxCents?: number | null;
+  durationMinutes?: number | null;
+  imageUrl?: string | null;
+  active: boolean;
 }
 
 export interface ChatMessageResponse {
@@ -617,6 +679,8 @@ export interface ChatMessageResponse {
   senderImageUrl?: string;
   attachment?: ChatAttachmentView;
   booking?: BookingContextView;
+  /** El servicio recomendado, en un mensaje SERVICE (V136). */
+  service?: ServiceContextView | null;
   clientMessageId?: string;
   createdAt: string;
   /** Solo local: burbuja optimista que aún no ha confirmado el servidor. */
@@ -766,6 +830,8 @@ export interface WaitlistOffer {
   /** Instante en UTC. Nunca pasa de la hora de la cita. */
   expiresAt: string;
   priceCents?: number;
+  /** Máximo si el servicio es de precio variable (V137). */
+  priceMaxCents?: number | null;
   /** Si hay que aceptar la política de cancelación para quedarse el hueco. */
   requiresPolicyConsent: boolean;
   policyText?: string;
@@ -881,6 +947,8 @@ export interface GuestBookingResponse {
   startDateTime: string;
   endDateTime: string;
   priceCents: number;
+  /** El rango si es de precio variable (V137). Con `pending`, `priceCents` es el mínimo. */
+  variablePrice?: VariablePriceView | null;
   servicePlace?: string;
   address?: string;
   cancelReason?: string;
@@ -890,4 +958,6 @@ export interface GuestBookingResponse {
   policyText?: string;
   /** Lo cobrado por cancelar tarde, en centimos. 0 casi siempre. */
   feeChargedCents: number;
+  /** El cambio de hora que le pide el negocio, o null (V135). */
+  changeProposal?: ChangeProposalView | null;
 }

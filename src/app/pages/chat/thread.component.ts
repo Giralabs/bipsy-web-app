@@ -22,16 +22,19 @@ import { ToastService } from '../../core/toast.service';
 import { BusinessSafetyService } from '../../core/business-safety.service';
 import { ReportSheetComponent } from '../../components/report-sheet/report-sheet.component';
 import {
+  BookingContextView,
   ChatHandler,
   ChatMessageResponse,
   ConversationResponse,
+  ServiceContextView,
   currentChatHandler,
 } from '../../models/bipsy.models';
 import { ButtonComponent } from '../../components/button/button.component';
 import { AvatarComponent } from '../../components/avatar/avatar.component';
 import { parseLocal } from '../../shared/dates';
 import { shrinkImage } from '../../shared/image-resize';
-import { businessPath } from '../../shared/slug';
+import { businessBookingPath, businessPath } from '../../shared/slug';
+import { duration, euros } from '../../shared/dates';
 import { ChatConversationListComponent } from './conversation-list.component';
 import { ChatViewerComponent } from './chat-viewer.component';
 import {
@@ -46,6 +49,7 @@ import {
   isPdf,
   newClientMessageId,
 } from './chat-format';
+import { centsPriceLabel } from '../../shared/prices';
 
 /** Mensajes por página. El mismo `_pageSize` que la app. */
 const PAGE_SIZE = 30;
@@ -792,6 +796,38 @@ export class ChatThreadComponent implements OnInit, OnDestroy, AfterViewChecked 
     } else {
       void this.router.navigate(['/mensajes']);
     }
+  }
+
+  // ----- LO QUE MANDA EL NEGOCIO (V136) --------------------
+
+  /** «25,00 € · 30 min». */
+  serviceDetail(service: ServiceContextView): string {
+    const parts: string[] = [];
+    if (service.priceCents != null) {
+      parts.push(centsPriceLabel(service.priceCents, service.priceMaxCents));
+    }
+    if (service.durationMinutes != null) parts.push(duration(service.durationMinutes));
+    return parts.join(' · ');
+  }
+
+  /** Abre la reserva de ese negocio con el servicio ya elegido. */
+  bookService(serviceId: number): void {
+    if (!this.conversation) return;
+    void this.router.navigate(
+      businessBookingPath({ id: this.conversation.businessId, name: this.conversation.otherPartyName }),
+      { queryParams: { serviceId } },
+    );
+  }
+
+  /** La cita espera al cliente y todavía está a tiempo. */
+  awaitsCustomer(booking: BookingContextView): boolean {
+    if (booking.status !== 'AWAITING_CUSTOMER') return false;
+    return !booking.confirmExpiresAt || new Date(booking.confirmExpiresAt).getTime() > Date.now();
+  }
+
+  /** La pantalla donde se acepta una cita que pone el negocio. */
+  seeProposal(bookingId: number): void {
+    void this.router.navigate(['/citas', bookingId, 'confirmar']);
   }
 
   openBusiness(): void {

@@ -4,6 +4,7 @@ import {
   ScheduleDayResponse,
   ServiceResponse,
   primaryCategory,
+  servicePriceMax,
 } from '../../models/bipsy.models';
 import { businessSocialLinks } from '../../models/business-social.models';
 import { fixImageUrl } from '../../shared/image-url';
@@ -165,9 +166,20 @@ function offers(services: ServiceResponse[]): object[] {
         description: service.description?.trim() || undefined,
       },
       // No price rather than «0 €»: a 0 from the API does not say «free».
-      ...(service.price > 0
-        ? { price: service.price.toFixed(2), priceCurrency: 'EUR' }
-        : {}),
+      // A variable price (V137) is a range, not a price: as a plain `price`
+      // the minimum would read as what it costs.
+      ...(servicePriceMax(service) !== null
+        ? {
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: service.price.toFixed(2),
+              maxPrice: servicePriceMax(service)!.toFixed(2),
+              priceCurrency: 'EUR',
+            },
+          }
+        : service.price > 0
+          ? { price: service.price.toFixed(2), priceCurrency: 'EUR' }
+          : {}),
     }));
 }
 

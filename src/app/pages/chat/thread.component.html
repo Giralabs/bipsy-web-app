@@ -145,6 +145,24 @@
                       </span>
                     </p>
                   }
+                  <!-- Lo que manda el negocio desde el hilo (V136): un servicio
+                       recomendado, con «Reservar», o una cita propuesta, con
+                       «Ver y aceptar» mientras siga a tiempo. -->
+                  @if (m.service) {
+                    <p class="booking">
+                      <span class="material-symbols-rounded" aria-hidden="true">content_cut</span>
+                      <span class="booking__text">
+                        <strong>{{ m.service.name }}</strong>
+                        <small>{{ serviceDetail(m.service) }}</small>
+                      </span>
+                    </p>
+                    @if (m.kind === 'SERVICE' && m.service.active && !isMine(m)) {
+                      <button type="button" class="bubble__action" (click)="bookService(m.service.id)">Reservar</button>
+                    }
+                  }
+                  @if (m.kind === 'BOOKING_PROPOSAL' && m.booking && awaitsCustomer(m.booking) && !isMine(m)) {
+                    <button type="button" class="bubble__action" (click)="seeProposal(m.booking.id)">Ver y aceptar</button>
+                  }
 
                   <!-- El pie va DENTRO del párrafo: un hueco del ancho del pie al
                        final del texto y el pie posicionado encima. Así cae a la
@@ -273,7 +291,7 @@
       } @else {
         <p class="closed">
           <span class="material-symbols-rounded" aria-hidden="true">lock</span>
-          <span>Esta conversación está cerrada. Reserva otra vez para volver a escribir al negocio.</span>
+          <span>Ahora mismo no puedes escribir a este negocio.</span>
         </p>
       }
     }

@@ -64,3 +64,12 @@
   font-size: 0.8125rem;
   line-height: 1.55;
 }
+
+/* Elegir la hora nueva que pidió el negocio (V135). */
+.gb__pick { margin: 0 0 24px; text-align: left; }
+.gb__pick-title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-text);
+}

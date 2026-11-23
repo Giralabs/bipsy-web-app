@@ -56,6 +56,16 @@ export class BookingRepository {
     return this.api.put<BookingResponse>(`/bookings/${id}/reschedule`, req);
   }
 
+  /** Acepta la hora que propone el negocio (V135): la cita se mueve, sin cargo. */
+  acceptChange(id: number): Promise<BookingResponse> {
+    return this.api.put<BookingResponse>(`/bookings/${id}/change-proposal/accept`, {});
+  }
+
+  /** No le viene bien la hora propuesta: la cita se queda a su hora. */
+  rejectChange(id: number): Promise<BookingResponse> {
+    return this.api.put<BookingResponse>(`/bookings/${id}/change-proposal/reject`, {});
+  }
+
   /** Lo que costaría cancelar ahora mismo. Se consulta ANTES de preguntar. */
   cancellationFee(id: number): Promise<CancellationFee> {
     return this.api.get<CancellationFee>(`/bookings/${id}/cancellation-fee`);

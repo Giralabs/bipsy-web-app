@@ -33,6 +33,7 @@ import { ReportSheetComponent } from '../../components/report-sheet/report-sheet
 import { BlockedBannerComponent } from '../../components/blocked-banner/blocked-banner.component';
 import { SocialLink, businessSocialLinks } from '../../models/business-social.models';
 import { duration, euros, parseLocal } from '../../shared/dates';
+import { servicePriceLabel } from '../../shared/prices';
 import { fixImageUrl } from '../../shared/image-url';
 import { categoryIcon } from '../../shared/category-icons';
 import { PageMetaService } from '../../core/page-meta.service';
@@ -538,7 +539,7 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
   }
 
   price(service: ServiceResponse): string {
-    return euros(service.price);
+    return servicePriceLabel(service);
   }
 
   durationLabel(service: ServiceResponse): string {

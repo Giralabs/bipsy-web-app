@@ -43,6 +43,7 @@ import { PayBookingSheetComponent } from '../../components/pay-booking-sheet/pay
 import { BookingQuote, cents, quoteIsHeld, quoteUsable } from '../../models/payments-extras.models';
 import {
   duration,
+  euroRange,
   euros,
   isoDate,
   isoLocalDateTime,
@@ -53,7 +54,8 @@ import {
 import { businessIdFromParam, businessPath } from '../../shared/slug';
 import { fixImageUrl } from '../../shared/image-url';
 import { categoryIcon } from '../../shared/category-icons';
-import { primaryCategory } from '../../models/bipsy.models';
+import { primaryCategory, servicePriceMax } from '../../models/bipsy.models';
+import { servicePriceLabel } from '../../shared/prices';
 import { BookingPlaceStepComponent } from './booking-place-step.component';
 import { AttendeeSheetComponent } from './attendee-sheet.component';
 
@@ -623,6 +625,28 @@ export class BookingFlowComponent implements OnInit {
     return this.service ? priceFor(this.service, this.placeForBooking) : 0;
   }
 
+  /** El máximo con el desplazamiento sumado, o null si el precio es fijo (V137). */
+  get totalPriceMax(): number | null {
+    const max = this.service ? servicePriceMax(this.service) : null;
+    if (max === null || !this.service) return null;
+    return max + (priceFor(this.service, this.placeForBooking) - this.service.price);
+  }
+
+  /** «Precio» del resumen: el total o, con precio variable, el rango. */
+  get totalPriceLabel(): string {
+    const max = this.totalPriceMax;
+    return max === null ? euros(this.totalPrice) : euroRange(this.totalPrice, max);
+  }
+
+  /** Cuándo pone el negocio el precio final y su tope. Null con precio fijo. */
+  get variablePriceNote(): string | null {
+    const max = this.totalPriceMax;
+    if (max === null) return null;
+    return this.service?.variablePriceMoment === 'ON_ACCEPT'
+      ? `Precio variable: el negocio te dirá el precio final al aceptar tu cita, y nunca pasará de ${euros(max)}.`
+      : `Precio variable: el precio final se decide en el salón cuando llegues, y nunca pasará de ${euros(max)}.`;
+  }
+
   get whereLabel(): string {
     return this.placeForBooking === 'AT_CUSTOMER'
       ? (addressOneLine(this.address) || 'A domicilio')
@@ -938,7 +962,7 @@ export class BookingFlowComponent implements OnInit {
   }
 
   price(service: BookableService): string {
-    return euros(service.price);
+    return servicePriceLabel(service);
   }
 
   durationLabel(service: BookableService): string {

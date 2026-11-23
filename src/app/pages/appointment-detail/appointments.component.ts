@@ -5,7 +5,8 @@ import { Router, RouterLink } from '@angular/router';
 import { ApiError } from '../../core/api-error';
 import { SessionService } from '../../core/session.service';
 import { BipsyService } from '../../services/bipsy.service';
-import { BookingResponse, bookingPrice, isBookingActive } from '../../models/bipsy.models';
+import { BookingResponse, isBookingActive } from '../../models/bipsy.models';
+import { bookingPriceLabel } from '../../shared/prices';
 import { isAwaitingCustomer } from '../../models/confirm.models';
 import { ButtonComponent } from '../../components/button/button.component';
 import { SegmentedComponent } from '../../components/segmented/segmented.component';
@@ -214,8 +215,7 @@ export class AppointmentsComponent implements OnInit {
   }
 
   get nextPrice(): string | null {
-    const price = this.next ? bookingPrice(this.next) : null;
-    return price === null ? null : euros(price);
+    return this.next ? bookingPriceLabel(this.next) : null;
   }
 
   // ----- ACCIONES --------------------
