@@ -6,7 +6,12 @@ import { GuestBookingRepository } from '../../repositories/guest-booking.reposit
 import { DialogService } from '../../core/dialog.service';
 import { GuestBookingResponse } from '../../models/bipsy.models';
 import { ButtonComponent } from '../../components/button/button.component';
-import { euros, longDate } from '../../shared/dates';
+import { ChangeProposalComponent } from '../../components/change-proposal/change-proposal.component';
+import { MonthCalendarComponent } from '../../components/booking-steps/month-calendar.component';
+import { SlotGridComponent } from '../../components/booking-steps/slot-grid.component';
+import { AvailabilitySlot } from '../../models/bipsy.models';
+import { euros, isoDate, isoLocalDateTime, longDate } from '../../shared/dates';
+import { bookingPriceLabel } from '../../shared/prices';
 
 /**
  * La cita de quien ha reservado SIN cuenta, por el token de su enlace.
@@ -32,7 +37,7 @@ import { euros, longDate } from '../../shared/dates';
 @Component({
   selector: 'app-guest-booking',
   standalone: true,
-  imports: [CommonModule, ButtonComponent],
+  imports: [CommonModule, ButtonComponent, ChangeProposalComponent, MonthCalendarComponent, SlotGridComponent],
   templateUrl: './guest-booking.component.html',
   styleUrl: './guest-booking.component.css',
 })
@@ -148,6 +153,133 @@ export class GuestBookingComponent implements OnInit {
   }
 
   get priceLabel(): string {
-    return this.booking ? euros(this.booking.priceCents / 100) : '';
+    // Con rango (V137), «20–35 € · precio a confirmar» hasta que lo pone. Y si
+    // no llega precio, nada: antes se pintaba «NaN €».
+    return this.booking ? (bookingPriceLabel(this.booking) ?? '') : '';
   }
+
+  // ----- CAMBIO DE HORA QUE PIDE EL NEGOCIO (V135) --------------------
+  //
+  // El invitado no tiene «Mis citas» ni pantalla de cambiar la hora: contesta
+  // aquí, y si le piden que elija, elige aquí también, con los huecos de SU
+  // servicio y SU profesional (`/citas/{token}/huecos`).
+
+  acceptingChange = false;
+  rejectingChange = false;
+  /** Lo que acaba de contestar en esta pantalla: cambia lo que se le cuenta. */
+  answered: 'accepted' | 'rejected' | 'picked' | null = null;
+
+  /** Eligiendo hora, cuando se lo han pedido. */
+  picking = false;
+  pickDay?: Date;
+  pickTime?: string;
+  slots: AvailabilitySlot[] = [];
+  slotsLoading = false;
+  slotsError: string | null = null;
+  pickSaving = false;
+  private slotsSeq = 0;
+
+  /** Desde mañana: el servidor no deja mover a menos de 24 h. */
+  readonly firstPickDay = addDays(startOfToday(), 1);
+  readonly lastPickDay = addDays(startOfToday(), 90);
+
+  get showProposal(): boolean {
+    const b = this.booking;
+    return !!b?.changeProposal && !b.past && !this.canceled;
+  }
+
+  async acceptChange(): Promise<void> {
+    if (this.acceptingChange) return;
+    this.acceptingChange = true;
+    this.error = null;
+    try {
+      this.booking = await this.guest.acceptChange(this.token);
+      this.answered = 'accepted';
+    } catch (raw) {
+      this.error = ApiError.from(raw).message;
+    } finally {
+      this.acceptingChange = false;
+    }
+  }
+
+  async rejectChange(): Promise<void> {
+    if (this.rejectingChange) return;
+    this.rejectingChange = true;
+    this.error = null;
+    try {
+      this.booking = await this.guest.rejectChange(this.token);
+      this.answered = 'rejected';
+      this.picking = false;
+    } catch (raw) {
+      this.error = ApiError.from(raw).message;
+    } finally {
+      this.rejectingChange = false;
+    }
+  }
+
+  startPicking(): void {
+    this.picking = true;
+    this.error = null;
+    this.pickDay = new Date(this.firstPickDay);
+    void this.loadSlots();
+  }
+
+  choosePickDay(day: Date): void {
+    this.pickDay = day;
+    this.pickTime = undefined;
+    void this.loadSlots();
+  }
+
+  choosePickSlot(slot: AvailabilitySlot): void {
+    this.pickTime = slot.start;
+  }
+
+  async loadSlots(): Promise<void> {
+    if (!this.pickDay) return;
+    const seq = ++this.slotsSeq;
+    this.slotsLoading = true;
+    this.slotsError = null;
+    this.slots = [];
+    try {
+      const res = await this.guest.slots(this.token, isoDate(this.pickDay));
+      if (seq !== this.slotsSeq) return;
+      this.slots = res.slots ?? [];
+    } catch (raw) {
+      if (seq !== this.slotsSeq) return;
+      this.slotsError = ApiError.from(raw).message;
+    } finally {
+      if (seq === this.slotsSeq) this.slotsLoading = false;
+    }
+  }
+
+  async confirmPick(): Promise<void> {
+    if (!this.pickDay || !this.pickTime || this.pickSaving) return;
+    this.pickSaving = true;
+    this.error = null;
+    try {
+      this.booking = await this.guest.pick(this.token, isoLocalDateTime(this.pickDay, this.pickTime));
+      this.answered = 'picked';
+      this.picking = false;
+    } catch (raw) {
+      this.error = ApiError.from(raw).message;
+    } finally {
+      this.pickSaving = false;
+    }
+  }
+
+  get pickLabel(): string {
+    return this.pickDay && this.pickTime ? `Cambiar al ${longDate(this.pickDay)} · ${this.pickTime}` : 'Elige una hora';
+  }
+}
+
+function startOfToday(): Date {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function addDays(d: Date, days: number): Date {
+  const r = new Date(d);
+  r.setDate(r.getDate() + days);
+  return r;
 }

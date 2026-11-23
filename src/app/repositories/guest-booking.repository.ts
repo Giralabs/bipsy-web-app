@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiService } from '../core/api.service';
-import { GuestBookingResponse } from '../models/bipsy.models';
+import { AvailabilityResponse, GuestBookingResponse } from '../models/bipsy.models';
 
 /**
  * La cita que el NEGOCIO le dio a alguien sin cuenta, por el token de su correo.
@@ -34,5 +34,38 @@ export class GuestBookingRepository {
   cancel(token: string): Promise<GuestBookingResponse> {
     return this.api.post<GuestBookingResponse>(
       `/citas/${encodeURIComponent(token)}/cancelar`, {}, false);
+  }
+
+  // ----- CAMBIO DE HORA QUE PIDE EL NEGOCIO (V135) --------------------
+  // POST por lo mismo que cancelar: el correo lleva a esta página y la acción
+  // sale de un botón, que el buzón no pulsa solo.
+
+  /** Acepta la hora que le propone el negocio. */
+  acceptChange(token: string): Promise<GuestBookingResponse> {
+    return this.api.post<GuestBookingResponse>(
+      `/citas/${encodeURIComponent(token)}/cambio/aceptar`, {}, false);
+  }
+
+  /** No le viene bien: la cita se queda a su hora. */
+  rejectChange(token: string): Promise<GuestBookingResponse> {
+    return this.api.post<GuestBookingResponse>(
+      `/citas/${encodeURIComponent(token)}/cambio/rechazar`, {}, false);
+  }
+
+  /** Elige la hora nueva que le pidieron que eligiera. `startDateTime` en ISO local. */
+  pick(token: string, startDateTime: string): Promise<GuestBookingResponse> {
+    return this.api.post<GuestBookingResponse>(
+      `/citas/${encodeURIComponent(token)}/cambio/elegir`, { startDateTime }, false);
+  }
+
+  /** Los huecos que puede elegir: los de su servicio y su profesional. */
+  async slots(token: string, date: string): Promise<AvailabilityResponse> {
+    const res = await this.api.get<AvailabilityResponse>(
+      `/citas/${encodeURIComponent(token)}/huecos`, { date }, false);
+    // Como en el catálogo: el backend manda "HH:mm:ss" y en pantalla sobran.
+    return {
+      ...res,
+      slots: (res.slots ?? []).map(s => ({ ...s, start: s.start.slice(0, 5), end: s.end.slice(0, 5) })),
+    };
   }
 }

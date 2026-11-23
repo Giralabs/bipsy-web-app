@@ -69,6 +69,57 @@
           <p class="gb__lead">Te esperan en {{ booking.businessName }}.</p>
         }
 
+        @if (answered === 'accepted' || answered === 'picked') {
+          <p class="gb__fee" role="status">Hecho: tu cita ha cambiado de hora. Abajo tienes la nueva.</p>
+        } @else if (answered === 'rejected') {
+          <p class="gb__fee" role="status">
+            Se lo hemos dicho a {{ booking.businessName }}. Tu cita se queda como estaba.
+          </p>
+        }
+
+        @if (showProposal && !picking) {
+          <app-change-proposal
+            [proposal]="booking.changeProposal!"
+            [currentStart]="booking.startDateTime"
+            [currentWorkerName]="booking.workerName"
+            [accepting]="acceptingChange"
+            [rejecting]="rejectingChange"
+            (accept)="acceptChange()"
+            (reject)="rejectChange()"
+            (pick)="startPicking()"
+          ></app-change-proposal>
+        }
+
+        @if (showProposal && picking) {
+          <!-- Elegir la hora nueva, con los huecos de su servicio y su profesional. -->
+          <div class="gb__pick">
+            <h2 class="gb__pick-title">Elige tu nueva hora</h2>
+            <app-month-calendar
+              [first]="firstPickDay"
+              [last]="lastPickDay"
+              [selected]="pickDay"
+              (selectedChange)="choosePickDay($event)"
+            ></app-month-calendar>
+            <app-slot-grid
+              [slots]="slots"
+              [selected]="pickTime"
+              [loading]="slotsLoading"
+              [error]="slotsError"
+              (pick)="choosePickSlot($event)"
+              (retry)="loadSlots()"
+            ></app-slot-grid>
+            <div class="flow__actions">
+              <app-button variant="primary" size="large" [fullWidth]="true"
+                          [loading]="pickSaving" [disabled]="!pickTime" (onClick)="confirmPick()">
+                {{ pickLabel }}
+              </app-button>
+              <app-button variant="text" [fullWidth]="true" [disabled]="pickSaving" (onClick)="picking = false">
+                Volver
+              </app-button>
+            </div>
+          </div>
+        }
+
         <div class="form-group">
           <div class="form-group__box gb__card">
             <div class="gb__row"><span>Servicio</span><strong>{{ booking.serviceName }}</strong></div>

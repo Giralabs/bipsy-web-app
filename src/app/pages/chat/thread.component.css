@@ -561,3 +561,20 @@
   .composer { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
   .closed { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* El botón bajo un servicio recomendado o una cita propuesta (V136). */
+.bubble__action {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--clr-mint);
+  color: var(--clr-mint-text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.bubble__action:focus-visible { outline: 2px solid var(--clr-text); outline-offset: 2px; }

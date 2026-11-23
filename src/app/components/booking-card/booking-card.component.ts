@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { BookingResponse, bookingPrice } from '../../models/bipsy.models';
+import { BookingResponse } from '../../models/bipsy.models';
+import { bookingPriceLabel } from '../../shared/prices';
 import { isAwaitingCustomer } from '../../models/confirm.models';
 import { BookingStatusPillComponent } from '../status-pill/booking-status-pill.component';
-import { capitalize, euros, parseLocal, relativeDate, time } from '../../shared/dates';
+import { capitalize, parseLocal, relativeDate, time } from '../../shared/dates';
 import { fixImageUrl } from '../../shared/image-url';
 
 const WEEKDAY = new Intl.DateTimeFormat('es-ES', { weekday: 'short' });
@@ -81,8 +82,7 @@ export class BookingCardComponent {
   }
 
   get priceLabel(): string | null {
-    const price = bookingPrice(this.booking);
-    return price === null ? null : euros(price);
+    return bookingPriceLabel(this.booking);
   }
 
   get isOff(): boolean {

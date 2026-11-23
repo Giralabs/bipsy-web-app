@@ -97,9 +97,13 @@ export class RescheduleComponent implements OnInit {
       return;
     }
 
+    // Si el cambio lo ha pedido el negocio (V135) no se cobra nada, y
+    // preguntar la tarifa daría la de CANCELAR, que sí se cobra.
     const [business, fee] = await Promise.allSettled([
       this.catalog.business(this.booking.businessId),
-      this.bookings.cancellationFee(this.booking.id),
+      this.requestedByBusiness
+        ? Promise.resolve(null)
+        : this.bookings.cancellationFee(this.booking.id),
     ]);
     if (business.status === 'fulfilled') {
       this.business = business.value;
@@ -108,7 +112,7 @@ export class RescheduleComponent implements OnInit {
     // Sin día elegido queda elegido hoy, como al reservar: un calendario con
     // hoy resaltado y el botón apagado decía dos cosas a la vez.
     this.day = new Date(this.firstDay);
-    if (fee.status === 'fulfilled') {
+    if (fee.status === 'fulfilled' && fee.value) {
       this.fee = fee.value;
     }
     this.feeLoading = false;
@@ -172,6 +176,9 @@ export class RescheduleComponent implements OnInit {
         this.booking.serviceId,
         isoDate(this.day),
         this.booking.workerId,
+        // Su propia hora tiene que salir libre (V135): si no, moverla media
+        // hora sería imposible.
+        this.booking.id,
       );
       if (seq !== this.slotsSeq) return;
       this.slots = res.slots ?? [];
@@ -213,7 +220,7 @@ export class RescheduleComponent implements OnInit {
    * carga podía dar por gratis un cambio que el servidor sí cobraba.
    */
   async refreshFee(): Promise<void> {
-    if (!this.booking) return;
+    if (!this.booking || this.requestedByBusiness) return;
     this.feeLoading = true;
     try {
       this.fee = await this.bookings.cancellationFee(this.booking.id);
@@ -231,7 +238,12 @@ export class RescheduleComponent implements OnInit {
   // ----- CONFIRMAR --------------------
 
   get willCharge(): boolean {
-    return !!this.fee?.willCharge;
+    return !this.requestedByBusiness && !!this.fee?.willCharge;
+  }
+
+  /** El negocio le ha pedido que elija otra hora (V135): cambiarla no cuesta nada. */
+  get requestedByBusiness(): boolean {
+    return this.booking?.changeProposal?.kind === 'PICK_NEW_TIME';
   }
 
   get feeAmount(): string {

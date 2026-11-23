@@ -12,13 +12,14 @@ import {
   BusinessResponse,
   CancellationFee,
   ReviewResponse,
-  bookingPrice,
   businessLocationDisplay,
   isBookingActive,
 } from '../../models/bipsy.models';
+import { ChangeProposalComponent } from '../../components/change-proposal/change-proposal.component';
 import { ButtonComponent } from '../../components/button/button.component';
 import { BookingStatusPillComponent } from '../../components/status-pill/booking-status-pill.component';
 import { capitalize, duration, euros, longDate, parseLocal, time } from '../../shared/dates';
+import { bookingPriceLabel } from '../../shared/prices';
 import { bookingCountdown } from '../../shared/booking-countdown';
 import { businessBookingPath, businessPath } from '../../shared/slug';
 import { DialogService } from '../../core/dialog.service';
@@ -57,6 +58,7 @@ const WEEKDAY_DAY = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'nu
     CommonModule,
     FormsModule,
     ButtonComponent,
+    ChangeProposalComponent,
     BookingStatusPillComponent,
     PayBookingSheetComponent,
     BookingChargeSheetComponent,
@@ -378,8 +380,7 @@ export class BookingDetailComponent implements OnInit {
   }
 
   get priceLabel(): string | null {
-    const price = this.booking ? bookingPrice(this.booking) : null;
-    return price === null ? null : euros(price);
+    return this.booking ? bookingPriceLabel(this.booking) : null;
   }
 
   /** "Faltan 3 días" para las futuras; nada para el resto. */
@@ -463,6 +464,39 @@ export class BookingDetailComponent implements OnInit {
 
   reschedule(): void {
     this.router.navigate(['/citas', this.booking!.id, 'cambiar']);
+  }
+
+  // ----- CAMBIO DE HORA QUE PIDE EL NEGOCIO (V135) --------------------
+
+  acceptingChange = false;
+  rejectingChange = false;
+
+  /** Acepta la hora propuesta: la cita se mueve, sin cargo. */
+  async acceptChange(): Promise<void> {
+    if (!this.booking || this.acceptingChange) return;
+    this.acceptingChange = true;
+    this.actionError = null;
+    try {
+      this.booking = await this.bookings.acceptChange(this.booking.id);
+    } catch (raw) {
+      this.actionError = ApiError.from(raw).message;
+    } finally {
+      this.acceptingChange = false;
+    }
+  }
+
+  /** Se queda con su hora: no cambia nada y se le dice al negocio. */
+  async rejectChange(): Promise<void> {
+    if (!this.booking || this.rejectingChange) return;
+    this.rejectingChange = true;
+    this.actionError = null;
+    try {
+      this.booking = await this.bookings.rejectChange(this.booking.id);
+    } catch (raw) {
+      this.actionError = ApiError.from(raw).message;
+    } finally {
+      this.rejectingChange = false;
+    }
   }
 
   openBusiness(): void {

@@ -94,6 +94,10 @@ const TERMS: LegalDocument = {
       paragraphs: [
         'Al confirmar una reserva se genera un compromiso con el negocio. Cada negocio fija su propia ' +
           'política de cancelación y sus plazos, que se te muestran antes de confirmar.',
+        'Algunos servicios tienen precio variable: el negocio publica un precio mínimo y uno máximo ' +
+          '(por ejemplo, «de 20 a 35 €») y fija el precio final al aceptar tu reserva o cuando llegas al ' +
+          'local, según indique en el propio servicio. El precio final nunca superará el máximo publicado ' +
+          'al reservar. Si se aplica alguna de las tarifas de este apartado, se calcula sobre el precio mínimo.',
         'Un negocio puede exigir que tengas una tarjeta guardada para aceptar reservas. En ese caso, ' +
           'puede fijar una tarifa por avisar tarde y una ventana de antelación a partir de la cual se ' +
           'aplica. La tarifa nunca superará el 50 % del importe del servicio, con un máximo de 100 € por ' +
