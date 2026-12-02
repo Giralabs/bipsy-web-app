@@ -1,9 +1,7 @@
 :host { display: contents; }
 
 /* Touch: a small card above the tab bar, using the space the bar publishes
-   (`--tabbar-space`, 0 where there is no bar). The «Web en desarrollo» strip
-   is already at the top, so only the cookie question goes here. Under sheets
-   and dialogs (900). */
+   (`--tabbar-space`, 0 where there is no bar). Under sheets and dialogs (900). */
 .consent {
   position: fixed;
   left: 12px;
@@ -21,38 +19,18 @@
   animation: consent-in .2s ease-out;
 }
 
-.consent__dev { display: none; }
-
-/* Desktop: the dev card's own spot, over the «En desarrollo» pill (16px from
-   the bottom, 32px tall, 8px gap), with the dev notice on top. */
+/* Desktop: bottom right, out of the way of the centred toasts and of the
+   maintenance indicator on the left. */
 @media (min-width: 1025px) {
   .consent {
     left: auto;
     right: 16px;
-    bottom: 56px;
+    bottom: 16px;
     width: 320px;
     padding: 16px;
     gap: 12px;
   }
-
-  .consent__dev {
-    display: block;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--clr-border);
-  }
 }
-
-.consent__title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 6px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--clr-text);
-}
-
-.consent__title .material-symbols-rounded { font-size: 18px; color: var(--clr-warn); }
 
 .consent__text {
   margin: 0;
@@ -61,7 +39,7 @@
   color: var(--clr-text-2);
 }
 
-.consent__ask strong { color: var(--clr-text); font-weight: 700; }
+.consent__text strong { color: var(--clr-text); font-weight: 700; }
 
 .consent__link {
   color: var(--clr-text);
