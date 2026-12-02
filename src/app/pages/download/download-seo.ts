@@ -1,4 +1,5 @@
-import { PageSeo } from '../../core/page-meta.service';
+// `import type`: middleware.ts reads this file on the server, with no Angular.
+import type { PageSeo } from '../../core/page-meta.service';
 import { APP_STORE_READY, BipsyApp, PLAY_STORE_READY } from '../../data/app-links';
 
 /** `/descargar` and `/descargar/negocio`, naming the stores that are published today. */

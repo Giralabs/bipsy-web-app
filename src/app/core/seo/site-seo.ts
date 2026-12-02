@@ -1,4 +1,5 @@
-import { PageSeo } from '../page-meta.service';
+// `import type`: middleware.ts reads this file on the server, with no Angular.
+import type { PageSeo } from '../page-meta.service';
 
 /**
  * SEO of the routes that carry it in `data.seo`: the home and Buscar. It is

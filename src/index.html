@@ -6,20 +6,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- The home's description (same text as HOME_SEO in core/seo/site-seo.ts).
-       Each public page replaces it, and the canonical below, with its own
-       (core/page-meta.service.ts); on any address but `/` the canonical is
-       removed at start-up until the page sets the right one. -->
+       Each public page replaces it with its own (core/page-meta.service.ts).
+       No canonical here: this same file answers every address, and one
+       pointing at the home made each of them a copy of it. The home, Buscar,
+       Descargar and the legal pages get theirs from middleware.ts, each
+       business page from api/negocio.ts, and the app sets it once it runs. -->
   <meta name="description" content="Pide cita en barberías, peluquerías, centros de estética y de uñas cerca de ti. Mira servicios, precios y opiniones, elige día y hora y reserva sin llamar.">
-  <link rel="canonical" href="https://bipsy.es/">
 
   <!-- Safari on iPhone shows its banner to open or install the customer app. -->
   <meta name="apple-itunes-app" content="app-id=6828380156">
 
   <!-- Vista previa al compartir un enlace (WhatsApp, Mensajes, redes).
        Va aquí y no en Angular: quien la lee no ejecuta JavaScript, así que
-       solo ve este HTML. Es la misma para todas las páginas menos la de cada
-       negocio, que sirve api/negocio.ts con su nombre, su foto y su
-       descripción ya puestos aquí.
+       solo ve este HTML. Cada negocio la recibe con su nombre, su foto y su
+       descripción (api/negocio.ts), y las páginas fijas con su título y su
+       dirección (middleware.ts).
        La imagen va con la URL entera porque así lo exigen: una relativa no
        se carga. -->
   <meta property="og:type" content="website">
@@ -27,7 +28,6 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Bipsy | Reserva tu cita sin llamar">
   <meta property="og:description" content="Pide cita en barberías, peluquerías, centros de estética y de uñas cerca de ti, sin llamar.">
-  <meta property="og:url" content="https://bipsy.es/">
   <meta property="og:image" content="https://bipsy.es/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
