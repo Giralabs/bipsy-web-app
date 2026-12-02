@@ -82,6 +82,24 @@ export function mobilePlatformOf(userAgent: string, hasTouch: boolean): MobilePl
 }
 
 /**
+ * Si es Safari de iPhone o iPad: el que pinta solo, arriba, el banner de la
+ * App Store con «Abrir» u «Obtener» (`apple-itunes-app` en `index.html`).
+ * Ahí nuestra tira sobra: salían dos invitaciones a la misma app, una encima
+ * de otra.
+ *
+ * Los otros navegadores de iOS (Chrome, Firefox, Edge, el de Google) y los
+ * que van dentro de una app (Instagram, Facebook) no lo pintan, y en ellos se
+ * queda la nuestra. Las vistas web de dentro de una app no llevan «Safari/».
+ */
+export function safariShowsAppBanner(userAgent: string, hasTouch: boolean): boolean {
+  return (
+    mobilePlatformOf(userAgent, hasTouch) === 'ios' &&
+    /Safari\//.test(userAgent) &&
+    !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram/.test(userAgent)
+  );
+}
+
+/**
  * La tienda a la que mandar a quien abre `/descargar` desde [platform], o ''
  * si todavía no hay ficha publicada o no se sabe qué sistema es.
  */

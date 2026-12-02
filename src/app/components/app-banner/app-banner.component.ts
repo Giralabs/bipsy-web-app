@@ -5,6 +5,7 @@ import {
   PLAY_STORE_READY,
   PLAY_STORE_URL,
   mobilePlatformOf,
+  safariShowsAppBanner,
 } from '../../data/app-links';
 
 /** A dónde manda el botón según el teléfono. */
@@ -45,11 +46,18 @@ export class AppBannerComponent {
   readonly store = this.detectStore();
 
   /**
-   * Si el botón lleva de verdad a una tienda: cada sistema la suya. En iPhone,
-   * ya; en Android, cuando se publique (`PLAY_STORE_READY`). Mientras tanto la
-   * tira no se enseña. Ver `data/app-links.ts`.
+   * Si se enseña: el botón tiene que llevar de verdad a una tienda (en
+   * iPhone, ya; en Android, cuando se publique, `PLAY_STORE_READY`), y Safari
+   * no tiene que estar enseñando ya el suyo arriba: dos invitaciones a la misma
+   * app, una encima de otra, sobraba una. Ver `data/app-links.ts`.
    */
-  readonly linkReady = this.store.ready;
+  readonly linkReady = this.store.ready && !this.safariHasItsOwn();
+
+  private safariHasItsOwn(): boolean {
+    const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent;
+    const hasTouch = typeof document !== 'undefined' && 'ontouchend' in document;
+    return safariShowsAppBanner(ua, hasTouch);
+  }
 
   /**
    * Qué tienda toca.
