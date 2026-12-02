@@ -1,4 +1,5 @@
-import { PageSeo } from '../page-meta.service';
+// `import type`: middleware.ts reads this file on the server, with no Angular.
+import type { PageSeo } from '../page-meta.service';
 
 /**
  * SEO of the routes that carry it in `data.seo`: the home and Buscar. It is
@@ -22,7 +23,7 @@ export const HOME_SEO: PageSeo = {
 };
 
 export const SEARCH_SEO: PageSeo = {
-  fullTitle: 'Buscar barberías, peluquerías y estética cerca de ti · Bipsy',
+  fullTitle: 'Barberías, peluquerías y estética cerca de ti | Reserva en Bipsy',
   description:
     'Busca barberías, peluquerías, centros de estética, uñas y más negocios cerca de ti. ' +
     'Filtra por zona, día y hora o a domicilio, y pide cita online en Bipsy.',

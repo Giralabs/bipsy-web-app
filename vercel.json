@@ -5,6 +5,8 @@
       "source": "/__/auth/:path*",
       "destination": "https://gipsi-6806c.firebaseapp.com/__/auth/:path*"
     },
+    { "source": "/sitemap-negocios.xml", "destination": "/api/sitemap-negocios" },
+    { "source": "/negocio/:slug", "destination": "/api/negocio?slug=:slug" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [

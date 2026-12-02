@@ -21,5 +21,6 @@ Disallow: /equipo/
 Disallow: /admin
 Disallow: /negocio/*/reservar
 
-# Las páginas fijas. Las fichas de los negocios aún no están: ver sitemap.xml.
+# Índice con las páginas fijas (sitemap-paginas.xml) y las fichas de todos los
+# negocios publicados (sitemap-negocios.xml, generado desde la API).
 Sitemap: https://bipsy.es/sitemap.xml
