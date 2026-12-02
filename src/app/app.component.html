@@ -17,10 +17,6 @@
          la tira, que si no hay que recorrer en cada página. -->
     <a class="skip-link" href="#contenido" (click)="skipToContent($event)">Saltar al contenido</a>
 
-    @if (!desktop()) {
-      <app-dev-notice variant="strip" />
-    }
-
     @if (chrome()) {
       <!-- ── Móvil y tablet: la app ──
            La tira de la tienda arriba y la barra de pestañas abajo, como en
@@ -69,13 +65,5 @@
   @if (maintenance.bypass()) {
     <app-maintenance-indicator></app-maintenance-indicator>
   }
-
-  <!-- «Web en desarrollo»: en todas las páginas mientras Bipsy se termina. En
-       escritorio, la pastilla de abajo a la derecha; en el móvil va arriba
-       (dentro de .app-root), donde no tapa ningún botón. -->
-  @if (desktop()) {
-    <app-dev-notice />
-  }
-
 
 }
