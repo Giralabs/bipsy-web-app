@@ -8,9 +8,9 @@
   <!-- The home's description (same text as HOME_SEO in core/seo/site-seo.ts).
        Each public page replaces it with its own (core/page-meta.service.ts).
        No canonical here: this same file answers every address, and one
-       pointing at the home made each of them a copy of it. The home, Buscar,
-       Descargar and the legal pages get theirs from middleware.ts, each
-       business page from api/negocio.ts, and the app sets it once it runs. -->
+       pointing at the home made each of them a copy of it. Buscar, Descargar
+       and the legal pages get theirs from api/page.ts, each business page from
+       api/negocio.ts, and the app sets it (the home's too) once it runs. -->
   <meta name="description" content="Pide cita en barberías, peluquerías, centros de estética y de uñas cerca de ti. Mira servicios, precios y opiniones, elige día y hora y reserva sin llamar.">
 
   <!-- Safari on iPhone shows its banner to open or install the customer app. -->
@@ -20,7 +20,7 @@
        Va aquí y no en Angular: quien la lee no ejecuta JavaScript, así que
        solo ve este HTML. Cada negocio la recibe con su nombre, su foto y su
        descripción (api/negocio.ts), y las páginas fijas con su título y su
-       dirección (middleware.ts).
+       dirección (api/page.ts).
        La imagen va con la URL entera porque así lo exigen: una relativa no
        se carga. -->
   <meta property="og:type" content="website">
