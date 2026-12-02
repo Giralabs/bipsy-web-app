@@ -1,7 +1,7 @@
 // Serving the SPA's index.html with a page's own SEO already in the head.
 //
-// Shared by api/negocio.ts (each business page) and middleware.ts (the home,
-// Buscar, Descargar and the legal pages). Crawlers and link previews that do
+// Shared by api/negocio.ts (each business page) and api/page.ts (Buscar,
+// Descargar and the legal pages). Crawlers and link previews that do
 // not run JavaScript read this HTML; Angular boots on top of it as usual and
 // PageMetaService takes over from there.
 //
@@ -92,7 +92,7 @@ function withCanonical(html: string, url: string): string {
 /**
  * The index.html of this same deployment (on a preview, with the viewer's
  * cookies, so Vercel's protection lets it through). `/index.html` is a static
- * file and is not matched by the middleware or the rewrites, so this does not
+ * file and is not matched by the rewrites, so this does not
  * loop.
  */
 export async function loadShell(request: Request): Promise<string | null> {

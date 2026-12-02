@@ -7,6 +7,10 @@
     },
     { "source": "/sitemap-negocios.xml", "destination": "/api/sitemap-negocios" },
     { "source": "/negocio/:slug", "destination": "/api/negocio?slug=:slug" },
+    { "source": "/buscar", "destination": "/api/page?path=/buscar" },
+    { "source": "/descargar", "destination": "/api/page?path=/descargar" },
+    { "source": "/descargar/negocio", "destination": "/api/page?path=/descargar/negocio" },
+    { "source": "/legal/:slug", "destination": "/api/page?path=/legal/:slug" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
