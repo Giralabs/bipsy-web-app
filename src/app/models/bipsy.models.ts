@@ -275,6 +275,18 @@ export interface ScheduleDayResponse {
   endTime?: string;
 }
 
+/**
+ * Un horario especial del negocio (V146): unas fechas con otro horario.
+ * Rango inclusivo (`YYYY-MM-DD`). Un día de la semana sin tramos en `slots`
+ * es un día cerrado dentro del periodo. Llegan el actual y los próximos.
+ */
+export interface SpecialHoursResponse {
+  startDate: string;
+  endDate: string;
+  note?: string | null;
+  slots: ScheduleDayResponse[];
+}
+
 // ----- POLICIES --------------------
 
 export interface BusinessPolicy {

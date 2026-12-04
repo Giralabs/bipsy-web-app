@@ -372,6 +372,11 @@
 .schedule__row em { font-style: normal; color: var(--clr-mint); }
 .schedule__row--closed span:last-child { color: var(--clr-text-3); font-weight: 500; }
 .schedule__row--today span:first-child { color: var(--clr-text); font-weight: 700; }
+/* Horario especial (V146): el encabezado de cada bloque cuando hay dos, y la
+   línea bajo las acciones, sin icono, como en la app. */
+.schedule__subtitle { font-size: .8125rem; font-weight: 600; color: var(--clr-text-2); margin: 4px 0 10px; }
+.schedule + .schedule__subtitle { margin-top: 18px; }
+.special-note { margin-top: 10px; text-align: center; font-size: .8125rem; color: var(--clr-text-2); }
 
 /* Las hojas: el foco entra al abrirlas y no deben rodearse de menta. */
 .hours:focus,

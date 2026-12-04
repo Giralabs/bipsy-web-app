@@ -22,12 +22,20 @@ import {
   ReviewResponse,
   ScheduleDayResponse,
   ServiceResponse,
+  SpecialHoursResponse,
   businessLocationDisplay,
   chargesCancellation,
   isBookingActive,
   primaryCategory,
 } from '../../models/bipsy.models';
 import { isAwaitingCustomer } from '../../models/confirm.models';
+import {
+  specialHoursDays,
+  specialHoursIncludes,
+  specialHoursNotice,
+  specialHoursTitle,
+  specialHoursToAnnounce,
+} from './special-hours';
 import { ButtonComponent } from '../../components/button/button.component';
 import { ReportSheetComponent } from '../../components/report-sheet/report-sheet.component';
 import { BlockedBannerComponent } from '../../components/blocked-banner/blocked-banner.component';
@@ -135,6 +143,8 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
   policies: BusinessPolicyGroup[] = [];
   portfolio: PortfolioItem[] = [];
   schedule: ScheduleDayResponse[] = [];
+  /** Horarios especiales en curso y próximos (V146), del más próximo al más lejano. */
+  specialHours: SpecialHoursResponse[] = [];
 
   /** Total real de reseñas en el servidor, para «Ver más (n restantes)». */
   reviewTotal = 0;
@@ -207,6 +217,7 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
     if (services.status === 'fulfilled') this.services = services.value.filter(s => s.active);
     if (policies.status === 'fulfilled') this.policies = policies.value;
     if (schedule.status === 'fulfilled') this.schedule = schedule.value;
+    void this.loadSpecialHours(id, generation);
     this.applySeo();
     if (portfolio.status === 'fulfilled') {
       this.portfolio = portfolio.value;
@@ -231,6 +242,7 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
     this.policies = [];
     this.portfolio = [];
     this.schedule = [];
+    this.specialHours = [];
     this.reviewTotal = 0;
     this.reviewsLast = true;
     this.allPoliciesOpen = false;
@@ -287,6 +299,7 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
     // El resto se pide en paralelo y NINGUNO tumba la ficha: sin galería o sin
     // horario la ficha sigue sirviendo para lo que se viene, que es reservar.
     const extras = early?.extras;
+    void this.loadSpecialHours(id, generation);
     const [services, , policies, portfolio, schedule] = await Promise.allSettled([
       extras?.services ?? this.bipsy.getBusinessServices(id),
       this.loadFirstReviews(id, generation),
@@ -303,6 +316,19 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
     this.extrasLoading = false;
     // Again, now with the services and opening hours for the structured data.
     this.applySeo();
+  }
+
+  /**
+   * Los horarios especiales, aparte del resto: un fallo no toca la ficha —se
+   * queda con el horario de siempre— y no retrasa nada de lo demás.
+   */
+  private async loadSpecialHours(id: number, generation: number): Promise<void> {
+    try {
+      const list = await this.catalog.businessSpecialHours(id);
+      if (generation === this.loadGeneration) this.specialHours = list;
+    } catch {
+      // Sin ellos, la ficha enseña el horario semanal como antes.
+    }
   }
 
   /** Pinta [business] y pone su nombre en la pestaña. */
@@ -439,8 +465,40 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
   }
 
   /** Horario publicado. Sin él no se enseña nada: mejor que insinuar cerrado. */
-  get hasSchedule(): boolean {
+  get hasWeeklySchedule(): boolean {
     return this.schedule.some(entry => entry.startTime && entry.endTime);
+  }
+
+  /** Hay algo que enseñar en el horario: el semanal o un especial. */
+  get hasSchedule(): boolean {
+    return this.hasWeeklySchedule || this.special !== null;
+  }
+
+  /** El horario especial que se enseña: el activo o el siguiente, solo uno. */
+  get special(): SpecialHoursResponse | null {
+    return this.specialHours[0] ?? null;
+  }
+
+  /** La línea bajo las acciones, o null si no toca avisar todavía. */
+  get specialNotice(): string | null {
+    const p = specialHoursToAnnounce(this.specialHours, new Date());
+    return p ? specialHoursNotice(p) : null;
+  }
+
+  get specialTitle(): string {
+    return this.special ? specialHoursTitle(this.special) : '';
+  }
+
+  /** Si hoy cae en el especial: entonces se marca hoy allí y no en el semanal. */
+  get todayInSpecial(): boolean {
+    return this.special !== null && specialHoursIncludes(this.special, new Date());
+  }
+
+  /** Los días del especial, solo los que caen en sus fechas si dura menos de una semana. */
+  get specialRows(): { day: string; hours: string; closed: boolean }[] {
+    const p = this.special;
+    if (!p) return [];
+    return rowsFor(p.slots ?? [], specialHoursDays(p));
   }
 
   /**
@@ -525,17 +583,7 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
    * sin ningún tramo está cerrado: no hay campo que preguntar.
    */
   get scheduleRows(): { day: string; hours: string; closed: boolean }[] {
-    return WEEKDAYS.map(({ code, label }) => {
-      const ranges = this.schedule
-        .filter(entry => entry.dayOfWeek === code && entry.startTime && entry.endTime)
-        .map(entry => `${trim(entry.startTime!)}–${trim(entry.endTime!)}`)
-        .sort();
-      return {
-        day: label,
-        hours: ranges.length > 0 ? ranges.join(' · ') : 'Cerrado',
-        closed: ranges.length === 0,
-      };
-    });
+    return rowsFor(this.schedule, null);
   }
 
   price(service: ServiceResponse): string {
@@ -972,6 +1020,21 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
       this.favoriteBusy = false;
     }
   }
+}
+
+/** Los días (todos, o solo [only]) con sus tramos juntos; sin tramos, «Cerrado». */
+function rowsFor(entries: ScheduleDayResponse[], only: Set<string> | null) {
+  return WEEKDAYS.filter(({ code }) => !only || only.has(code)).map(({ code, label }) => {
+    const ranges = entries
+      .filter(entry => entry.dayOfWeek === code && entry.startTime && entry.endTime)
+      .map(entry => `${trim(entry.startTime!)}–${trim(entry.endTime!)}`)
+      .sort();
+    return {
+      day: label,
+      hours: ranges.length > 0 ? ranges.join(' · ') : 'Cerrado',
+      closed: ranges.length === 0,
+    };
+  });
 }
 
 function valueOr<T>(result: PromiseSettledResult<T>, fallback: T): T {
