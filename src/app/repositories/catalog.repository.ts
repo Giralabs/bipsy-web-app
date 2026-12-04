@@ -9,6 +9,7 @@ import {
   PortfolioItem,
   ReviewResponse,
   ScheduleDayResponse,
+  SpecialHoursResponse,
   ServiceResponse,
   WorkerResponse,
 } from '../models/bipsy.models';
@@ -112,6 +113,11 @@ export class CatalogRepository {
 
   businessWorkers(id: number | string): Promise<WorkerResponse[]> {
     return this.api.get<WorkerResponse[]>(`/businesses/${id}/workers`, undefined, false);
+  }
+
+  /** Horarios especiales en curso y próximos (V146). Vacía = ninguno. */
+  businessSpecialHours(id: number | string): Promise<SpecialHoursResponse[]> {
+    return this.api.get<SpecialHoursResponse[]>(`/businesses/${id}/special-hours`, undefined, false);
   }
 
   businessSchedule(id: number | string): Promise<ScheduleDayResponse[]> {
