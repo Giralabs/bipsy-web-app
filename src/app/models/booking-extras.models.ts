@@ -11,6 +11,7 @@
  * `CustomerAddress` y `CustomerContact` (gipsi_api).
  */
 import { CreateBookingRequest, ServiceResponse } from './bipsy.models';
+import { specialPriceOn } from '../shared/prices';
 
 /** Dónde se presta un SERVICIO: en el local, en casa del cliente o las dos. */
 export type ServiceMode = 'AT_BUSINESS' | 'AT_CUSTOMER' | 'BOTH';
@@ -152,9 +153,18 @@ export function needsPlaceStep(service: BookableService | undefined): boolean {
 }
 
 /** Lo que cuesta la cita de verdad, con el desplazamiento si lo hay. */
-export function priceFor(service: BookableService, place: BookingPlace): number {
+export function priceFor(service: BookableService, place: BookingPlace, day?: Date): number {
   const surcharge = place === 'AT_CUSTOMER' ? (service.homeSurchargeCents ?? 0) / 100 : 0;
-  return service.price + surcharge;
+  return basePriceOn(service, day) + surcharge;
+}
+
+/**
+ * El precio sin recargo del día [day]: el especial si lo hay (V147), o el de
+ * siempre. Es la cuenta con la que el servidor congela la cita.
+ */
+export function basePriceOn(service: BookableService, day?: Date): number {
+  const special = day ? specialPriceOn(service, day) : null;
+  return special?.price ?? service.price;
 }
 
 /**

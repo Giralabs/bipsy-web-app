@@ -4,41 +4,20 @@
 // en curso o con el próximo si empieza pronto, y en el horario se enseña solo
 // ese, nunca más de uno.
 import { SpecialHoursResponse } from '../../models/bipsy.models';
-
-/** Cuánto antes de empezar se avisa en la ficha. Más lejos solo confunde. */
-const NOTICE_AHEAD_DAYS = 45;
-
-const MONTHS = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
-];
+import {
+  SEASON_NOTICE_AHEAD_DAYS,
+  parseDay,
+  seasonIncludes,
+  seasonRange,
+  startOfDay,
+} from '../../shared/seasons';
 
 /** Lunes primero, como `java.time.DayOfWeek`. */
 const DAY_CODES = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
 
-/** «2026-12-07» como fecha LOCAL: `new Date(texto)` la leería en UTC. */
-function parseDay(value: string): Date {
-  const [y, m, d] = value.split('-').map(Number);
-  return new Date(y, m - 1, d);
-}
-
-function startOfDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function sameDay(a: Date, b: Date): boolean {
-  return a.getTime() === b.getTime();
-}
-
-const dayMonth = (d: Date) => `${d.getDate()} de ${MONTHS[d.getMonth()]}`;
-
 /** «del 1 al 31 de marzo», «del 20 de marzo al 5 de abril» o «el 6 de abril». */
 export function specialHoursRange(p: SpecialHoursResponse): string {
-  const a = parseDay(p.startDate);
-  const b = parseDay(p.endDate);
-  if (sameDay(a, b)) return `el ${dayMonth(a)}`;
-  const sameMonth = a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
-  return `del ${sameMonth ? a.getDate() : dayMonth(a)} al ${dayMonth(b)}`;
+  return seasonRange(p.startDate, p.endDate);
 }
 
 /** La línea bajo las acciones: sin la nota, que va en el horario. */
@@ -53,8 +32,7 @@ export function specialHoursTitle(p: SpecialHoursResponse): string {
 }
 
 export function specialHoursIncludes(p: SpecialHoursResponse, today: Date): boolean {
-  const day = startOfDay(today);
-  return day >= parseDay(p.startDate) && day <= parseDay(p.endDate);
+  return seasonIncludes(p.startDate, p.endDate, today);
 }
 
 /**
@@ -65,7 +43,7 @@ export function specialHoursToAnnounce(list: SpecialHoursResponse[], today: Date
   const first = list[0];
   if (!first) return null;
   const limit = startOfDay(today);
-  limit.setDate(limit.getDate() + NOTICE_AHEAD_DAYS);
+  limit.setDate(limit.getDate() + SEASON_NOTICE_AHEAD_DAYS);
   return specialHoursIncludes(first, today) || parseDay(first.startDate) <= limit ? first : null;
 }
 

@@ -54,6 +54,8 @@
 }
 
 .bf__sum-row--total dd { font-weight: 700; color: var(--clr-text); }
+/* El total de siempre delante de uno especial más bajo (V147). */
+.bf__sum-was { margin-right: 6px; font-size: .8125rem; font-weight: 400; color: var(--clr-text-2); }
 
 .bf__foot {
   padding: 8px 6px 0;
