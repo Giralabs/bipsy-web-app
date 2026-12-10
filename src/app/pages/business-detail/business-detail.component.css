@@ -286,6 +286,10 @@
 .service__meta { display: flex; align-items: center; gap: 4px; font-size: .75rem; font-weight: 500; color: var(--clr-text-2); }
 .service__price { margin-left: 8px; font-size: .875rem; font-weight: 700; color: var(--clr-mint); white-space: nowrap; }
 
+/* Una línea y puntos suspensivos, como en la app: la tarjeta mide 104 px y
+   una segunda línea empujaba el nombre fuera (V147). */
+.service__line { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
 .service__place { display: flex; align-items: center; gap: 4px; margin-top: -6px; font-size: .75rem; font-weight: 500; color: var(--clr-text-2); }
 /* Iconos de 12, como en GipsiServiceRow. */
 .service__meta .material-symbols-rounded,

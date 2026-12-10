@@ -41,7 +41,8 @@ import { ReportSheetComponent } from '../../components/report-sheet/report-sheet
 import { BlockedBannerComponent } from '../../components/blocked-banner/blocked-banner.component';
 import { SocialLink, businessSocialLinks } from '../../models/business-social.models';
 import { duration, euros, parseLocal } from '../../shared/dates';
-import { servicePriceLabel } from '../../shared/prices';
+import { seasonRange } from '../../shared/seasons';
+import { servicePriceLabel, specialPriceToAnnounce } from '../../shared/prices';
 import { fixImageUrl } from '../../shared/image-url';
 import { categoryIcon } from '../../shared/category-icons';
 import { PageMetaService } from '../../core/page-meta.service';
@@ -588,6 +589,15 @@ export class BusinessDetailComponent implements OnInit, OnDestroy {
 
   price(service: ServiceResponse): string {
     return servicePriceLabel(service);
+  }
+
+  /**
+   * La línea del precio especial que se anuncia (V147), bajo el precio de
+   * siempre: «25,00 € del 10 al 20 de diciembre». Null si no hay.
+   */
+  specialPriceLine(service: ServiceResponse): string | null {
+    const p = specialPriceToAnnounce(service, new Date());
+    return p ? `${euros(p.price)} ${seasonRange(p.startDate, p.endDate)}` : null;
   }
 
   durationLabel(service: ServiceResponse): string {
