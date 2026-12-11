@@ -286,6 +286,10 @@
 .service__meta { display: flex; align-items: center; gap: 4px; font-size: .75rem; font-weight: 500; color: var(--clr-text-2); }
 .service__price { margin-left: 8px; font-size: .875rem; font-weight: 700; color: var(--clr-mint); white-space: nowrap; }
 
+/* Una línea y puntos suspensivos, como en la app: la tarjeta mide 104 px y
+   una segunda línea empujaba el nombre fuera (V147). */
+.service__line { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
 .service__place { display: flex; align-items: center; gap: 4px; margin-top: -6px; font-size: .75rem; font-weight: 500; color: var(--clr-text-2); }
 /* Iconos de 12, como en GipsiServiceRow. */
 .service__meta .material-symbols-rounded,
@@ -372,6 +376,11 @@
 .schedule__row em { font-style: normal; color: var(--clr-mint); }
 .schedule__row--closed span:last-child { color: var(--clr-text-3); font-weight: 500; }
 .schedule__row--today span:first-child { color: var(--clr-text); font-weight: 700; }
+/* Horario especial (V146): el encabezado de cada bloque cuando hay dos, y la
+   línea bajo las acciones, sin icono, como en la app. */
+.schedule__subtitle { font-size: .8125rem; font-weight: 600; color: var(--clr-text-2); margin: 4px 0 10px; }
+.schedule + .schedule__subtitle { margin-top: 18px; }
+.special-note { margin-top: 10px; text-align: center; font-size: .8125rem; color: var(--clr-text-2); }
 
 /* Las hojas: el foco entra al abrirlas y no deben rodearse de menta. */
 .hours:focus,

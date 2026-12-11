@@ -436,15 +436,24 @@
       <!-- Con recargo el precio se DESGLOSA: solo el total no cuadraría con la
            tarifa de la ficha, y se leería como una subida a escondidas. -->
       @if (chargesHomeSurcharge) {
-        <div class="bf__sum-row"><dt>Servicio</dt><dd>{{ price(service) }}</dd></div>
+        <div class="bf__sum-row"><dt>Servicio</dt><dd>{{ serviceOnDayLabel }}</dd></div>
         <div class="bf__sum-row"><dt>Desplazamiento</dt><dd>+{{ money((service.homeSurchargeCents ?? 0) / 100) }}</dd></div>
       }
       <div class="bf__sum-row bf__sum-row--total">
-        <dt>{{ chargesHomeSurcharge ? 'Total' : 'Precio' }}</dt><dd>{{ totalPriceLabel }}</dd>
+        <dt>{{ chargesHomeSurcharge ? 'Total' : 'Precio' }}</dt>
+        <dd [attr.aria-label]="totalWasLabel ? totalPriceLabel + ', antes ' + totalWasLabel : null">
+          @if (totalWasLabel; as was) {
+            <s class="bf__sum-was" aria-hidden="true">{{ was }}</s>
+          }
+          {{ totalPriceLabel }}
+        </dd>
       </div>
     </dl>
     <!-- Precio variable (V137): cuándo se sabe el final y su tope. Es lo que
          convierte «20–35 €» en algo que se puede aceptar. -->
+    @if (specialPriceFoot) {
+      <p class="bf__foot">{{ specialPriceFoot }}</p>
+    }
     @if (variablePriceNote) {
       <p class="bf__foot">{{ variablePriceNote }}</p>
     }

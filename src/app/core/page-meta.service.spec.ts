@@ -23,6 +23,33 @@ describe('canonicalPathOf', () => {
   });
 });
 
+describe('PageMetaService on a page served with a business already in its head', () => {
+  let block: HTMLScriptElement;
+
+  beforeEach(() => {
+    // What api/negocio.ts leaves: the site's own values set aside.
+    block = document.createElement('script');
+    block.type = 'application/json';
+    block.id = 'site-defaults';
+    block.textContent = JSON.stringify({
+      title: 'Bipsy | Reserva sin llamar',
+      tags: { description: 'La de Bipsy.' },
+    });
+    document.head.appendChild(block);
+    document.title = 'Luna en Sevilla | Reserva tu cita online en Bipsy';
+    TestBed.configureTestingModule({});
+  });
+
+  afterEach(() => block.remove());
+
+  it('goes back to Bipsy\'s title and description, not the business\'s', () => {
+    const service = TestBed.inject(PageMetaService);
+    service.reset();
+    expect(document.title).toBe('Bipsy | Reserva sin llamar');
+    expect(metaContent('name="description"')).toBe('La de Bipsy.');
+  });
+});
+
 describe('PageMetaService', () => {
   let service: PageMetaService;
 
@@ -36,17 +63,17 @@ describe('PageMetaService', () => {
 
   it('sets title, description, canonical, Open Graph and JSON-LD, and undoes them', () => {
     const release = service.apply({
-      fullTitle: 'Luna en Sevilla · Pide cita en Bipsy',
+      fullTitle: 'Luna en Sevilla | Reserva tu cita online en Bipsy',
       description: 'Pide cita en Luna.',
       path: '/negocio/luna-3?x=1',
       image: 'https://api.bipsy.es/cover.webp',
       jsonLd: [{ '@type': 'HairSalon', name: '</script>' }],
     });
 
-    expect(document.title).toBe('Luna en Sevilla · Pide cita en Bipsy');
+    expect(document.title).toBe('Luna en Sevilla | Reserva tu cita online en Bipsy');
     expect(metaContent('name="description"')).toBe('Pide cita en Luna.');
     expect(metaContent('property="og:description"')).toBe('Pide cita en Luna.');
-    expect(metaContent('name="twitter:title"')).toBe('Luna en Sevilla · Pide cita en Bipsy');
+    expect(metaContent('name="twitter:title"')).toBe('Luna en Sevilla | Reserva tu cita online en Bipsy');
     expect(metaContent('property="og:url"')).toBe('https://bipsy.es/negocio/luna-3');
     expect(metaContent('property="og:image"')).toBe('https://api.bipsy.es/cover.webp');
     expect(canonical()).toBe('https://bipsy.es/negocio/luna-3');
@@ -85,7 +112,7 @@ describe('PageMetaService', () => {
     const releaseOld = service.apply({ title: 'Vieja', path: '/vieja', jsonLd: [{ a: 1 }] });
     service.apply({ title: 'Nueva', path: '/nueva', jsonLd: [{ b: 2 }] });
     releaseOld();
-    expect(document.title).toBe('Nueva · Bipsy');
+    expect(document.title).toBe('Nueva | Bipsy');
     expect(canonical()).toBe('https://bipsy.es/nueva');
     expect(jsonLd()).toEqual(['{"b":2}']);
   });

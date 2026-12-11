@@ -164,6 +164,11 @@
               }
             </nav>
           }
+          <!-- Horario especial (V146): solo el texto, las horas están en el
+               horario. Como en la app. -->
+          @if (specialNotice) {
+            <p class="special-note">{{ specialNotice }}</p>
+          }
 
           <!-- Dónde encontrar al negocio FUERA de Bipsy, en un solo color. -->
           @if (socialLinks.length > 0) {
@@ -276,7 +281,7 @@
                     @for (srv of services; track srv.id) {
                       <li>
                         <button type="button" class="service" (click)="book(srv)" [disabled]="blocked"
-                                [attr.aria-label]="'Reservar ' + srv.name + ', ' + durationLabel(srv) + ', ' + price(srv)">
+                                [attr.aria-label]="'Reservar ' + srv.name + ', ' + durationLabel(srv) + ', ' + price(srv) + (specialPriceLine(srv) ? ', precio especial ' + specialPriceLine(srv) : '')">
                           @if (serviceImage(srv); as img) {
                             <img class="service__thumb" [src]="img" alt="" loading="lazy" />
                           } @else {
@@ -294,6 +299,11 @@
                               {{ durationLabel(srv) }}
                               <span class="service__price">{{ price(srv) }}</span>
                             </span>
+                            @if (specialPriceLine(srv); as line) {
+                              <span class="service__place">
+                                <span class="material-symbols-rounded" aria-hidden="true">sell</span><span class="service__line">{{ line }}</span>
+                              </span>
+                            }
                             @if (placeNote(srv); as note) {
                               <span class="service__place">
                                 <span class="material-symbols-rounded" aria-hidden="true">directions_car</span>{{ note }}
@@ -482,15 +492,32 @@
                 <span class="material-symbols-rounded" aria-hidden="true">schedule</span>
                 Horario
               </h2>
-              <ul class="schedule">
-                @for (row of scheduleRows; track row.day) {
-                  <li class="schedule__row" [class.schedule__row--closed]="row.closed"
-                      [class.schedule__row--today]="row.day === todayLabel">
-                    <span>{{ row.day }}@if (row.day === todayLabel) {<em> · hoy</em>}</span>
-                    <span>{{ row.hours }}</span>
-                  </li>
+              @if (special) {
+                <h3 class="schedule__subtitle">{{ specialTitle }}</h3>
+                <ul class="schedule">
+                  @for (row of specialRows; track row.day) {
+                    <li class="schedule__row" [class.schedule__row--closed]="row.closed"
+                        [class.schedule__row--today]="todayInSpecial && row.day === todayLabel">
+                      <span>{{ row.day }}@if (todayInSpecial && row.day === todayLabel) {<em> · hoy</em>}</span>
+                      <span>{{ row.hours }}</span>
+                    </li>
+                  }
+                </ul>
+              }
+              @if (hasWeeklySchedule) {
+                @if (special) {
+                  <h3 class="schedule__subtitle">Horario habitual</h3>
                 }
-              </ul>
+                <ul class="schedule">
+                  @for (row of scheduleRows; track row.day) {
+                    <li class="schedule__row" [class.schedule__row--closed]="row.closed"
+                        [class.schedule__row--today]="!todayInSpecial && row.day === todayLabel">
+                      <span>{{ row.day }}@if (!todayInSpecial && row.day === todayLabel) {<em> · hoy</em>}</span>
+                      <span>{{ row.hours }}</span>
+                    </li>
+                  }
+                </ul>
+              }
             </div>
           }
         </div>
@@ -522,15 +549,32 @@
               <span class="material-symbols-rounded" aria-hidden="true">close</span>
             </button>
           </div>
-          <ul class="schedule hours__list">
-            @for (row of scheduleRows; track row.day) {
-              <li class="schedule__row" [class.schedule__row--closed]="row.closed"
-                  [class.schedule__row--today]="row.day === todayLabel">
-                <span>{{ row.day }}</span>
-                <span>{{ row.hours }}</span>
-              </li>
+          @if (special) {
+            <h3 class="schedule__subtitle">{{ specialTitle }}</h3>
+            <ul class="schedule hours__list">
+              @for (row of specialRows; track row.day) {
+                <li class="schedule__row" [class.schedule__row--closed]="row.closed"
+                    [class.schedule__row--today]="todayInSpecial && row.day === todayLabel">
+                  <span>{{ row.day }}</span>
+                  <span>{{ row.hours }}</span>
+                </li>
+              }
+            </ul>
+          }
+          @if (hasWeeklySchedule) {
+            @if (special) {
+              <h3 class="schedule__subtitle">Horario habitual</h3>
             }
-          </ul>
+            <ul class="schedule hours__list">
+              @for (row of scheduleRows; track row.day) {
+                <li class="schedule__row" [class.schedule__row--closed]="row.closed"
+                    [class.schedule__row--today]="!todayInSpecial && row.day === todayLabel">
+                  <span>{{ row.day }}</span>
+                  <span>{{ row.hours }}</span>
+                </li>
+              }
+            </ul>
+          }
         </div>
       </div>
     }

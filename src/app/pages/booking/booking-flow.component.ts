@@ -54,8 +54,8 @@ import {
 import { businessIdFromParam, businessPath } from '../../shared/slug';
 import { fixImageUrl } from '../../shared/image-url';
 import { categoryIcon } from '../../shared/category-icons';
-import { primaryCategory, servicePriceMax } from '../../models/bipsy.models';
-import { servicePriceLabel } from '../../shared/prices';
+import { SpecialPrice, primaryCategory, servicePriceMax } from '../../models/bipsy.models';
+import { servicePriceLabel, specialPriceNote, specialPriceOn } from '../../shared/prices';
 import { BookingPlaceStepComponent } from './booking-place-step.component';
 import { AttendeeSheetComponent } from './attendee-sheet.component';
 import { VerifiedBadgeComponent } from '../../components/verified-badge/verified-badge.component';
@@ -623,8 +623,37 @@ export class BookingFlowComponent implements OnInit {
     return this.placeForBooking === 'AT_CUSTOMER' && (this.service?.homeSurchargeCents ?? 0) > 0;
   }
 
+  /**
+   * Lo que cuesta de verdad: con el recargo y con el precio especial del día
+   * elegido (V147). Es la cuenta con la que el servidor congela la cita.
+   */
   get totalPrice(): number {
-    return this.service ? priceFor(this.service, this.placeForBooking) : 0;
+    return this.service ? priceFor(this.service, this.placeForBooking, this.day) : 0;
+  }
+
+  /** El precio especial del día elegido, o null (V147). */
+  get specialPrice(): SpecialPrice | null {
+    return this.service && this.day ? specialPriceOn(this.service, this.day) : null;
+  }
+
+  /** El servicio sin recargo, para el desglose: con el precio especial del día. */
+  get serviceOnDayLabel(): string {
+    if (!this.service) return '';
+    const special = this.specialPrice;
+    return special ? euros(special.price) : this.price(this.service);
+  }
+
+  /** El total de siempre, tachado al lado, solo si el especial es una rebaja. */
+  get totalWasLabel(): string | null {
+    const special = this.specialPrice;
+    if (!this.service || !special || special.price >= this.service.price) return null;
+    return euros(priceFor(this.service, this.placeForBooking));
+  }
+
+  /** «Precio especial del 1 al 15 de diciembre», bajo el resumen. */
+  get specialPriceFoot(): string | null {
+    const special = this.specialPrice;
+    return special ? specialPriceNote(special) : null;
   }
 
   /** El máximo con el desplazamiento sumado, o null si el precio es fijo (V137). */
@@ -794,6 +823,7 @@ export class BookingFlowComponent implements OnInit {
       startDateTime: isoLocalDateTime(this.day, this.startTime),
       notes: this.notes.trim() || undefined,
       acceptedPolicy: this.acceptedPolicy,
+      knowsSpecialPrices: true,
       // El sitio solo viaja si el servicio deja elegir o va a casa; si no, el
       // servidor lo deduce y mandarlo no añade nada.
       servicePlace: needsPlaceStep(this.service) ? this.placeForBooking : undefined,

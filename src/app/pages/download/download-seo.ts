@@ -1,4 +1,5 @@
-import { PageSeo } from '../../core/page-meta.service';
+// `import type`: middleware.ts reads this file on the server, with no Angular.
+import type { PageSeo } from '../../core/page-meta.service';
 import { APP_STORE_READY, BipsyApp, PLAY_STORE_READY } from '../../data/app-links';
 
 /** `/descargar` and `/descargar/negocio`, naming the stores that are published today. */
@@ -9,7 +10,7 @@ export function downloadSeo(app: BipsyApp): PageSeo {
 
   if (app === 'business') {
     return {
-      title: 'Bipsy Business, la app para negocios',
+      fullTitle: 'Bipsy Business | La app de citas para barberías y peluquerías',
       path: '/descargar/negocio',
       description:
         `Descarga Bipsy Business ${where}: la app con la que barberías, peluquerías y ` +
@@ -17,7 +18,7 @@ export function downloadSeo(app: BipsyApp): PageSeo {
     };
   }
   return {
-    title: 'Descargar la app',
+    fullTitle: `Descarga gratis Bipsy ${where} | Pide cita sin llamar`,
     path: '/descargar',
     description:
       `Descarga gratis la app de Bipsy ${where} y pide cita en barberías, peluquerías ` +

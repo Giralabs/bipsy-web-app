@@ -202,6 +202,23 @@ export interface ServiceResponse {
   priceType?: 'FIXED' | 'VARIABLE';
   priceMax?: number | null;
   variablePriceMoment?: VariablePriceMoment | null;
+  /**
+   * Precios por temporada (V147), por fecha de inicio. Pueden venir ya
+   * terminados: el servidor no filtra por fecha. Un servidor anterior no los
+   * manda.
+   */
+  specialPrices?: SpecialPrice[];
+}
+
+/**
+ * Un precio especial: para las citas entre `startDate` y `endDate` (los dos
+ * incluidos, «2026-12-01») el servicio cuesta `price`, sin el recargo a
+ * domicilio, que va encima. Manda la fecha de la CITA.
+ */
+export interface SpecialPrice {
+  startDate: string;
+  endDate: string;
+  price: number;
 }
 
 export type VariablePriceMoment = 'ON_ACCEPT' | 'ON_ARRIVAL';
@@ -279,6 +296,18 @@ export interface ScheduleDayResponse {
   dayOfWeek: string;
   startTime?: string;
   endTime?: string;
+}
+
+/**
+ * Un horario especial del negocio (V146): unas fechas con otro horario.
+ * Rango inclusivo (`YYYY-MM-DD`). Un día de la semana sin tramos en `slots`
+ * es un día cerrado dentro del periodo. Llegan el actual y los próximos.
+ */
+export interface SpecialHoursResponse {
+  startDate: string;
+  endDate: string;
+  note?: string | null;
+  slots: ScheduleDayResponse[];
 }
 
 // ----- POLICIES --------------------
@@ -399,6 +428,11 @@ export interface CreateBookingRequest {
    * el cliente reclama después ese cobro a su banco.
    */
   acceptedPolicy: boolean;
+  /**
+   * Que esta web ya enseña el precio de cada día (V147). Sin él, el servidor
+   * no deja reservar un día con precio especial más caro que el normal.
+   */
+  knowsSpecialPrices?: boolean;
 }
 
 export interface RescheduleBookingRequest {

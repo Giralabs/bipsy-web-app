@@ -4,10 +4,12 @@
 // de nada de la interfaz.
 import {
   ServiceResponse,
+  SpecialPrice,
   VariablePriceView,
   servicePriceMax,
 } from '../models/bipsy.models';
 import { euroRange, euros } from './dates';
+import { SEASON_NOTICE_AHEAD_DAYS, parseDay, seasonIncludes, seasonRange, startOfDay } from './seasons';
 
 /**
  * El precio de una cita para enseñarlo: el suyo, o «20–35 € · precio a
@@ -30,6 +32,33 @@ export function bookingPriceLabel(booking: {
 export function servicePriceLabel(service: ServiceResponse): string {
   const max = servicePriceMax(service);
   return max === null ? euros(service.price) : euroRange(service.price, max);
+}
+
+/** El precio especial del día [day], o null si ese día cuesta lo de siempre (V147). */
+export function specialPriceOn(service: ServiceResponse, day: Date): SpecialPrice | null {
+  if (servicePriceMax(service) !== null) return null;
+  return (service.specialPrices ?? []).find(p => seasonIncludes(p.startDate, p.endDate, day)) ?? null;
+}
+
+/**
+ * El que se anuncia en la ficha: el que está en curso o, si no hay, el
+ * siguiente que empieza en los próximos 45 días. Como `specialPriceToAnnounce`
+ * de la app.
+ */
+export function specialPriceToAnnounce(service: ServiceResponse, today: Date): SpecialPrice | null {
+  if (servicePriceMax(service) !== null) return null;
+  const hoy = startOfDay(today);
+  const limit = new Date(hoy);
+  limit.setDate(limit.getDate() + SEASON_NOTICE_AHEAD_DAYS);
+  const next = [...(service.specialPrices ?? [])]
+    .sort((a, b) => a.startDate.localeCompare(b.startDate))
+    .find(p => parseDay(p.endDate) >= hoy);
+  return next && parseDay(next.startDate) <= limit ? next : null;
+}
+
+/** La línea bajo el precio: «Precio especial del 1 al 15 de diciembre». */
+export function specialPriceNote(p: SpecialPrice): string {
+  return `Precio especial ${seasonRange(p.startDate, p.endDate)}`;
 }
 
 /** Lo mismo desde céntimos, para lo que llega así (hilo, lista de espera). */

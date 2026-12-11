@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The site's fixed public pages. Served as is by Vercel (static files win over
+  the SPA rewrite in vercel.json) and listed in the sitemap.xml index.
+
+  Keep it in step with the routes: a new public page goes here, and a page
+  that becomes private or noindex comes out. The legal pages are the slugs in
+  src/app/pages/legal/legal.index.ts.
+
+  The business pages are in sitemap-negocios.xml (api/sitemap-negocios.ts).
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://bipsy.es/</loc></url>
+  <url><loc>https://bipsy.es/buscar</loc></url>
+  <url><loc>https://bipsy.es/descargar</loc></url>
+  <url><loc>https://bipsy.es/descargar/negocio</loc></url>
+  <url><loc>https://bipsy.es/legal/quienes-somos</loc></url>
+  <url><loc>https://bipsy.es/legal/contacto</loc></url>
+  <url><loc>https://bipsy.es/legal/seguridad</loc></url>
+  <url><loc>https://bipsy.es/legal/aviso-legal</loc></url>
+  <url><loc>https://bipsy.es/legal/terminos</loc></url>
+  <url><loc>https://bipsy.es/legal/privacidad</loc></url>
+  <url><loc>https://bipsy.es/legal/cookies</loc></url>
+</urlset>

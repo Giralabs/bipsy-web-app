@@ -1,4 +1,5 @@
-import { SITE_URL } from '../page-meta.service';
+// From site-url and not page-meta.service: middleware.ts reads this file on the server.
+import { SITE_URL } from '../site-url';
 import {
   APP_STORE_READY,
   BipsyApp,
