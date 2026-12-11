@@ -106,3 +106,26 @@
 .map__card-text strong { font-size: 0.9375rem; font-weight: 700; }
 .map__card-text small { font-size: 0.75rem; font-weight: 500; color: var(--clr-text-2); }
 .map__card-go { font-size: 20px; color: var(--clr-text-3); }
+
+/* ══════════ DISEÑO 2 ══════════
+   Los controles que flotan sobre el mapa, con letra legible y botones que se
+   aciertan: «Quitar» era un texto de 12 px sin caja. */
+.map { border-radius: inherit; }
+.map__zone { padding: 14px 16px; border-radius: var(--r-lg); }
+.map__zone-label,
+.map__zone-hint { font-size: 0.875rem; }
+
+.map__zone-clear {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: rgba(192, 238, 211, 0.16);
+  font-size: 0.8125rem;
+}
+
+.map__zone-clear:hover { background: rgba(192, 238, 211, 0.28); }
+.map__zone-clear:focus-visible { outline: 2px solid #C0EED3; outline-offset: 2px; }
+
+.map__card { padding: 16px 18px; border-radius: var(--r-lg); }
+.map__card-text strong { font-size: 1rem; font-weight: 800; }
+.map__card-text small { font-size: 0.8125rem; }

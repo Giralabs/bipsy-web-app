@@ -51,7 +51,9 @@
   @if (desktop()) {
     <section class="inbox__pane" aria-label="Conversación">
       <div class="empty-state">
-        <span class="material-symbols-rounded" aria-hidden="true">forum</span>
+        <!-- Bip en su mesa en lugar del icono de los bocadillos. -->
+        <img class="inbox__bip" src="assets_web/bip-support.webp" alt="" width="200" height="200"
+             loading="lazy" decoding="async" />
         @if (isAuthenticated && conversations.length > 0) {
           <h3>Elige una conversación</h3>
           <p>Escribe al negocio para preguntar lo que necesites antes o después de tu cita.</p>

@@ -351,3 +351,16 @@
 @media (prefers-reduced-motion: reduce) {
   .city:hover .city__img, .mapband:hover .pin { transform: none; }
 }
+
+/* ══════════ ESCRITORIO: ritmo ══════════
+   Los bloques de abajo iban a 28-36 px uno de otro: se leían como una pila de
+   cajas pegadas. Con 56 px cada uno es una sección, como en una página de
+   producto bien hecha. «Inicia sesión» pierde el relleno y se queda con un
+   filo: es un recordatorio, no otra tarjeta más. */
+@media (min-width: 1025px) {
+  .voices,
+  .cities { margin-bottom: 56px; }
+  .mapband { margin: 8px 0 56px; }
+  .voice { background: var(--clr-card); box-shadow: inset 0 0 0 1px var(--clr-border); }
+  .voice:hover { background: var(--clr-surface); }
+}

@@ -120,3 +120,16 @@
   .fh__back { left: 16px; padding: 10px 8px 10px 0; font-weight: 500; }
   .fh__track { border-radius: 0; }
 }
+
+/* ══════════ DISEÑO 2 — escritorio ══════════
+   El paso con titular de verdad: contador en el color de acento, la pregunta
+   en Bricolage grande y la barra de progreso más gruesa. */
+@media (min-width: 1025px) {
+  .fh__bar { gap: 24px; }
+  .fh__back { height: 44px; padding: 0 18px 0 14px; font-size: .9375rem; box-shadow: var(--shadow-soft); }
+  .fh__back:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .fh__count { margin-bottom: 8px; font-weight: 800; letter-spacing: .08em; color: var(--clr-accent-ink); }
+  .fh__title { font-size: var(--fs-display); letter-spacing: var(--track-tight); line-height: 1; }
+  .fh__track { height: 6px; margin-top: 28px; border-radius: 3px; }
+  .fh__fill { border-radius: 3px; }
+}

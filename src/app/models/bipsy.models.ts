@@ -108,6 +108,12 @@ export interface BusinessResponse {
   branding?: BusinessBranding;
   discovery?: BusinessDiscovery;
   /**
+   * Sello «Verificado por Bipsy» (backend V123): concedido y con los cobros
+   * activos. Viaja en todas las respuestas públicas; si es true, el nombre
+   * lleva el tick.
+   */
+  verified?: boolean;
+  /**
    * Si el cliente en sesión tiene bloqueado a este negocio. Solo llega en la
    * ficha (`GET /businesses/{id}`) y con sesión de cliente; decide si la
    * bandera ofrece «Bloquear» o «Desbloquear».

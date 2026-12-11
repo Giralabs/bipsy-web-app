@@ -52,3 +52,15 @@
 
 /* El hueco del tick se reserva siempre, para que las filas no bailen. */
 .ps__tick { width: 20px; font-size: 20px; color: var(--clr-mint); flex-shrink: 0; }
+
+/* ══════════ DISEÑO 2: escritorio ══════════ */
+@media (min-width: 1025px) {
+  .ps__intro { margin-bottom: 20px; font-size: 1.0625rem; }
+  .ps__box { border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .ps__row { min-height: 68px; padding: 14px 22px; }
+  .ps__row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--clr-mint); }
+  .ps__row + .ps__row:focus-visible { box-shadow: inset 0 0 0 2px var(--clr-mint); }
+  .ps__row-title { font-size: 1.0625rem; font-weight: 700; }
+  .ps__row-sub { font-size: .9375rem; }
+  .ps__address { margin-top: 32px; }
+}

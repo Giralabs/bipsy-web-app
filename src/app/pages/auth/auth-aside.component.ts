@@ -6,55 +6,79 @@ import { Component, Input } from '@angular/core';
  *
  * En el móvil estas pantallas son las de la app: el formulario y nada más. En
  * un monitor eso dejaba una columna de 480 px perdida en el centro de la
- * pantalla; aquí se cuenta en tres líneas para qué sirve la cuenta, con Bip,
- * sin adornos: el formulario sigue siendo lo importante.
+ * pantalla; aquí se cuenta en cuatro líneas para qué sirve la cuenta, con Bip.
+ *
+ * Diseño 2 (diciembre de 2026): es un bloque menta de la marca, igual en los
+ * dos temas, con Bip delante de su tienda abajo a la derecha. Las ventajas van
+ * en una lista con filetes, sin iconos de relleno.
  */
 @Component({
   selector: 'app-auth-aside',
   standalone: true,
   template: `
-    <aside class="aa" aria-label="Qué puedes hacer con tu cuenta">
-      <img class="aa__bip" src="assets_web/bip-booking.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
-      <h2 class="aa__title">{{ title }}</h2>
-      <ul class="aa__list">
-        <li><span class="material-symbols-rounded" aria-hidden="true">bolt</span>Pide cita en segundos, sin llamar ni esperar respuesta.</li>
-        <li><span class="material-symbols-rounded" aria-hidden="true">event_repeat</span>Cambia o cancela desde Mis citas, con el plazo a la vista.</li>
-        <li><span class="material-symbols-rounded" aria-hidden="true">chat_bubble</span>Escribe al negocio por el chat cuando te haga falta.</li>
-        <li><span class="material-symbols-rounded" aria-hidden="true">devices</span>La misma cuenta en la web y en la app.</li>
-      </ul>
+    <aside class="aa blk-mint" aria-label="Qué puedes hacer con tu cuenta">
+      <div class="aa__text">
+        <p class="aa__eyebrow">Tu cuenta de Bipsy</p>
+        <h2 class="aa__title">{{ title }}</h2>
+        <ul class="aa__list">
+          <li><strong>Pide cita en segundos,</strong> sin llamar ni esperar respuesta.</li>
+          <li><strong>Cambia o cancela</strong> desde Mis citas, con el plazo a la vista.</li>
+          <li><strong>Escribe al negocio</strong> por el chat cuando te haga falta.</li>
+          <li><strong>La misma cuenta</strong> en la web y en la app.</li>
+        </ul>
+      </div>
+      <img class="aa__bip" src="assets_web/bip-shop-2026-12-520.webp" alt=""
+           srcset="assets_web/bip-shop-2026-12-520.webp 520w, assets_web/bip-shop-2026-12-1040.webp 1040w" sizes="300px"
+           width="520" height="564" loading="lazy" decoding="async" />
     </aside>
   `,
   styles: [`
     :host { display: contents; }
     .aa {
+      position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-      padding: 40px 44px;
-      border-radius: var(--r-xxl);
-      background: var(--clr-surface);
+      padding: 52px 56px 0;
+      border-radius: 44px;
+      overflow: hidden;
     }
-    .aa__bip { width: 168px; height: auto; margin-bottom: 4px; }
-    .aa__title {
-      font-family: var(--ff-display);
-      font-size: 2rem;
+    .aa__text { position: relative; z-index: 1; max-width: 460px; }
+    .aa__eyebrow {
+      font-size: 0.8125rem;
       font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -1px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-green);
     }
-    .aa__list { display: flex; flex-direction: column; gap: 14px; margin: 6px 0 0; padding: 0; list-style: none; }
+    .aa__title {
+      margin-top: 14px;
+      font-family: var(--ff-display);
+      font-size: clamp(2.25rem, 3.4vw, 3rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: var(--track-tight);
+      color: var(--brand-ink);
+      text-wrap: balance;
+    }
+    .aa__list { margin: 32px 0 0; padding: 0; list-style: none; max-width: 400px; }
     .aa__list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.9375rem;
+      padding: 14px 0;
+      box-shadow: inset 0 1px 0 rgba(26, 37, 41, 0.12);
+      font-size: 1rem;
       font-weight: 500;
       line-height: 1.45;
-      color: var(--clr-text-2);
+      color: #33413B;
     }
-    /* Icono gris suelto, como el resto de la web. */
-    .aa__list .material-symbols-rounded { flex: 0 0 auto; font-size: 22px; color: var(--clr-text-3); }
+    .aa__list strong { font-weight: 800; color: var(--brand-ink); }
+    /* Bip delante de su tienda, apoyado en el borde de abajo del bloque. */
+    .aa__bip {
+      align-self: flex-end;
+      margin: 8px -16px 0 auto;
+      width: min(250px, 46%);
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 20px 26px rgba(26, 37, 41, 0.18));
+    }
   `],
 })
 export class AuthAsideComponent {

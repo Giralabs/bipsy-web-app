@@ -80,3 +80,17 @@
 
 .wo__skeleton { height: 240px; margin-top: 24px; }
 .wo__skeleton--short { height: 72px; }
+
+/* ══════════ DISEÑO 2: escritorio ══════════ */
+@media (min-width: 1025px) {
+  .wo__head { padding: 22px 22px 18px; }
+  .wo__service { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; }
+  .wo__business { margin-top: 4px; font-size: .9375rem; }
+  .wo__value { padding: 16px 0; font-size: 1rem; }
+  .wo__text { padding: 18px 22px; font-size: .9375rem; line-height: 1.6; }
+  .wo__check { min-height: 56px; padding: 18px 22px; align-items: center; font-size: 1rem; }
+  .wo__check input { margin-top: 0; width: 22px; height: 22px; }
+  .wo__card-note { margin-top: 20px; font-size: .875rem; }
+  .wo__intro { margin-bottom: 24px; padding: 0; font-size: 1.0625rem; line-height: 1.6; }
+  .wo__skeleton { border-radius: 28px; }
+}

@@ -1,0 +1,581 @@
+/* Explorar en escritorio, diseño 2 (diciembre de 2026).
+   Va después de home.component.css y home-blocks.css, así que también afina
+   lo que se define allí. El móvil (la app) no se toca: todo lo de aquí vive en
+   bloques `.only-desk` o dentro de `min-width: 1025px`. */
+
+
+/* ══════════ HERO: el cartel ══════════
+   A sangre y menta en los dos temas, como la página de Bipsy en giralabs.es.
+   El titular a dos líneas y enorme a la izquierda; Bip de cuerpo entero a la
+   derecha, de pie sobre el borde de abajo con su sombra; el buscador blanco
+   debajo del titular. Sube por detrás de la barra, que aquí es transparente. */
+.poster {
+  position: relative;
+  /* Por encima de `.wrap`: los paneles del buscador son hijos del hero. */
+  z-index: 2;
+  margin-top: -80px;
+  min-height: min(820px, calc(100vh - 40px));
+  padding: 132px var(--page-gutter) 64px;
+  display: flex;
+  align-items: center;
+
+  /* Dentro manda siempre el tema claro: el menta es igual de día y de noche. */
+  --clr-text: #1A2529;
+  --clr-text-2: #3D4B45;
+  --clr-text-3: #56625C;
+  --clr-surface: #FFFFFF;
+  --clr-surface-hover: #F0F3F1;
+  --clr-border: #E1E6E3;
+  --clr-field: #F0F3F1;
+  --clr-subtle: #D9E0DC;
+  --clr-base: #ECEEED;
+  --clr-mint: #2E343B;
+  --clr-mint-hover: #44544B;
+  --clr-mint-text: #C0EED3;
+  --clr-mint-dim: rgba(46, 52, 59, 0.08);
+  --clr-accent-ink: #2C7A58;
+  color: var(--brand-ink);
+  color-scheme: light;
+}
+
+.poster__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 56px 56px;
+  background:
+    radial-gradient(42% 60% at 76% 62%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(50% 50% at 10% 0%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(170deg, #E6FAEF 0%, var(--brand-mint) 55%, var(--brand-mint-2) 100%);
+  pointer-events: none;
+}
+
+.poster__inner {
+  position: relative;
+  z-index: 3;
+  width: min(var(--page-w), 100%);
+  margin: 0 auto;
+}
+
+.poster__title {
+  font-family: var(--ff-display);
+  font-size: clamp(4.5rem, 8.4vw, 8.25rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.042em;
+  color: var(--brand-ink);
+}
+
+.poster__line {
+  display: block;
+  animation: poster-up .8s var(--ease-out) backwards;
+}
+
+.poster__line--em {
+  padding-bottom: 0.06em;
+  color: var(--brand-green);
+  animation-delay: .08s;
+}
+
+.poster__sub {
+  max-width: 42ch;
+  margin: 30px 0 36px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #33413B;
+  animation: poster-up .8s var(--ease-out) .16s backwards;
+}
+
+/* El buscador grande, blanco y con una sombra larga que lo despega del menta. */
+.poster__search {
+  display: block;
+  width: min(820px, 64%);
+  animation: poster-up .8s var(--ease-out) .22s backwards;
+}
+
+.poster ::ng-deep .sbar--hero {
+  width: 100%;
+  height: 84px;
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 30px 70px -28px rgba(26, 37, 41, 0.45), 0 2px 6px rgba(26, 37, 41, 0.06);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.poster ::ng-deep .sbar--hero:focus-within {
+  box-shadow: 0 30px 70px -28px rgba(26, 37, 41, 0.45), 0 0 0 3px var(--brand-ink);
+}
+
+.poster__popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  animation: poster-up .8s var(--ease-out) .28s backwards;
+}
+
+.poster__popular-label {
+  margin-right: 4px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #33413B;
+}
+
+.poster__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.66);
+  color: var(--brand-ink);
+  font-family: var(--ff);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+
+.poster__pill:hover { background: #fff; }
+.poster__pill:active { transform: scale(.97); }
+.poster__pill .material-symbols-rounded { font-size: 19px; color: var(--brand-green); }
+
+/* Bip: de pie sobre el borde de abajo, a la derecha, con su sombra. */
+.poster__bip {
+  position: absolute;
+  z-index: 2;
+  right: max(var(--page-gutter), calc(50% - var(--page-w) / 2 + 8px));
+  bottom: 22px;
+  height: min(680px, 48vw, calc(100% - 120px));
+  --bip-shadow: drop-shadow(0 30px 34px rgba(26, 37, 41, 0.22));
+  animation: poster-bip 1s var(--ease-out) .1s backwards;
+}
+
+.poster__ground {
+  position: absolute;
+  z-index: 1;
+  right: max(var(--page-gutter), calc(50% - var(--page-w) / 2 + 8px));
+  bottom: 0;
+  width: min(420px, 30vw);
+  height: 48px;
+  translate: 6% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(26, 37, 41, 0.18), transparent);
+  pointer-events: none;
+}
+
+@keyframes poster-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes poster-bip {
+  from { opacity: 0; transform: translateY(60px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Bip saluda con el animado de giralabs (bip_hello_animated), pero nítido:
+   el cuerpo es el original de 2000 px encajado en el lienzo de ese animado
+   (400x711) y encima va solo la mano, un webp animado en su rectángulo. Lo
+   genera renders/web_v2/wave.js, que también da estos porcentajes. */
+.bip-wave {
+  position: absolute;
+  display: block;
+  aspect-ratio: 400 / 711;
+}
+
+.bip-wave__body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* La sombra en cada capa y no en el contenedor: la mano animada va en su
+   propia capa y, con el filtro en el padre, la sombra se cortaba en su
+   recuadro y se veía un rectángulo más claro. */
+.bip-wave__body,
+.bip-wave__hand { filter: var(--bip-shadow, none); }
+
+.bip-wave__hand {
+  position: absolute;
+  left: 0;
+  top: 49.226%;
+  width: 37.5%;
+  height: 26.02%;
+}
+@media (max-width: 1240px) {
+  .poster__search { width: min(760px, 70%); }
+}
+
+@media (max-width: 1120px) {
+  .poster__search { width: 72%; }
+  .poster__sub { max-width: 34ch; }
+}
+
+/* ══════════ ESCRITORIO: el resto de Explorar ══════════ */
+@media (min-width: 1025px) {
+  .wrap { width: min(var(--page-w), 100% - 2 * var(--page-gutter)); padding-bottom: 0; }
+
+  /* Tu próxima cita, despegada como una tarjeta. */
+  .ticket { margin-top: 28px; padding: 16px 20px 16px 16px; box-shadow: var(--shadow-soft); }
+  .ticket__title { font-size: 1.375rem; }
+  .ticket__meta { font-size: 0.9375rem; }
+  .ticket__eyebrow { font-size: 0.75rem; }
+
+  /* ── Categorías: una fila de píldoras ── */
+  .cats { margin-top: 56px; }
+  .cats__head { margin-bottom: 20px; }
+  .cats__title { font-size: 1.875rem; font-weight: 800; letter-spacing: var(--track-tight); }
+  .cats__sub { margin-top: 6px; font-size: 1rem; }
+  .cats__row { gap: 10px; padding: 4px 64px 12px 2px; }
+
+  .cat-card,
+  .cat-card-skeleton { height: 52px; min-width: 0; border-radius: var(--r-pill); }
+  .cat-card-skeleton { width: 140px; }
+
+  .cat-card {
+    flex-direction: row;
+    gap: 8px;
+    padding: 0 20px 0 16px;
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .cat-card:hover { background: var(--clr-surface-hover); color: var(--clr-text); }
+  .cat-card__icon { color: var(--clr-accent-ink); }
+  .cat-card__icon .material-symbols-rounded { font-size: 22px; }
+  .cat-card__name { font-size: 0.9375rem; font-weight: 700; }
+
+  .cat-card--on,
+  .cat-card--on:hover { background: var(--clr-mint); color: var(--clr-mint-text); }
+  .cat-card--on .cat-card__icon { color: inherit; }
+
+  .arrow { width: 44px; height: 44px; box-shadow: var(--shadow-soft); }
+
+  /* ── Ubicación ── */
+  .locate { margin-top: 20px; padding: 8px 8px 8px 20px; }
+  .locate__text { font-size: 0.9375rem; }
+  .locate__btn { height: 40px; padding: 0 20px; font-size: 0.875rem; box-shadow: var(--shadow-soft); }
+
+  /* ── Cabeceras de bloque: las mismas que las filas ── */
+  .blk-head { margin: 0 0 20px; }
+  .blk-head__title { font-size: 1.875rem; font-weight: 800; letter-spacing: var(--track-tight); }
+  .blk-head__sub { margin-top: 6px; font-size: 1rem; }
+
+  .cities, .voices { margin: 72px 0 0; }
+  .city__text strong { font-size: 1.5rem; }
+  .voice { padding: 26px; }
+  .voice__text { font-size: 1.0625rem; }
+  .voice__who { font-size: 0.875rem; }
+
+  /* ── El mapa: bloque oscuro de la marca con el mapa menta ── */
+  /* Claro (blanco de día, grafito de noche) para no ir carbón tras carbón
+     después de «Así funciona». */
+  .mapband {
+    margin: 72px 0 0;
+    min-height: 360px;
+    border-radius: 40px;
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .mapband__text { padding: 56px; }
+  .mapband__eyebrow { font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clr-accent-ink); }
+  .mapband__eyebrow .material-symbols-rounded { color: var(--clr-accent-ink); }
+  .mapband__title { margin-top: 14px; font-size: var(--fs-section); letter-spacing: var(--track-tight); color: var(--clr-text); }
+  .mapband__lead { margin-top: 14px; font-size: 1.0625rem; color: var(--clr-text-2); }
+  .mapband__cta { margin-top: 28px; height: 52px; padding: 0 26px; font-size: 0.9375rem; background: var(--clr-mint); color: var(--clr-mint-text); }
+  .mapband:focus-visible { box-shadow: 0 0 0 3px var(--clr-base), 0 0 0 5px var(--clr-mint); outline: none; }
+
+  /* ── Inicia sesión: tarjeta con Bip ── */
+  .join {
+    margin: 72px 0 0;
+    padding: 36px 48px 36px 36px;
+    border-radius: 40px;
+    background: var(--clr-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .join__title { font-size: 2rem; letter-spacing: var(--track-tight); }
+  .join__lead { font-size: 1.0625rem; }
+  .join__btn { height: 52px; padding: 0 26px; font-size: 0.9375rem; }
+
+  /* En escritorio sobra: la barra ya tiene «Iniciar sesión» y «Crear cuenta». */
+  .join { display: none; }
+}
+
+/* ══════════ ASÍ FUNCIONA ══════════ */
+.how {
+  margin: 72px 0 0;
+  padding: 80px 64px 72px;
+  border-radius: 44px;
+  text-align: center;
+}
+
+.how__eyebrow { color: var(--brand-mint); }
+
+.how__title {
+  margin: 14px auto 0;
+  max-width: 18ch;
+  font-family: var(--ff-display);
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--track-tight);
+  text-wrap: balance;
+}
+
+.how__title em { font-style: italic; font-weight: 700; color: var(--brand-mint); }
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  margin: 64px auto 0;
+  max-width: 1000px;
+  list-style: none;
+}
+
+.how__step { display: flex; flex-direction: column; align-items: center; }
+
+/* Cada paso, Bip en un arco menta: una ventana de escaparate con él de pie
+   dentro. El número se monta sobre el borde de abajo. */
+.how__stage {
+  position: relative;
+  display: block;
+  width: min(260px, 100%);
+  height: 280px;
+  overflow: hidden;
+  border-radius: 130px 130px 32px 32px;
+  background:
+    radial-gradient(60% 50% at 50% 30%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, var(--brand-mint-3) 0%, var(--brand-mint) 60%, var(--brand-mint-2) 100%);
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.how__bip {
+  position: absolute;
+  left: 50%;
+  bottom: -38px;
+  height: 270px;
+  width: auto;
+  translate: -50% 0;
+  filter: drop-shadow(0 14px 18px rgba(26, 37, 41, 0.25));
+  transition: transform var(--dur-3) var(--ease-out);
+  transform-origin: 50% 100%;
+}
+
+.how__step:hover .how__bip { transform: translateY(-8px) rotate(-2deg); }
+
+.how__step .how__num { margin-top: -24px; box-shadow: 0 0 0 6px var(--blk-dark); }
+.how__num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand-mint);
+  color: var(--brand-ink);
+  font-family: var(--ff-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.how__name {
+  margin-top: 16px;
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.how__text {
+  margin-top: 8px;
+  max-width: 30ch;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(245, 247, 246, 0.74);
+}
+
+.how__cta { margin-top: 56px; }
+
+/* ══════════ LAS APPS ══════════ */
+.apps2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 72px;
+}
+
+.apps2__card {
+  position: relative;
+  display: flex;
+  min-height: 400px;
+  border-radius: 40px;
+  overflow: hidden;
+  scroll-margin: 120px;
+}
+
+.apps2__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 56%;
+  padding: 44px 0 44px 44px;
+}
+
+.apps2__logo { display: block; height: 30px; width: auto; margin-bottom: 28px; }
+
+.apps2__badge {
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: var(--clr-warn);
+  color: #15171A;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.apps2__title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.875rem, 2.6vw, 2.375rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--track-tight);
+}
+
+.apps2__title em { display: block; font-style: italic; font-weight: 700; }
+.apps2__card--client .apps2__title em { color: var(--brand-green); }
+.apps2__card--business .apps2__title em { color: var(--brand-mint); }
+
+.apps2__lead {
+  margin-top: 14px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.apps2__card--client .apps2__lead { color: #33413B; }
+.apps2__card--business .apps2__lead { color: rgba(245, 247, 246, 0.74); }
+
+.apps2__stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 28px; }
+.apps2__stores a { display: block; height: 44px; border-radius: 8px; transition: opacity var(--dur-2) var(--ease-out); }
+.apps2__stores a:hover { opacity: .85; }
+.apps2__stores img { display: block; height: 100%; width: auto; }
+
+.apps2__cta { margin-top: auto; }
+
+.apps2__img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  max-width: 340px;
+  height: auto;
+  pointer-events: none;
+}
+
+@media (max-width: 1180px) {
+  .apps2 { grid-template-columns: 1fr; }
+  .apps2__img { width: 40%; }
+}
+
+@media (max-width: 1100px) {
+  .how { padding: 64px 40px; }
+  .how__steps { gap: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster__line, .poster__sub, .poster__search, .poster__popular, .poster__bip { animation: none; }
+}
+
+/* ══════════ MÓVIL: el cartel de quien llega sin cuenta ══════════
+   El cartel de escritorio en pequeño: menta a sangre hasta los bordes de la
+   pantalla, logotipo y «Entrar» arriba, el titular grande a la izquierda y
+   Bip de cuerpo entero a la derecha, de pie sobre el borde redondeado. Debajo
+   sigue la cabecera de la app (buscador y círculos). */
+.mhero {
+  position: relative;
+  overflow: hidden;
+  min-height: 430px;
+  margin: -20px -20px 20px;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 28px;
+  border-radius: 0 0 36px 36px;
+  background:
+    radial-gradient(70% 50% at 85% 70%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(170deg, #E6FAEF 0%, var(--brand-mint) 55%, var(--brand-mint-2) 100%);
+  color: var(--brand-ink);
+}
+
+.mhero__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 44px;
+}
+
+.mhero__logo { display: block; width: 104px; height: auto; }
+
+.mhero__enter {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--r-pill);
+  background: var(--brand-ink);
+  color: var(--brand-mint);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mhero__title {
+  position: relative;
+  z-index: 2;
+  max-width: 7.2em;
+  font-family: var(--ff-display);
+  font-size: clamp(2.75rem, 13.4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--brand-ink);
+}
+
+.mhero__title em { display: block; font-style: normal; color: var(--brand-green); }
+
+.mhero__sub {
+  position: relative;
+  z-index: 2;
+  max-width: 54%;
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #33413B;
+}
+
+.mhero__bip {
+  position: absolute;
+  z-index: 1;
+  right: -6px;
+  bottom: 0;
+  height: 250px;
+  --bip-shadow: drop-shadow(0 16px 20px rgba(26, 37, 41, 0.2));
+}
+
+.mhero :focus-visible { box-shadow: 0 0 0 3px var(--brand-mint), 0 0 0 5px var(--brand-ink); outline: none; }

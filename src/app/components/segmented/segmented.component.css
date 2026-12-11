@@ -56,3 +56,12 @@
 @media (prefers-reduced-motion: reduce) {
   .seg__thumb { transition: none; }
 }
+
+/* Diseño 2: 40 de alto y letra de 14 en escritorio, y foco visible por
+   teclado en cada opción. En el móvil se queda el control del sistema. */
+.seg__item:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--clr-mint); }
+@media (min-width: 1025px) {
+  .seg { height: 44px; border-radius: var(--r-pill); }
+  .seg__thumb { border-radius: var(--r-pill); box-shadow: 0 1px 3px rgba(26, 37, 41, 0.12); }
+  .seg__item { font-size: 0.875rem; border-radius: var(--r-pill); }
+}

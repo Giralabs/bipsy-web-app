@@ -177,3 +177,38 @@
   }
   .biz-promo-link { display: none; }
 }
+
+/* ══════════ DISEÑO 2 ══════════
+   El mismo ancho que la página, botones de 44 y letra de 15. En claro, el
+   botón secundario se despega con la sombra suave de la web. */
+.navbar { height: 80px; }
+.navbar-inner { width: min(var(--page-w), 100% - 2 * var(--page-gutter)); }
+.navbar-logo-img { height: 34px; }
+
+.nav-link,
+.biz-promo-link,
+.nav-btn { height: 44px; font-size: 0.9375rem; }
+
+.nav-link { padding: 0 16px; }
+.nav-btn { padding: 0 20px; }
+.nav-btn:not(.nav-btn--primary) { box-shadow: var(--shadow-soft); }
+.user-badge { width: 44px; height: 44px; }
+.nav-badge { min-width: 20px; height: 20px; font-size: 0.6875rem; }
+
+.navbar--over-hero :focus-visible { box-shadow: 0 0 0 3px #C0EED3, 0 0 0 5px #1A2529; }
+
+/* Sobre el hero de la portada: transparente y con los colores del tema claro,
+   porque debajo está el menta de la marca en los dos temas. */
+.navbar--over-hero {
+  background: transparent;
+  --clr-text: #1A2529;
+  --clr-text-2: #33413B;
+  --clr-surface: rgba(255, 255, 255, 0.72);
+  --clr-surface-hover: #FFFFFF;
+  --clr-mint: #1A2529;
+  --clr-mint-hover: #2E343B;
+  --clr-mint-text: #C0EED3;
+  --shadow-soft: none;
+}
+
+.navbar--over-hero :focus-visible { box-shadow: 0 0 0 3px #C0EED3, 0 0 0 5px #1A2529; }

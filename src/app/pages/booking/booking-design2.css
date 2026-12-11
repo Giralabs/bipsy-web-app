@@ -1,0 +1,114 @@
+/* Pedir cita, diseño 2 (diciembre de 2026). Va después de las otras dos
+   hojas del flujo. El móvil conserva la pantalla de la app: allí solo sube la
+   letra que bajaba de 12 px. En escritorio, el paso a la izquierda en una
+   tarjeta y el resumen a la derecha con la cabecera en menta de la marca. */
+
+/* ── Móvil: solo legibilidad ── */
+.bf__row-meta,
+.bf__svc-meta,
+.bf__svc-place,
+.bf__foot,
+.bfa__note { font-size: .8125rem; }
+.bf__svc-meta .material-symbols-rounded,
+.bf__svc-place .material-symbols-rounded { font-size: 14px; }
+.bf__header { font-size: .75rem; }
+
+@media (min-width: 1025px) {
+  .bf { padding: 48px var(--page-gutter) var(--section-gap); }
+  .bf__inner { max-width: 640px; }
+  .bf__inner--split {
+    max-width: 1120px;
+    grid-template-columns: minmax(0, 1fr) 384px;
+    gap: 64px;
+  }
+
+  .bf__body { padding-top: 36px; }
+  .bf__intro { margin-bottom: 20px; font-size: 1.0625rem; }
+
+  /* ── Servicios: la misma carta en tarjeta que la ficha ── */
+  .bf__svcs {
+    padding: 8px;
+    border-radius: 32px;
+    background: var(--clr-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .bf__svc { min-height: 92px; padding: 0 12px 0 16px; border-radius: 24px; box-shadow: none; }
+  /* Filo recto entre filas, como en la ficha. */
+  .bf__svcs > li { position: relative; }
+  .bf__svcs > li + li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: var(--clr-border);
+  }
+  .bf__svcs > li:hover::before,
+  .bf__svcs > li:hover + li::before,
+  .bf__svcs > li:focus-within::before,
+  .bf__svcs > li:focus-within + li::before { opacity: 0; }
+  .bf__svc:hover { background: var(--clr-surface-hover); border-radius: 24px; }
+  .bf__svc:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--clr-mint); }
+  .bf__svc-thumb { flex-basis: 68px; width: 68px; height: 68px; margin: 12px 0; border-radius: 18px; }
+  .bf__svc-info { padding: 18px 16px; gap: 6px; }
+  .bf__svc-name { font-size: 1.0625rem; font-weight: 700; }
+  .bf__svc-desc { font-size: .875rem; line-height: 1.5; }
+  .bf__svc-meta { gap: 6px; font-size: .875rem; }
+  .bf__svc-price { margin-left: 10px; font-size: 1rem; font-weight: 800; color: var(--clr-text); }
+
+  /* ── Filas sueltas y listas agrupadas ── */
+  .bf__row { padding: 18px 20px; border-radius: 24px; box-shadow: var(--shadow-soft); }
+  .bf__row-title { font-size: 1.0625rem; font-weight: 700; }
+  .bf__row-sub { font-size: .9375rem; }
+  .bf__row-price { font-size: 1.0625rem; font-weight: 800; }
+
+  .bf__group { border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .bf__opt { min-height: 64px; padding: 14px 20px; font-size: 1rem; }
+  .bf__opt:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--clr-mint); }
+  .bf__opt-value { font-size: 1rem; }
+
+  /* ── Confirmar ── */
+  .bf__header { padding: 0 8px 10px; font-size: .8125rem; font-weight: 800; letter-spacing: .08em; color: var(--clr-accent-ink); }
+  .bf__header--gap { margin-top: 36px; }
+  .bf__sum { border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .bf__sum-row { padding: 16px 22px; }
+  .bf__sum-row dt,
+  .bf__sum-row dd { font-size: 1rem; }
+  .bf__sum-row--total dd { font-size: 1.125rem; font-weight: 800; }
+  .bf__foot { padding: 10px 8px 0; font-size: .875rem; }
+
+  .bf__policy { margin-top: 28px; padding: 22px; border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .bf__policy-title { font-size: 1.0625rem; }
+  .bf__policy-amount { font-size: 1.25rem; }
+  .bf__policy-text { font-size: .9375rem; }
+  .bf__policy-check { min-height: 44px; align-items: center; font-size: .9375rem; }
+  .bf__policy-check input { width: 22px; height: 22px; }
+
+  .bf__card-notice { padding: 16px 20px; border-radius: 20px; font-size: .9375rem; }
+
+  /* Los botones del paso: píldoras de 52. */
+  .bf__main .flow__actions { margin-top: 32px; }
+
+  /* ── Resultado ── */
+  .bf__result { padding-top: 56px; }
+  .bf__result-icon { font-size: 72px; color: var(--clr-accent-ink); }
+
+  /* ══════════ RESUMEN (lateral) ══════════ */
+  .bf__aside { top: 112px; }
+
+  .bfa { border-radius: 32px; box-shadow: var(--shadow-soft); }
+  .bfa__cover { aspect-ratio: 16 / 8; }
+  .bfa__body { padding: 24px 26px 26px; }
+  .bfa__biz { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
+  .bfa__addr { margin-top: 4px; font-size: .875rem; }
+  .bfa__list { margin-top: 18px; }
+  .bfa__row { padding: 12px 0; }
+  .bfa__row dt,
+  .bfa__row dd { font-size: .9375rem; }
+
+  .bfa__total { margin-top: 8px; padding-top: 16px; font-size: 1rem; }
+  .bfa__total strong { font-family: var(--ff-display); font-size: 1.75rem; letter-spacing: -.03em; }
+  .bfa__note { padding: 14px 10px 0; font-size: .875rem; }
+}

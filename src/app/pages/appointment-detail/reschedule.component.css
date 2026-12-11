@@ -142,3 +142,32 @@
 .rs__aside-row dt { font-size: 0.75rem; font-weight: 600; color: var(--clr-text-2); }
 .rs__aside-row dd { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--clr-text); }
 .rs__aside-row dd.rs__aside-todo { font-weight: 500; color: var(--clr-text-3); }
+
+/* Diseño 2: la etiqueta del lateral, a 12 px como mínimo. */
+.rs__aside-label { font-size: 0.75rem; }
+
+/* ══════════ DISEÑO 2 · ESCRITORIO ══════════
+   Más aire, tarjetas con su sombra suave en claro y el lateral como una ficha
+   de la cita: el servicio en grande y la etiqueta en el verde de acento. */
+@media (min-width: 1025px) {
+  .rs { padding-top: 48px; }
+  .rs__inner--split { max-width: 1040px; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; }
+  .rs__intro { font-size: 1rem; margin-bottom: 20px; }
+
+  .rs__when { padding: 22px 24px; border-radius: 24px; box-shadow: var(--shadow-soft); }
+  .rs__when-row dt, .rs__when-row dd { font-size: 1rem; }
+  .rs__arrow { margin: 12px 0; font-size: 20px; color: var(--clr-accent-ink); }
+
+  .rs__fee { padding: 16px 20px; border-radius: 20px; font-size: 0.9375rem; box-shadow: var(--shadow-soft); }
+
+  .rs__aside { padding: 28px; border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .rs__aside-label { font-size: 0.75rem; font-weight: 800; letter-spacing: .1em; color: var(--clr-accent-ink); }
+  .rs__aside-service { margin-top: 10px; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  .rs__aside-biz { margin-top: 4px; font-size: 0.9375rem; }
+  .rs__aside-list { margin-top: 20px; }
+  .rs__aside-row { padding: 12px 0; }
+  .rs__aside-row dt { font-size: 0.8125rem; }
+  .rs__aside-row dd { font-size: 1rem; }
+
+  .rs__done-icon { font-size: 72px; color: var(--clr-accent-ink); }
+}

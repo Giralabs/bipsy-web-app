@@ -144,11 +144,26 @@
 .bf__svc-price { margin-left: 8px; font-size: .875rem; font-weight: 700; color: var(--clr-mint); white-space: nowrap; }
 .bf__svc-go { flex: 0 0 auto; align-self: center; padding-right: 14px; font-size: 14px; color: var(--clr-text-3); }
 
-/* En escritorio la tarjeta crece como en la ficha: con su descripción. */
+/* En escritorio, la misma lista limpia que en la ficha: una fila por
+   servicio con su filo, sin el bloque gris del icono genérico (la foto del
+   servicio, si la hay, se queda) y con la descripción a la vista. */
 @media (min-width: 1025px) {
-  .bf__svc { height: 116px; }
-  .bf__svc-thumb { flex-basis: 116px; width: 116px; }
-  .bf__svc-info { padding: 14px 16px; gap: 6px; }
+  .bf__svcs { gap: 0; }
+  .bf__svc {
+    height: auto;
+    min-height: 84px;
+    padding: 0 4px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: inset 0 -1px 0 var(--clr-border);
+    transition: background-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out);
+  }
+  .bf__svcs > li:last-child .bf__svc { box-shadow: none; }
+  .bf__svc:hover { background: var(--clr-card); border-radius: var(--r-md); box-shadow: none; }
+  .bf__svc:active { transform: scale(.99); }
+  .bf__svc-thumb { flex-basis: 64px; width: 64px; height: 64px; margin: 10px 0; border-radius: var(--r-sm); }
+  .bf__svc-thumb--icon { display: none; }
+  .bf__svc-info { padding: 16px 12px; gap: 4px; }
   .bf__svc-name { font-size: 1rem; }
   .bf__svc-desc {
     display: -webkit-box;

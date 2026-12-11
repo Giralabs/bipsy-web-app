@@ -21,7 +21,10 @@
 
     @if (!isAuthenticated && !isLoading) {
       <div class="empty-state">
-        <span class="material-symbols-rounded">lock</span>
+        <!-- En escritorio, Bip en su mesa en lugar del candado. -->
+        <img class="rv-empty__bip only-desk" src="assets_web/bip-support.webp" alt="" width="200" height="200"
+             loading="lazy" decoding="async" />
+        <span class="material-symbols-rounded only-touch" aria-hidden="true">lock</span>
         <h3>Entra para ver tus reseñas</h3>
         <p>Con tu cuenta puedes valorar los sitios donde has reservado.</p>
         <app-button variant="primary" icon="login" (onClick)="goToLogin()">Iniciar sesión</app-button>

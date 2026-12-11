@@ -1,13 +1,17 @@
 <!-- La única cabecera de escritorio. Antes eran dos —esta y otra fija con el
      buscador que la tapaba al bajar—, y al hacer scroll la página cambiaba de
      cabecera sin avisar. -->
-<header class="navbar" [class.navbar--scrolled]="scrolled">
+<header class="navbar" [class.navbar--scrolled]="scrolled" [class.navbar--over-hero]="overHero">
   <div class="navbar-inner">
-    <a routerLink="/" class="navbar-logo" aria-label="Bipsy · inicio">
-      <picture>
-        <source media="(prefers-color-scheme: light)" srcset="assets_web/bipsy-horizontal-carbon.webp" />
-        <img src="assets_web/bipsy-horizontal-mint.webp" alt="" class="navbar-logo-img" width="115" height="32" />
-      </picture>
+    <a routerLink="/" class="navbar-logo" aria-label="Bipsy, inicio">
+      @if (overHero) {
+        <img src="assets_web/bipsy-horizontal-carbon.webp" alt="" class="navbar-logo-img" width="115" height="32" />
+      } @else {
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="assets_web/bipsy-horizontal-carbon.webp" />
+          <img src="assets_web/bipsy-horizontal-mint.webp" alt="" class="navbar-logo-img" width="115" height="32" />
+        </picture>
+      }
     </a>
 
     <!-- El buscador: siempre, salvo en lo alto de la portada, donde ya está

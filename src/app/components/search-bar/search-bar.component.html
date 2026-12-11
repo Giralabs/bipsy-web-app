@@ -34,8 +34,13 @@
     <span class="sbar__value" [class.sbar__value--set]="date || slot !== 'any'">{{ whenLabel }}</span>
   </button>
 
-  <button type="button" class="sbar__go" (click)="submit()" aria-label="Buscar">
-    <span class="material-symbols-rounded">search</span>
+  <!-- En el grande de la portada el botón dice «Buscar» con letras; en el de
+       la barra, que es estrecho, basta la lupa. -->
+  <button type="button" class="sbar__go" (click)="submit()" [attr.aria-label]="variant === 'hero' ? null : 'Buscar'">
+    <span class="material-symbols-rounded" aria-hidden="true">search</span>
+    @if (variant === 'hero') {
+      <span class="sbar__go-label">Buscar</span>
+    }
   </button>
 </div>
 

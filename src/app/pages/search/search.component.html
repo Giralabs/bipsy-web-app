@@ -223,8 +223,12 @@
             <!-- El de `_ResultsSlivers`: «Ver todo» siempre, que deja la
                  búsqueda en blanco. Antes el botón solo salía con filtros, y
                  quien había escrito un nombre sin resultados no tenía salida. -->
-            <div class="empty-state">
-              <span class="material-symbols-rounded" aria-hidden="true">travel_explore</span>
+            <!-- En escritorio, Bip delante de una tienda en lugar del icono:
+                 un vacío de página entera con un símbolo gris se leía frío. -->
+            <div class="empty-state results-empty">
+              <img class="results-empty__bip only-desk" src="assets_web/bip-shop-2026-12-520.webp" alt=""
+                   width="520" height="564" loading="lazy" decoding="async" />
+              <span class="material-symbols-rounded only-touch" aria-hidden="true">travel_explore</span>
               <h3>Sin resultados</h3>
               <p>Prueba con otra búsqueda o quita algunos filtros.</p>
               <app-button variant="secondary" icon="refresh" (onClick)="showEverything()">Ver todo</app-button>

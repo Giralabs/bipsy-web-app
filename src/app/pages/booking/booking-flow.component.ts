@@ -58,6 +58,7 @@ import { primaryCategory, servicePriceMax } from '../../models/bipsy.models';
 import { servicePriceLabel } from '../../shared/prices';
 import { BookingPlaceStepComponent } from './booking-place-step.component';
 import { AttendeeSheetComponent } from './attendee-sheet.component';
+import { VerifiedBadgeComponent } from '../../components/verified-badge/verified-badge.component';
 
 /** Los pasos que cuentan en la barra de progreso. */
 type FlowStep = 'service' | 'place' | 'worker' | 'date' | 'time' | 'confirm';
@@ -95,6 +96,7 @@ const MAX_FEE_CENTS = 10_000;
     CommonModule,
     FormsModule,
     ButtonComponent,
+    VerifiedBadgeComponent,
     AddCardSheetComponent,
     AvatarComponent,
     LoginFormComponent,
@@ -107,7 +109,7 @@ const MAX_FEE_CENTS = 10_000;
     WaitlistJoinSheetComponent,
   ],
   templateUrl: './booking-flow.component.html',
-  styleUrls: ['./booking-flow.component.css', './booking-confirm.css'],
+  styleUrls: ['./booking-flow.component.css', './booking-confirm.css', './booking-design2.css'],
 })
 export class BookingFlowComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);

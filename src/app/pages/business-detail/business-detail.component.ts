@@ -31,6 +31,7 @@ import { isAwaitingCustomer } from '../../models/confirm.models';
 import { ButtonComponent } from '../../components/button/button.component';
 import { ReportSheetComponent } from '../../components/report-sheet/report-sheet.component';
 import { BlockedBannerComponent } from '../../components/blocked-banner/blocked-banner.component';
+import { VerifiedBadgeComponent } from '../../components/verified-badge/verified-badge.component';
 import { SocialLink, businessSocialLinks } from '../../models/business-social.models';
 import { duration, euros, parseLocal } from '../../shared/dates';
 import { servicePriceLabel } from '../../shared/prices';
@@ -95,9 +96,9 @@ const WEEKDAYS: { code: string; label: string }[] = [
 @Component({
   selector: 'app-business-detail',
   standalone: true,
-  imports: [CommonModule, ButtonComponent, ReportSheetComponent, PortfolioViewerComponent, BlockedBannerComponent, ImgFadeDirective],
+  imports: [CommonModule, ButtonComponent, ReportSheetComponent, PortfolioViewerComponent, BlockedBannerComponent, ImgFadeDirective, VerifiedBadgeComponent],
   templateUrl: './business-detail.component.html',
-  styleUrl: './business-detail.component.css',
+  styleUrls: ['./business-detail.component.css', './business-detail-design2.css'],
 })
 export class BusinessDetailComponent implements OnInit, OnDestroy {
   private readonly meta = inject(PageMetaService);

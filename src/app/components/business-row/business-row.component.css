@@ -190,3 +190,32 @@
     scroll-padding-left: 20px;
   }
 }
+
+/* ══════════ DISEÑO 2 — escritorio ══════════
+   Titular de sección de verdad, «Ver todos» como botón y flechas del mismo
+   alto. El móvil se queda como la app. */
+@media (min-width: 1025px) {
+  .row { margin: 64px 0 0; }
+  .row__head { margin-top: 0; margin-bottom: 20px; }
+  .row__title { font-size: 1.875rem; font-weight: 800; letter-spacing: var(--track-tight); line-height: 1.05; }
+  .row__subtitle { margin-top: 6px; font-size: 1rem; }
+  .row__scroll { gap: 24px; }
+  .row__item { flex: 0 0 calc((100% - 3 * 24px) / 4); }
+
+  .row__link {
+    height: 44px;
+    padding: 0 14px 0 18px;
+    border-radius: var(--r-pill);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    font-size: 0.9375rem;
+    box-shadow: var(--shadow-soft);
+    transition: background-color var(--dur-2) var(--ease-out);
+  }
+
+  .row__link:hover { opacity: 1; background: var(--clr-surface-hover); }
+  .row__arrow { width: 44px; height: 44px; box-shadow: var(--shadow-soft); }
+  .row__empty { padding: 22px 24px; box-shadow: var(--shadow-soft); }
+  .row__empty-text { font-size: 0.9375rem; }
+  .row__empty-btn { height: 44px; font-size: 0.875rem; }
+}

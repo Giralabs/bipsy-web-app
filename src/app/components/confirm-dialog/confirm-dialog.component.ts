@@ -102,6 +102,15 @@ import { DialogService } from '../../core/dialog.service';
     .cdlg__btn--text-danger { color: var(--clr-danger); }
     .cdlg__btn--cancel { background: transparent; color: var(--clr-text-2); }
     .cdlg__btn--cancel:hover { background: var(--clr-field); }
+    .cdlg__btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    /* Diseño 2: en escritorio, el titular en Bricolage y botones de píldora,
+       como el resto de la web. */
+    @media (min-width: 1025px) {
+      .cdlg { max-width: 440px; padding: 32px 28px 24px; }
+      .cdlg .sheet__title { font-family: var(--ff-display); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+      .cdlg__msg { font-size: 1rem; }
+      .cdlg__btn { height: 52px; border-radius: var(--r-pill); }
+    }
   `],
 })
 export class ConfirmDialogComponent {

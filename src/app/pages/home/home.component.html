@@ -9,6 +9,28 @@
   <header class="mhead only-touch">
     <!-- `_Header`: el saludo en UNA línea, del tamaño de «Mis citas» y
          «Chat», y tu foto en la esquina, que es por donde se entra a Perfil. -->
+    <!-- Diseño 2: quien llega sin cuenta (casi siempre desde Instagram o un
+         enlace) ve primero qué es Bipsy, en el bloque menta de la marca. Con
+         sesión, la cabecera de la app de siempre. -->
+    @if (sessionKnown && !isAuthenticated) {
+    <!-- El cartel de escritorio en pequeño: menta a sangre, el logotipo y
+         «Entrar» arriba, el titular grande y Bip entero a la derecha. -->
+    <div class="mhero">
+      <div class="mhero__top">
+        <img src="assets_web/bipsy-horizontal-carbon.webp" alt="Bipsy" class="mhero__logo" width="115" height="32" />
+        <a routerLink="/acceder" class="mhero__enter">Entrar</a>
+      </div>
+      <h1 class="mhero__title">Tu próxima cita, <em>sin llamar.</em></h1>
+      <p class="mhero__sub">Ves las horas libres de cada sitio y reservas en segundos.</p>
+      <span class="mhero__bip bip-wave" aria-hidden="true">
+        <img src="assets_web/bip-wave-body-2026-12-889.webp" alt="" class="bip-wave__body" width="500" height="889" fetchpriority="high" />
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets_web/bip-wave-hand-still-2026-12-889.webp" />
+          <img src="assets_web/bip-wave-hand-2026-12-889.webp" alt="" class="bip-wave__hand" width="188" height="231" />
+        </picture>
+      </span>
+    </div>
+    } @else {
     <div class="mhead__top">
       <h1 class="mhead__greeting">{{ greeting }}</h1>
       <!-- `ProfileAvatarButton`: el círculo en el acento y la ruedecita, que
@@ -23,6 +45,7 @@
         }
       </a>
     </div>
+    }
 
     <!-- `_ExploreSearchBar`: la píldora y los tres círculos de la app
          —Zona, Fecha y Filtros—. Cada uno abre su parte de Buscar. -->
@@ -56,61 +79,58 @@
 
   <!-- ══════════════════════════════════════════
        HERO — escritorio
-       Bip de pie sobre el disco menta, con la cabeza fuera de la tarjeta.
-       Nada flota a su alrededor: la única prueba que se enseña son los
-       negocios de verdad que hay en Bipsy.
+       Un cartel a sangre, como la página de Bipsy en giralabs.es: menta en
+       los dos temas, el titular enorme y Bip de cuerpo entero saludando a la
+       derecha, de pie sobre el borde. Debajo del titular, el buscador blanco.
+       Sin maquetas de móvil ni cifras.
        ══════════════════════════════════════════ -->
-  <section class="hero only-desk">
-    <div class="hero__card">
-      <span class="hero__stage" aria-hidden="true">
-        <span class="hero__disc"></span>
-      </span>
+  <section class="poster only-desk" aria-labelledby="hero-title">
+    <span class="poster__bg" aria-hidden="true"></span>
 
-      <div class="hero__text">
+    <div class="poster__inner">
+      <h1 class="poster__title" id="hero-title">
         @if (isAuthenticated && firstName) {
-          <p class="hero__hello">{{ dayPart }}, {{ firstName }}</p>
+          <span class="poster__line">¿Dónde reservas</span>
+          <span class="poster__line poster__line--em">hoy, {{ firstName }}?</span>
+        } @else {
+          <span class="poster__line">Tu próxima cita,</span>
+          <span class="poster__line poster__line--em">sin llamar.</span>
         }
-        <h1 class="hero__title">¿Dónde reservas <em>hoy?</em></h1>
-        <p class="hero__sub">
-          Barberías, peluquerías, estética, fisio y más. Ves los huecos libres y reservas en segundos.
-        </p>
+      </h1>
 
-        <app-search-bar variant="hero" />
+      <p class="poster__sub">
+        Barberías, peluquerías, estética, fisio y más. Ves las horas libres de cada sitio y reservas en segundos.
+      </p>
 
-        <div class="hero__foot">
-          @if (heroBusinesses.length >= 2) {
-            <a routerLink="/buscar" class="hero__proof">
-              <span class="hero__faces">
-                @for (biz of heroBusinesses; track biz.id) {
-                  <img [src]="businessImage(biz)" alt="" width="34" height="34" decoding="async" />
-                }
-              </span>
-              <span class="hero__proof-text">
-                <strong>{{ catalogCount >= 60 ? 'Más de 50' : catalogCount }} negocios</strong> ya reservan con Bipsy
-              </span>
-            </a>
-          }
+      <app-search-bar variant="hero" class="poster__search" />
 
-          @if (popularCategories.length) {
-            <div class="hero__popular">
-              @for (cat of popularCategories; track cat.id) {
-                <button type="button" class="hero__pill" (click)="toggleCategory(cat, true)">
-                  <span class="material-symbols-rounded">{{ getCategoryIcon(cat.code) }}</span>
-                  {{ cat.name }}
-                </button>
-              }
-            </div>
+      @if (popularCategories.length) {
+        <div class="poster__popular">
+          <span class="poster__popular-label">Lo más buscado</span>
+          @for (cat of popularCategories.slice(0, 4); track cat.id) {
+            <button type="button" class="poster__pill" (click)="toggleCategory(cat, true)">
+              <span class="material-symbols-rounded" aria-hidden="true">{{ getCategoryIcon(cat.code) }}</span>
+              {{ cat.name }}
+            </button>
           }
         </div>
-      </div>
-
-      <!-- Decorativo: el titular ya dice lo que hay que saber. Es lo más
-           grande de la primera pantalla, así que se pide con prioridad. -->
-      <img src="assets_web/bip-hello-500.webp" alt="" class="hero__mascot"
-           srcset="assets_web/bip-hello-500.webp 1x, assets_web/bip-hello-1000.webp 2x"
-           width="281" height="500" fetchpriority="high" />
-
+      }
     </div>
+
+    <!-- Bip, de cuerpo entero. Decorativo: el titular ya lo dice todo. -->
+    <span class="poster__ground" aria-hidden="true"></span>
+    <!-- El saludo de giralabs (bip_hello_animated), pero nítido: el cuerpo
+         sale del original de 2000 px y encima va solo la mano animada.
+         Lo genera renders/web_v2/wave.js. -->
+    <span class="poster__bip bip-wave" aria-hidden="true">
+      <img src="assets_web/bip-wave-body-2026-12-889.webp" alt="" class="bip-wave__body" width="500" height="889"
+           srcset="assets_web/bip-wave-body-2026-12-889.webp 500w, assets_web/bip-wave-body-2026-12-1422.webp 800w"
+           sizes="400px" fetchpriority="high" decoding="async" />
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets_web/bip-wave-hand-still-2026-12-889.webp" />
+        <img src="assets_web/bip-wave-hand-2026-12-889.webp" alt="" class="bip-wave__hand" width="188" height="231" decoding="async" />
+      </picture>
+    </span>
   </section>
   }
 
@@ -351,6 +371,44 @@
           />
         }
 
+        <!-- ══════════ ASÍ FUNCIONA ══════════
+             Para quien llega sin cuenta: tres pasos, cada uno con Bip en una
+             pose. Sin maquetas de móvil. Con sesión ya se sabe cómo va y no se enseña. -->
+        @if (desktop() && sessionKnown && !isAuthenticated) {
+          <section class="how blk-dark" aria-labelledby="how-title">
+            <header class="how__head">
+              <span class="eyebrow how__eyebrow">Así funciona</span>
+              <h2 class="how__title" id="how-title">Reservar te lleva <em>menos que una llamada</em></h2>
+            </header>
+
+            <ol class="how__steps">
+              <li class="how__step">
+                <span class="how__stage" aria-hidden="true"><img src="assets_web/bip-recool-2026-12-360.webp" alt="" class="how__bip" loading="lazy" decoding="async" srcset="assets_web/bip-recool-2026-12-360.webp 1x, assets_web/bip-recool-2026-12-720.webp 2x" /></span>
+                <span class="how__num">1</span>
+                <h3 class="how__name">Encuentra tu sitio</h3>
+                <p class="how__text">Busca por servicio o por zona, o mira en el mapa lo que tienes cerca.</p>
+              </li>
+              <li class="how__step">
+                <span class="how__stage" aria-hidden="true"><img src="assets_web/bip-pockets-2026-12-360.webp" alt="" class="how__bip" loading="lazy" decoding="async" srcset="assets_web/bip-pockets-2026-12-360.webp 1x, assets_web/bip-pockets-2026-12-720.webp 2x" /></span>
+                <span class="how__num">2</span>
+                <h3 class="how__name">Elige con quién</h3>
+                <p class="how__text">Tu profesional de siempre, o quien tenga hueco antes.</p>
+              </li>
+              <li class="how__step">
+                <span class="how__stage" aria-hidden="true"><img src="assets_web/bip-laughing-2026-12-360.webp" alt="" class="how__bip" loading="lazy" decoding="async" srcset="assets_web/bip-laughing-2026-12-360.webp 1x, assets_web/bip-laughing-2026-12-720.webp 2x" /></span>
+                <span class="how__num">3</span>
+                <h3 class="how__name">Elige hora, y listo</h3>
+                <p class="how__text">Ves los huecos libres de verdad y reservas sin llamar a nadie.</p>
+              </li>
+            </ol>
+
+            <a routerLink="/buscar" class="btn2 btn2--mint how__cta">
+              Buscar un sitio
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            </a>
+          </section>
+        }
+
         <!-- ══════════ CIUDADES ══════════ -->
         @if (desktop() && cities.length >= 2) {
           <section class="cities">
@@ -561,56 +619,45 @@
       </a>
     }
 
-    <section class="apps only-desk">
-      <article class="app-card app-card--client">
-        <div class="app-card__text">
-          <picture>
-            <source media="(prefers-color-scheme: light)" srcset="assets_web/bipsy-horizontal-carbon.webp" />
-            <img src="assets_web/bipsy-horizontal-mint.webp" alt="Bipsy" class="app-card__logo" width="108" height="30" loading="lazy" />
-          </picture>
-          <h3 class="app-card__title">Bipsy, también en tu móvil</h3>
-          <p class="app-card__lead">Reserva, cambia tu cita y recibe avisos estés donde estés.</p>
-          <div class="app-card__stores">
-            <a [href]="playStoreUrl" target="_blank" rel="noopener"
-               [comingSoon]="playStoreReady ? null : soon.googlePlay">
-              <img src="assets_apps/donwload_play_store.webp" alt="Consíguelo en Google Play" loading="lazy" />
-            </a>
+    <!-- Diseño 2: dos bloques de color de la marca, cada uno con su
+         personaje y su app. Bip (sudadera) con Bipsy; Mr. Bip (traje) con
+         Business. Las imágenes son transparentes (renders/web_v2). -->
+    <section class="apps2 only-desk">
+      <article class="apps2__card apps2__card--client blk-mint">
+        <div class="apps2__text">
+          <img src="assets_web/bipsy-horizontal-carbon.webp" alt="Bipsy" class="apps2__logo" width="115" height="32" loading="lazy" />
+          <h2 class="apps2__title">Bipsy, también <em>en tu móvil</em></h2>
+          <p class="apps2__lead">Reserva, cambia tu cita y recibe avisos estés donde estés.</p>
+          <div class="apps2__stores">
             <a [href]="appStoreUrl" target="_blank" rel="noopener"
                [comingSoon]="appStoreReady ? null : soon.appStore">
               <img src="assets_web/app-store.webp" alt="Descárgalo en el App Store" loading="lazy" />
             </a>
+            <a [href]="playStoreUrl" target="_blank" rel="noopener"
+               [comingSoon]="playStoreReady ? null : soon.googlePlay">
+              <img src="assets_apps/donwload_play_store.webp" alt="Consíguelo en Google Play" loading="lazy" />
+            </a>
           </div>
         </div>
-        <picture>
-          <source media="(prefers-color-scheme: light)" sizes="(max-width: 1180px) 58vw, 360px"
-                  srcset="assets_web/bipsy-light-2026-11-480.webp 480w, assets_web/bipsy-light-2026-11-960.webp 960w" />
-          <img src="assets_web/bipsy-dark-2026-11-480.webp" alt="" class="app-card__img" width="1414" height="1090" loading="lazy" decoding="async"
-               sizes="(max-width: 1180px) 58vw, 360px"
-               srcset="assets_web/bipsy-dark-2026-11-480.webp 480w, assets_web/bipsy-dark-2026-11-960.webp 960w" />
-        </picture>
+        <img src="assets_web/bip-phone-2026-12-560.webp" alt="" class="apps2__img" width="560" height="555"
+             srcset="assets_web/bip-phone-2026-12-560.webp 560w, assets_web/bip-phone-2026-12-1120.webp 1120w" sizes="340px"
+             loading="lazy" decoding="async" />
       </article>
 
-      <article class="app-card app-card--business business-promo-card">
-        <div class="app-card__text">
-          <picture>
-            <source media="(prefers-color-scheme: light)" srcset="assets_web/business-horizontal-light.webp" />
-            <img src="assets_web/business-horizontal-dark.webp" alt="Bipsy Business" class="app-card__logo" width="85" height="30" loading="lazy" />
-          </picture>
-          <span class="app-card__badge">Primer mes gratis</span>
-          <h3 class="app-card__title">¿Tienes un negocio?</h3>
-          <p class="app-card__lead">Gestiona tu agenda, tus clientes y tus cobros desde una sola app.</p>
-          <a [href]="businessInfoUrl" target="_blank" rel="noopener" class="app-card__cta">
+      <article class="apps2__card apps2__card--business blk-dark business-promo-card">
+        <div class="apps2__text">
+          <img src="assets_web/business-horizontal-dark.webp" alt="Bipsy Business" class="apps2__logo" width="85" height="30" loading="lazy" />
+          <span class="apps2__badge">Primer mes gratis</span>
+          <h2 class="apps2__title">¿Tienes <em>un negocio?</em></h2>
+          <p class="apps2__lead">Gestiona tu agenda, tus clientes y tus cobros desde una sola app.</p>
+          <a [href]="businessInfoUrl" target="_blank" rel="noopener" class="btn2 btn2--mint apps2__cta">
             Abre ya tu negocio
-            <span class="material-symbols-rounded">arrow_forward</span>
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
-        <picture>
-          <source media="(prefers-color-scheme: light)" sizes="(max-width: 1180px) 58vw, 360px"
-                  srcset="assets_web/bipsy-business-light-2026-11-480.webp 480w, assets_web/bipsy-business-light-2026-11-960.webp 960w" />
-          <img src="assets_web/bipsy-business-dark-2026-11-480.webp" alt="" class="app-card__img" width="1414" height="962" loading="lazy" decoding="async"
-               sizes="(max-width: 1180px) 58vw, 360px"
-               srcset="assets_web/bipsy-business-dark-2026-11-480.webp 480w, assets_web/bipsy-business-dark-2026-11-960.webp 960w" />
-        </picture>
+        <img src="assets_web/mrbip-phone-2026-12-560.webp" alt="" class="apps2__img" width="560" height="575"
+             srcset="assets_web/mrbip-phone-2026-12-560.webp 560w, assets_web/mrbip-phone-2026-12-1120.webp 1120w" sizes="340px"
+             loading="lazy" decoding="async" />
       </article>
     </section>
   </div>

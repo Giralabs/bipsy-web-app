@@ -107,3 +107,21 @@
   font-weight: 600;
   color: var(--clr-success);
 }
+
+/* ══════════ DISEÑO 2 ══════════
+   El encabezado de tramo a 12 px y en el color de acento; en escritorio, las
+   horas un poco más altas y con la sombra suave de la web en claro. */
+.sg__head { font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--clr-accent-ink); }
+.sg__done { font-size: .875rem; }
+
+@media (min-width: 1025px) {
+  .sg { gap: 28px; }
+  .sg__group { gap: 12px; }
+  .sg__grid { gap: 10px; }
+  .sg__slot { height: 52px; font-size: 1rem; box-shadow: var(--shadow-soft); }
+  .sg__slot:disabled { box-shadow: none; }
+  .sg__slot:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .sg__skel { height: 52px; }
+  .sg__wait { padding: 12px 12px 12px 18px; border-radius: 22px; }
+  .sg__wait-text { font-size: .9375rem; }
+}

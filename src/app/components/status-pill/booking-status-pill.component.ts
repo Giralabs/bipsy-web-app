@@ -41,6 +41,21 @@ import { CustomerBookingStatus } from '../../models/confirm.models';
     .pill__compact--mint { color: var(--clr-mint); }
     .pill__compact--warn { color: var(--clr-warn); }
     .pill__compact--danger { color: var(--clr-danger-text); }
+
+    /* Diseño 2: la pastilla con el texto a 12 px y un poco más de aire. */
+    .badge { padding: 5px 10px 5px 8px; font-size: 0.75rem; letter-spacing: 0.02em; }
+    .pill__icon { font-size: 14px; }
+
+    /* En claro, el ámbar y el rojo de la app como texto sobre su propio velo no
+       llegaban al AA (1,9:1 y 3:1): el mismo tono, oscurecido. El icono suelto
+       de la lista del móvil, a 3:1 por lo menos, que es lo que pide un
+       elemento gráfico. */
+    @media (prefers-color-scheme: light) {
+      .badge--warn { background: rgba(232, 182, 87, 0.24); color: #7A4F00; }
+      .badge--danger { background: rgba(230, 118, 118, 0.16); color: #B42318; }
+      .badge--mint { background: rgba(44, 122, 88, 0.12); color: #2C7A58; }
+      .pill__compact--warn { color: #B7791F; }
+    }
   `],
 })
 export class BookingStatusPillComponent {

@@ -4,11 +4,17 @@
     [heading]="heading"
     [lead]="lead"
   >
+    <!-- Las insignias oficiales de cada tienda, a la misma altura, como en la
+         portada y el pie: un botón propio con «App Store» no lo parecía. -->
     @if (appStore) {
-      <app-button statusActions variant="primary" icon="phone_iphone" [href]="appStore">App Store</app-button>
+      <a statusActions class="store-badge" [href]="appStore" target="_blank" rel="noopener">
+        <img src="assets_web/app-store.webp" alt="Descárgalo en el App Store" width="176" height="52" />
+      </a>
     }
     @if (googlePlay) {
-      <app-button statusActions variant="secondary" icon="android" [href]="googlePlay">Google Play</app-button>
+      <a statusActions class="store-badge" [href]="googlePlay" target="_blank" rel="noopener">
+        <img src="assets_apps/donwload_play_store.webp" alt="Consíguelo en Google Play" width="175" height="52" />
+      </a>
     }
   </app-status-page>
 } @else {

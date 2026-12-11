@@ -148,3 +148,19 @@
 @media (prefers-reduced-motion: reduce) {
   .wj__chev { transition: none; }
 }
+
+/* ══════════ DISEÑO 2 ══════════
+   Legibilidad: nada por debajo de 12 px y el aspa con su diana de 44. */
+.wj__header { font-size: .75rem; letter-spacing: .06em; }
+.wj__row-sub,
+.wj__fine { font-size: .8125rem; }
+.wj__close { width: 44px; height: 44px; }
+
+@media (min-width: 1025px) {
+  .wj__header { padding: 0 6px 8px; font-weight: 800; color: var(--clr-accent-ink); }
+  .wj__box { border-radius: 22px; }
+  .wj__row { min-height: 56px; padding: 12px 18px; }
+  .wj__row-title,
+  .wj__row-value,
+  .wj__notes { font-size: 1rem; }
+}

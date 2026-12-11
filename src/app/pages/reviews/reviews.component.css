@@ -168,3 +168,29 @@
   .rv__inner .phead { display: none; }
   .rv__segmented { max-width: none; margin: 8px 0 16px; }
 }
+
+/* ══════════ DISEÑO 2 ══════════
+   Tarjetas despegadas con la sombra suave, esquinas algo más redondas y
+   ninguna letra por debajo de 12 px. */
+.rv-card__date { font-size: 0.8125rem; }
+.rv-card__reply-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--clr-accent-ink); }
+.rv-counter { font-size: 0.75rem; }
+.rv-card__star--off { color: var(--clr-subtle); }
+
+@media (min-width: 1025px) {
+  .rv__inner { max-width: 1000px; }
+  .rv__segmented { margin: 36px 0 24px; max-width: 420px; }
+  .rv__list { gap: 20px; }
+
+  .rv-card { border-radius: var(--r-xl); box-shadow: var(--shadow-soft); }
+  .rv-card__top { padding: 20px 12px 18px 20px; gap: 14px; }
+  .rv-card__title { font-size: 1.0625rem; font-weight: 800; }
+  .rv-card__meta { font-size: 0.875rem; }
+  .rv-card__text { padding: 0 20px 20px; font-size: 1rem; }
+  .rv-card__foot { padding: 18px 20px; }
+  .rv-card__action { min-height: 56px; }
+  .rv-card__star { font-size: 18px; }
+  .rv__skeleton { height: 132px; border-radius: var(--r-xl); }
+
+  .rv-empty__bip { width: 180px; height: auto; margin-bottom: 4px; }
+}

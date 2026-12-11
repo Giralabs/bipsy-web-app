@@ -78,3 +78,18 @@
 .cl__skel-line { display: block; height: 12px; border-radius: 6px; max-width: 100%; }
 .cl__skel-line--name { width: 140px; height: 14px; }
 .cl__skel-line--preview { width: 220px; }
+
+/* Diseño 2: la hora y el globo de no leídos, a 12 px como mínimo. */
+.conv__when, .conv__badge { font-size: 0.75rem; }
+
+/* Escritorio: filas con más aire, esquinas de tarjeta y el nombre a 16. La
+   abierta lleva su sombra suave en claro para separarse del suelo. */
+@media (min-width: 1025px) {
+  .conv { gap: 14px; padding: 14px 12px; border-radius: 20px; }
+  .conv--active { box-shadow: var(--shadow-soft); }
+  .conv__name { font-size: 1rem; }
+  .conv__preview { font-size: 0.875rem; }
+  .conv__when { font-size: 0.8125rem; }
+  .conv__badge { min-width: 22px; height: 22px; }
+  .cl__skel { padding: 14px 12px; }
+}

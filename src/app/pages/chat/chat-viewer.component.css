@@ -115,3 +115,10 @@
 }
 
 .viewer__download .material-symbols-rounded { font-size: 20px; }
+
+/* Diseño 2 · escritorio: el botón de descargar a 52, como el resto de
+   pastillas, y el nombre del archivo a 16. */
+@media (min-width: 1025px) {
+  .viewer__download { height: 52px; padding: 0 26px; font-size: 1rem; }
+  .viewer__name { font-size: 1rem; }
+}

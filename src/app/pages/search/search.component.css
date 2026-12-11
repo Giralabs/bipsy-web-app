@@ -306,3 +306,122 @@
   .results-grid { gap: 32px 20px; }
   .results-skeleton { height: auto; aspect-ratio: 4 / 3.75; border-radius: var(--r-lg); }
 }
+/* ══════════ DISEÑO 2 — escritorio ══════════
+   La cabecera como las de la portada: titular grande de Bricolage, el
+   buscador y sus botones de 52 con la sombra suave, las categorías en
+   píldoras del mismo alto que las de Explorar y la rejilla con más aire. */
+@media (min-width: 1025px) {
+  .search-header,
+  .results-wrap { width: min(var(--page-w), 100% - 2 * var(--page-gutter)); }
+
+  .search-header { padding: 48px 0 8px; }
+
+  /* La cabecera, bloque menta como la de la portada y las demás páginas. Por
+     dentro manda el tema claro: buscador y botones blancos en los dos. */
+  .search-top {
+    gap: 40px;
+    margin-bottom: 28px;
+    min-height: 228px;
+    padding: 52px 48px 48px 56px;
+    border-radius: 40px;
+    background:
+      radial-gradient(60% 120% at 88% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+      linear-gradient(140deg, var(--brand-mint-3) 0%, var(--brand-mint) 50%, var(--brand-mint-2) 100%);
+    --clr-text: #1A2529;
+    --clr-text-2: #3D4B45;
+    --clr-text-3: #56625C;
+    --clr-surface: #FFFFFF;
+    --clr-surface-hover: #F0F3F1;
+    --clr-field: #F0F3F1;
+    --clr-border: #E1E6E3;
+    --clr-mint: #2E343B;
+    --clr-mint-text: #C0EED3;
+    --clr-mint-dim: rgba(46, 52, 59, 0.08);
+    --shadow-soft: 0 1px 2px rgba(26, 37, 41, .05), 0 12px 32px -14px rgba(26, 37, 41, .18);
+    color: var(--brand-ink);
+    color-scheme: light;
+  }
+  .search-top :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-mint), 0 0 0 5px var(--brand-ink) !important; }
+
+  .page-title {
+    font-size: var(--fs-display);
+    letter-spacing: var(--track-tight);
+    line-height: .98;
+  }
+
+  .page-sub { margin-top: 12px; font-size: var(--fs-lead); line-height: 1.5; }
+
+  .search-tools { flex-basis: 640px; gap: 10px; }
+
+  .search-bar {
+    height: 52px;
+    padding: 0 22px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .search-bar:focus-within { background: var(--clr-surface); box-shadow: var(--shadow-soft), 0 0 0 2px var(--clr-mint); }
+  .search-bar-input { font-size: 1rem; }
+  .search-clear { width: 32px; height: 32px; align-items: center; justify-content: center; }
+  .search-clear:hover { background: var(--clr-surface-hover); }
+
+  .tool-btn {
+    height: 52px;
+    padding: 0 22px 0 18px;
+    gap: 8px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .tool-btn__count { min-width: 20px; height: 20px; font-size: 0.75rem; }
+
+  /* Las categorías: píldoras de 48 con el icono en el acento, como Explorar. */
+  .chips-row { gap: 10px; padding: 4px 32px 12px 20px; }
+
+  .chips-row ::ng-deep .gipsi-chip {
+    height: 48px;
+    gap: 8px;
+    padding: 0 20px 0 16px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .chips-row ::ng-deep .gipsi-chip .chip-icon { font-size: 20px; color: var(--clr-accent-ink); }
+  .chips-row ::ng-deep .gipsi-chip--selected { box-shadow: none; }
+  .chips-row ::ng-deep .gipsi-chip--selected .chip-icon { color: inherit; }
+  .chips-row ::ng-deep .gipsi-chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+  .active-filters { gap: 10px; margin-top: 16px; }
+
+  .active-filter {
+    min-height: 40px;
+    padding: 0 12px 0 16px;
+    font-size: 0.875rem;
+  }
+
+  .active-filter__icon { font-size: 18px; }
+  .active-filter__x { font-size: 18px; }
+
+  .results-wrap { padding: 16px 0 0; }
+
+  .results-count {
+    margin-bottom: 20px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--clr-text-2);
+  }
+
+  .results-grid { grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 40px 24px; }
+  .results-more { margin-top: 48px; }
+
+  .results-layout--map { gap: 28px; }
+  .results-map { top: 104px; border-radius: 32px; box-shadow: var(--shadow-soft); }
+}
+
+/* Letra mínima de 12 px también en el móvil. */
+.active-filter { font-size: 0.8125rem; }
+.results-count { font-size: 0.875rem; }
+
+/* Sin resultados, en escritorio: Bip delante de su tienda. */
+.results-empty__bip { width: 200px; height: auto; margin-bottom: 8px; }

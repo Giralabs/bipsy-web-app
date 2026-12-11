@@ -101,7 +101,8 @@ const PHOTO_QUALITY = 0.8;
     ReportSheetComponent,
   ],
   templateUrl: './thread.component.html',
-  styleUrl: './thread.component.css',
+  // Diseño 2 en su propia hoja: la principal ya rozaba el presupuesto.
+  styleUrls: ['./thread.component.css', './thread.design2.css'],
 })
 export class ChatThreadComponent implements OnInit, OnDestroy, AfterViewChecked {
   private readonly chat = inject(ChatRepository);

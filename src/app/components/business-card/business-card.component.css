@@ -255,3 +255,27 @@
   .biz-card__flags { top: 12px; left: 12px; }
   .biz-card__rating { top: 12px; right: 12px; }
 }
+/* ══════════ DISEÑO 2 ══════════
+   La foto un poco más redonda, el nombre y la dirección más grandes y la
+   nota en una pastilla clara. En claro, la foto se despega con la sombra
+   suave de la web. */
+.biz-card__score { font-size: 0.8125rem; }
+.biz-card__count { font-size: 0.75rem; }
+.biz-card__new { font-size: 0.75rem; padding: 3px 10px; }
+.biz-card__loc { font-size: 0.8125rem; }
+
+@media (min-width: 1025px) {
+  .biz-card__photo { border-radius: 26px; box-shadow: var(--shadow-soft); }
+  .biz-card__foot { padding: 14px 4px 4px; }
+  .biz-card__name { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.01em; }
+  .biz-card__loc { margin-top: 4px; font-size: 0.875rem; }
+  .biz-card:hover .biz-card__name { color: var(--clr-accent-ink); }
+  .biz-card__flags { top: 14px; left: 14px; }
+  .biz-card__rating { top: 14px; right: 14px; padding: 5px 10px; }
+}
+
+/* El sello «Verificado por Bipsy» pegado al nombre: el nombre se corta con
+   puntos suspensivos, el sello no se corta nunca. */
+.biz-card__name { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.biz-card__name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.biz-card__seal { flex: none; }

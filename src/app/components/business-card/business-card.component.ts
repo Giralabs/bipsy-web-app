@@ -9,6 +9,7 @@ import { businessPath } from '../../shared/slug';
 import { fixImageUrl } from '../../shared/image-url';
 import { ImgFadeDirective } from '../../shared/img-fade.directive';
 import { BusinessPreviewService } from '../../core/business-preview.service';
+import { VerifiedBadgeComponent } from '../verified-badge/verified-badge.component';
 
 /**
  * Tarjeta de un negocio. Port de `_GlassHomeCard` (Explorar, app cliente).
@@ -26,7 +27,7 @@ import { BusinessPreviewService } from '../../core/business-preview.service';
 @Component({
   selector: 'app-business-card',
   standalone: true,
-  imports: [CommonModule, RouterLink, ImgFadeDirective],
+  imports: [CommonModule, RouterLink, ImgFadeDirective, VerifiedBadgeComponent],
   templateUrl: './business-card.component.html',
   styleUrl: './business-card.component.css'
 })

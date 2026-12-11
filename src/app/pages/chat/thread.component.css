@@ -531,8 +531,15 @@
 
 /* En escritorio el aviso no llega de borde a borde de la ventana: se queda
    en su columna con las esquinas de abajo. */
-.th-layout--split .closed { margin-bottom: 16px; border-radius: var(--r-md); box-shadow: none; }
-.th-layout--split .composer { padding-bottom: 16px; }
+/* Con los mismos 20 px a los lados que los mensajes de encima: pegado al filo
+   izquierdo de la columna y suelto por la derecha se veía descolocado. */
+.th-layout--split .closed {
+  margin: 4px 20px 16px;
+  padding: 14px 18px;
+  border-radius: var(--r-lg);
+  box-shadow: none;
+}
+.th-layout--split .composer { padding: 8px 20px 16px 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   .th__avatar, .attach-menu, .media--loading, .th__more-spinner, .doc__spinner { animation: none; }

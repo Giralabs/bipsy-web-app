@@ -88,3 +88,7 @@
   /* La flecha sobra cuando el texto ya ocupa toda la línea. */
   .promobar__arrow { display: none; }
 }
+
+/* Diseño 2: el texto a 14 px, legible. */
+.promobar__cta { font-size: 0.875rem; }
+.promobar__close { width: 32px; height: 32px; }

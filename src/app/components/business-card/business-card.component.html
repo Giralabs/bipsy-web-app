@@ -63,7 +63,12 @@
   <!-- Con la foto a sangre, el pie es lo único que separa el texto del canto. -->
   <div class="biz-card__foot">
     <div class="biz-card__text">
-      <h3 class="biz-card__name">{{ business.name }}</h3>
+      <h3 class="biz-card__name">
+        <span class="biz-card__name-text">{{ business.name }}</span>
+        @if (business.verified) {
+          <app-verified-badge class="biz-card__seal" [size]="17" />
+        }
+      </h3>
       <div class="biz-card__loc">
         <span class="material-symbols-rounded biz-card__pin">location_on</span>
         <span class="biz-card__loc-text">{{ locationDisplay }}</span>

@@ -111,6 +111,50 @@
   --clr-chip-sel-shadow: none;
   --clr-chip-sel-bg-hover: var(--clr-mint-hover);
   --clr-chip-sel-shadow-hover: none;
+
+  /* ════════ DISEÑO 2 (diciembre de 2026) ════════
+     La web deja de ser una pila de tarjetas grises iguales: los mismos colores
+     de la app, pero usados a bloques (un menta, un carbón) y con una escala de
+     letra más grande. Todo lo de aquí abajo es nuevo y no toca a la app. */
+
+  /* Colores de marca FIJOS, iguales en los dos temas: los bloques de color
+     son de la marca, no del tema (un bloque menta es menta de día y de noche). */
+  --brand-mint:   #C0EED3;   /* GipsiColors.primary */
+  --brand-mint-2: #A0E3BD;   /* el final de primaryGradient */
+  --brand-mint-3: #D4F7E3;   /* el principio de primaryGradient */
+  --brand-forest: #44544B;
+  --brand-green:  #2C7A58;   /* el verde de texto sobre menta (5,1:1) */
+  --brand-carbon: #2E343B;
+  --brand-ink:    #1A2529;   /* lightTextHigh: el texto sobre menta */
+
+  /* Bloque oscuro: en claro es el carbón de la marca; en oscuro, un escalón
+     por DEBAJO del suelo, para que no se confunda con una tarjeta. */
+  --blk-dark:      #1B1F23;
+  --blk-dark-2:    #262B30;
+  --blk-dark-line: rgba(255, 255, 255, 0.08);
+
+  /* Texto de acento sobre el suelo: menta en oscuro, verde en claro. */
+  --clr-accent-ink: #C0EED3;
+
+  /* Elevación: en oscuro la da la luz (la tarjeta es más clara que el suelo);
+     en claro, además, una sombra corta y una larga muy suaves. */
+  --shadow-soft: none;
+  --shadow-lift: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+  --ring-soft: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  /* Medidas de página. */
+  --page-w: 1280px;
+  --page-gutter: 32px;
+  --section-gap: clamp(64px, 7vw, 104px);
+
+  /* Escala de letra de la web (Bricolage para titulares). */
+  --fs-hero:    clamp(3.25rem, 6.2vw, 5.75rem);
+  --fs-display: clamp(2.25rem, 4vw, 3.5rem);
+  --fs-section: clamp(1.75rem, 2.6vw, 2.375rem);
+  --fs-lead:    1.125rem;
+  --fs-body:    1rem;
+  --fs-small:   0.875rem;
+  --track-tight: -0.035em;
 }
 
 @media (prefers-color-scheme: light) {
@@ -147,6 +191,15 @@
     --clr-mint-dim:   rgba(46, 52, 59, 0.08);
     --clr-mint-glow:  rgba(46, 52, 59, 0.15);
     --clr-mint-text:  #C0EED3;
+
+    /* Diseño 2 */
+    --blk-dark:      #2E343B;
+    --blk-dark-2:    #3A4148;
+    --blk-dark-line: rgba(255, 255, 255, 0.1);
+    --clr-accent-ink: #2C7A58;
+    --shadow-soft: 0 1px 2px rgba(26, 37, 41, 0.05), 0 12px 32px -14px rgba(26, 37, 41, 0.14);
+    --shadow-lift: 0 30px 70px -30px rgba(26, 37, 41, 0.35);
+    --ring-soft: inset 0 0 0 1px rgba(26, 37, 41, 0.06);
   }
 }
 
@@ -272,6 +325,16 @@ select:focus-visible {
 .img-placeholder > .material-symbols-rounded {
   font-size: clamp(20px, 32cqmin, 72px);
   font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+}
+
+/* En escritorio, el hueco en un menta suave con el icono en menta. Lleno,
+   tres citas sin foto en «Mis citas» eran tres bloques de color gritando más
+   que el texto de al lado; en el móvil, más pequeños, se quedan como la app. */
+@media (min-width: 1025px) {
+  .img-placeholder {
+    background: color-mix(in srgb, var(--clr-mint) 16%, var(--clr-surface));
+    color: var(--clr-mint);
+  }
 }
 
 /* ── Material Symbols Rounded (Matches Flutter Icons) ── */
@@ -1372,4 +1435,225 @@ a.stat:hover { background: var(--clr-subtle); }
 .tile--on {
   background: var(--clr-mint);
   color: var(--clr-mint-text);
+}
+
+/* ============================================================
+   DISEÑO 2 — capa global (diciembre de 2026)
+   Va al final a propósito: afina las piezas comunes de arriba sin
+   reescribirlas, y se puede leer de una vez qué cambió.
+   Reglas: colores de la app (menta, carbón, bosque), Bricolage en
+   titulares, nada de texto por debajo de 12 px, superficies con una
+   sombra muy suave en claro y, en escritorio, bloques de color.
+   ============================================================ */
+
+/* Letra un punto más grande en todo lo que es lectura. */
+.t-body    { font-size: 0.9375rem; }
+.t-caption { font-size: 0.8125rem; }
+
+/* Superficies: en claro, la tarjeta blanca se despega con una sombra corta
+   y suave, no solo por ser blanca sobre casi blanco. En oscuro no cambia. */
+.surface-card,
+.glass-card,
+.side-card,
+.form-group__box { box-shadow: var(--shadow-soft); }
+
+/* Botones de toda la web: píldora de 48, que es el objetivo táctil cómodo y
+   el mismo alto en todas las páginas. */
+.btn-mint,
+.btn-ghost { height: 48px; border-radius: var(--r-pill); font-size: 0.9375rem; padding: 0 24px; }
+.btn-ghost { box-shadow: var(--shadow-soft); }
+
+.chip { font-size: 0.875rem; padding: 10px 18px; }
+
+/* Cabecera de las páginas de la app (Mis citas, Favoritos, Reseñas…). */
+@media (min-width: 1025px) {
+  .page__inner {
+    width: min(var(--page-w), 100% - 2 * var(--page-gutter));
+    padding: 48px 0 var(--section-gap);
+  }
+
+  /* La cabecera es un bloque menta, el mismo de la portada: así Mis citas,
+     Favoritos o Ajustes se ven de la misma web que el hero y no una página
+     blanca con un título. */
+  .phead {
+    position: relative;
+    overflow: hidden;
+    align-items: flex-end;
+    min-height: 228px;
+    padding: 52px 56px 48px;
+    border-radius: 40px;
+    background:
+      radial-gradient(60% 120% at 88% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+      linear-gradient(140deg, var(--brand-mint-3) 0%, var(--brand-mint) 50%, var(--brand-mint-2) 100%);
+    --clr-text: #1A2529;
+    --clr-text-2: #3D4B45;
+    --clr-text-3: #56625C;
+    --clr-surface: #FFFFFF;
+    --clr-surface-hover: #F0F3F1;
+    --clr-border: #E1E6E3;
+    --clr-field: #F0F3F1;
+    --clr-mint: #2E343B;
+    --clr-mint-hover: #44544B;
+    --clr-mint-text: #C0EED3;
+    --clr-mint-dim: rgba(46, 52, 59, 0.08);
+    --clr-accent-ink: #2C7A58;
+    color: var(--brand-ink);
+    color-scheme: light;
+  }
+  .phead :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-mint), 0 0 0 5px var(--brand-ink) !important; }
+  .phead__eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--clr-accent-ink);
+  }
+  .phead__title {
+    margin-top: 8px;
+    font-size: var(--fs-display);
+    letter-spacing: var(--track-tight);
+    line-height: 0.98;
+  }
+  .phead__sub { margin-top: 14px; font-size: var(--fs-lead); line-height: 1.5; }
+  .phead__actions { margin-top: 24px; }
+}
+
+/* Estado vacío: más presencia, el título en Bricolage grande. */
+.empty-state { padding: 72px 32px; gap: 10px; }
+.empty-state h3 { font-size: 1.5rem; letter-spacing: -0.03em; }
+.empty-state p { font-size: 0.9375rem; }
+
+/* Formularios: un punto más de letra en ayudas y errores. */
+.form-group__footer,
+.form-group__error,
+.flow__error { font-size: 0.8125rem; }
+.flow__title { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: var(--track-tight); }
+.flow__subtitle { font-size: 0.9375rem; }
+
+/* Las hojas: el título un poco mayor y el texto legible. */
+.sheet__title { font-size: 1.375rem; letter-spacing: -0.02em; }
+.sheet__sub { font-size: 0.875rem; }
+
+/* Cuadros de categoría del móvil: la etiqueta de 10 px no se leía. */
+.tile__label { font-size: 0.6875rem; }
+
+/* ── Piezas nuevas que comparten la portada y las páginas ── */
+
+/* Antetítulo: en mayúsculas pequeñas y en el color de acento. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-accent-ink);
+}
+
+.eyebrow .material-symbols-rounded { font-size: 18px; }
+
+/* Titular de sección. */
+.sec-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-section);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: var(--track-tight);
+  color: var(--clr-text);
+}
+
+.sec-sub {
+  margin-top: 10px;
+  max-width: 58ch;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--clr-text-2);
+}
+
+/* Botón de la web nueva. `--dark` es el carbón de la marca en los dos temas
+   (sobre menta); `--mint` el menta de la marca (sobre carbón). */
+.btn2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 26px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--clr-mint);
+  color: var(--clr-mint-text);
+  font-family: var(--ff);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+
+.btn2:hover { background: var(--clr-mint-hover); }
+.btn2:active { transform: scale(.97); }
+.btn2 .material-symbols-rounded { font-size: 20px; transition: transform var(--dur-2) var(--ease-out); }
+.btn2:hover .material-symbols-rounded:last-child { transform: translateX(2px); }
+
+.btn2--dark { background: var(--brand-ink); color: var(--brand-mint); }
+.btn2--dark:hover { background: var(--brand-carbon); }
+.btn2--mint { background: var(--brand-mint); color: var(--brand-ink); }
+.btn2--mint:hover { background: var(--brand-mint-3); }
+.btn2--soft { background: var(--clr-surface); color: var(--clr-text); box-shadow: var(--shadow-soft); }
+.btn2--soft:hover { background: var(--clr-surface-hover); }
+.btn2--line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn2--line:hover { background: rgba(127, 127, 127, 0.12); }
+
+/* Sobre un bloque de marca el anillo de foco va en el color del texto. */
+.blk-mint :focus-visible { box-shadow: 0 0 0 3px var(--brand-mint), 0 0 0 5px var(--brand-ink) !important; outline: none; }
+.blk-dark :focus-visible { box-shadow: 0 0 0 3px var(--blk-dark), 0 0 0 5px var(--brand-mint) !important; outline: none; }
+
+/* Bloques de color de marca: iguales en los dos temas. */
+.blk-mint {
+  background: linear-gradient(140deg, var(--brand-mint-3) 0%, var(--brand-mint) 45%, var(--brand-mint-2) 100%);
+  color: var(--brand-ink);
+}
+
+.blk-dark {
+  background: var(--blk-dark);
+  color: #F5F7F6;
+}
+
+/* Marco de móvil para capturas reales de la app: la web dibuja el teléfono y
+   la captura va dentro, así se puede cambiar de tamaño sin otro render. */
+.device {
+  position: relative;
+  aspect-ratio: 945 / 2048;
+  /* En píxeles y no en %: un relleno en % se mide con el ancho del PADRE,
+     y en un escenario ancho el marco salía de tres dedos. */
+  padding: var(--device-pad, 10px);
+  border-radius: 15% / 7%;
+  background: #23272B;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), var(--shadow-lift);
+}
+
+.device__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12.5% / 5.8%;
+  overflow: hidden;
+  background: #ECEEED;
+}
+
+.device__screen img { display: block; width: 100%; height: auto; }
+
+.device__island {
+  position: absolute;
+  top: 2.2%;
+  left: 50%;
+  width: 28%;
+  height: 3.6%;
+  border-radius: 999px;
+  background: #0B0C0D;
+  transform: translateX(-50%);
 }

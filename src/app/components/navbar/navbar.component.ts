@@ -15,7 +15,7 @@ import { BUSINESS_URL } from '../../data/site.data';
  * Pasado esto la barra enseña el suyo: así nunca hay dos a la vez ni
  * ninguno.
  */
-const HERO_SEARCH_BOTTOM = 520;
+const HERO_SEARCH_BOTTOM = 640;
 
 /** Páginas de flujo, sin buscador en la barra. */
 const NO_SEARCH = /^\/(acceder|crear-cuenta|recuperar|soporte|negocio\/[^/]+\/reservar|citas\/[^/]+\/cambiar)$/;
@@ -47,6 +47,15 @@ export class NavbarComponent implements OnInit {
   private pastHero = false;
   /** Página con buscador propio o de flujo: la barra no enseña el suyo. */
   private onSearch = false;
+
+  /**
+   * En lo alto de la portada la barra es transparente sobre el menta del
+   * hero, que es menta en los dos temas: logotipo carbón y texto oscuro. Al
+   * bajar recupera su fondo.
+   */
+  get overHero(): boolean {
+    return this.onHome && !this.scrolled;
+  }
 
   get showSearch(): boolean {
     return !this.onSearch && (!this.onHome || this.pastHero);

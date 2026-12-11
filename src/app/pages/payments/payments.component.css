@@ -96,3 +96,16 @@
 .pay__element { margin: 20px 0 4px; min-height: 220px; }
 
 @media (max-width: 640px) { .pay__inner { padding: 12px 16px 96px; } }
+
+/* ══════════ DISEÑO 2 ══════════
+   Los enlaces de cada tarjeta, a 14 px y con su anillo de foco. En escritorio,
+   el titular grande de la web y los bloques con la sombra suave. */
+.pay__link { font-size: 0.875rem; min-height: 32px; }
+.pay__link:focus-visible { outline: none; border-radius: var(--r-xs); box-shadow: var(--focus-ring); }
+
+@media (min-width: 1025px) {
+  .pay__inner { max-width: 760px; padding-top: 56px; }
+  .pay__heading { font-size: var(--fs-display); line-height: 0.98; letter-spacing: var(--track-tight); }
+  .pay__sub { margin-top: 14px; margin-bottom: 32px; font-size: var(--fs-lead); }
+  .pay__addrow { min-height: 56px; }
+}

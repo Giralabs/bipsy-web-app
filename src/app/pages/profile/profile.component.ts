@@ -171,7 +171,7 @@ const FAQ: { q: string; a: string }[] = [
   templateUrl: './profile.component.html',
   // Las piezas comunes (tarjetas, filas, interruptor) viven en profile-shared.css
   // porque también las usan los apartados hijos.
-  styleUrls: ['./profile-shared.css', './profile.component.css', './profile-mobile.css', './profile-guest.css'],
+  styleUrls: ['./profile-shared.css', './profile.component.css', './profile-mobile.css', './profile-guest.css', './profile-design2.css'],
 })
 export class ProfileComponent implements OnInit, OnDestroy {
   private readonly session = inject(SessionService);

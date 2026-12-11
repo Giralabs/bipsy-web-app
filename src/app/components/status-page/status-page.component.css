@@ -153,3 +153,87 @@
 @media (prefers-reduced-motion: reduce) {
   .status__mascot { animation: none; }
 }
+
+/* ══════════ DISEÑO 2 ══════════
+   Letra legible en el móvil (nada por debajo de 14 px salvo la nota) y, en
+   escritorio, una página de verdad: el texto grande a la izquierda y Bip en
+   un bloque menta de la marca a la derecha, como el hero de la portada. */
+.status__text { display: contents; }
+
+.status__eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-accent-ink);
+}
+
+.status__title { letter-spacing: var(--track-tight); }
+.status__lead { font-size: 1rem; }
+.status__note { font-size: 0.875rem; }
+
+@media (min-width: 1025px) {
+  .status { min-height: 0; padding: 24px 0 0; }
+  :host(.status-page--full) .status { padding: 40px 0 48px; }
+  :host(.status-page--full) .status__body { padding-top: 32px; }
+
+  .status__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 72px;
+    width: min(var(--page-w), 100% - 2 * var(--page-gutter));
+    max-width: none;
+    text-align: left;
+  }
+
+  .status__text {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 8px;
+  }
+
+  /* Bip, en su bloque menta: la columna derecha. */
+  .status__art {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    height: 560px;
+    margin: 0;
+    border-radius: 44px;
+    overflow: hidden;
+    background: linear-gradient(140deg, var(--brand-mint-3) 0%, var(--brand-mint) 45%, var(--brand-mint-2) 100%);
+  }
+
+  .status__disc {
+    width: 78%;
+    bottom: auto;
+    top: 50%;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+    transform: translate(-50%, -50%);
+  }
+
+  .status__mascot { bottom: 0; height: 470px; filter: drop-shadow(0 24px 30px rgba(26, 37, 41, 0.22)); }
+  .status__mascot--rig { width: 470px; height: 470px; bottom: 10px; }
+
+  .status__eyebrow { margin-bottom: 16px; }
+  .status__title { font-size: var(--fs-display); line-height: 0.98; }
+  .status__lead { margin-top: 18px; max-width: 44ch; font-size: var(--fs-lead); }
+  .status__extra { margin-top: 28px; }
+  .status__actions { justify-content: flex-start; gap: 12px; margin-top: 36px; }
+  .status__note { margin-top: 28px; max-width: 52ch; font-size: 0.9375rem; }
+
+  /* La marca, arriba a la izquierda, a ras del texto, en la página sola. */
+  :host(.status-page--full) .status__brand {
+    align-self: flex-start;
+    margin-left: max(var(--page-gutter), calc((100% - var(--page-w)) / 2 + 8px));
+  }
+}
+/* Las insignias oficiales de las tiendas (Descargar): sin fondo propio, con el
+   anillo de foco a su medida. */
+.status__actions ::ng-deep .store-badge { display: inline-flex; border-radius: 10px; }
+.status__actions ::ng-deep .store-badge img { display: block; width: auto; height: 52px; }
+.status__actions ::ng-deep .store-badge:focus-visible { outline: none; box-shadow: var(--focus-ring); }

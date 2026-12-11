@@ -69,3 +69,10 @@
 @media (prefers-reduced-motion: reduce) {
   .consent { animation: none; }
 }
+
+/* Diseño 2: el texto a 14 px y, en escritorio, la tarjeta con el radio y la
+   sombra de las demás piezas que flotan. */
+.consent__text { font-size: 0.875rem; }
+@media (min-width: 1025px) {
+  .consent { width: 360px; padding: 20px; border-radius: var(--r-xl); right: 24px; bottom: 24px; }
+}

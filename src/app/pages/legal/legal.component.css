@@ -327,3 +327,69 @@
   .legal-inner { padding: 32px 0 72px; }
   .legal-title { font-size: 1.9rem; }
 }
+
+/* ══════════ DISEÑO 2 ══════════
+   Un documento para leer: 17 px, 68 caracteres por línea y titulares de
+   apartado en Bricolage, con aire entre uno y otro. Nada por debajo de
+   12 px, ni siquiera en la barra lateral. */
+.legal-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-display);
+  line-height: 1;
+  letter-spacing: var(--track-tight);
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+
+.legal-subtitle { max-width: 60ch; font-size: var(--fs-lead); }
+.legal-updated { font-size: 0.875rem; }
+.legal-draft p { font-size: 0.9375rem; }
+
+.legal-section { margin-bottom: 44px; }
+
+.legal-section h2 {
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.legal-section p,
+.legal-section li {
+  /* «ch» mide el cero, más ancho que la letra media: en esta fuente 68ch
+     daban unas 100 letras por línea. 38em son unas 70. */
+  max-width: 38em;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--clr-text-2);
+}
+
+.legal-section p { margin-bottom: 14px; }
+.legal-section li::before { background: var(--clr-accent-ink); top: .7em; }
+
+.legal-side__title,
+.legal-footer-title,
+.legal-toc-title { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; color: var(--clr-accent-ink); }
+
+.legal-side__link { font-size: 0.9375rem; padding: 10px 14px; border-radius: var(--r-pill); }
+.legal-side__link--on,
+.legal-side__link--on:hover { box-shadow: var(--shadow-soft); }
+.legal-side__anchor { font-size: 0.875rem; }
+.legal-side__anchor:hover { color: var(--clr-accent-ink); }
+.legal-toc a { font-size: 1rem; }
+.legal-toc a:hover,
+.legal-cross-link { color: var(--clr-accent-ink); }
+.legal-cross-link { font-size: 1rem; min-height: 32px; }
+
+@media (min-width: 1001px) {
+  .legal-layout {
+    width: min(var(--page-w), 100% - 2 * var(--page-gutter));
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 80px;
+  }
+
+  .legal-inner { max-width: 820px; padding: 56px 0 var(--section-gap); }
+}
+.legal-side__group:not(.legal-side__toc) > .legal-side__title { padding-left: 14px; }

@@ -451,3 +451,78 @@
 
 .m__actions { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
 .m__review { gap: 8px; }
+
+/* ══════════ DISEÑO 2 · ESCRITORIO ══════════
+   La cita como una ficha de verdad: el servicio en grande, tarjetas con su
+   sombra suave en claro, acciones de 52 y ningún texto por debajo de 12 px. */
+@media (min-width: 1025px) {
+  .bd__title {
+    margin-top: 24px;
+    font-size: var(--fs-display);
+    letter-spacing: var(--track-tight);
+    line-height: 1.02;
+  }
+
+  .head {
+    margin-top: 24px;
+    padding: 22px 26px;
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+  }
+  .head:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .head__name { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
+  .head__addr { font-size: 0.9375rem; }
+  .head:hover .head__go { color: var(--clr-accent-ink); }
+
+  .bd__layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; margin-top: 40px; }
+  .bd__main { gap: 20px; }
+
+  .tiles { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .tile-info { padding: 22px; border-radius: 24px; box-shadow: var(--shadow-soft); }
+  .tile-info__icon { color: var(--clr-accent-ink); }
+  .tile-info__label { font-size: 0.75rem; letter-spacing: .08em; color: var(--clr-text-2); }
+  .tile-info__value { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+  .tile-info__sub { font-size: 0.875rem; }
+
+  .block { padding: 28px; border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .block--danger { box-shadow: inset 3px 0 0 var(--clr-danger), var(--shadow-soft); }
+  .block__title { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
+  .block__head + *, .block__title + * { margin-top: 18px; }
+  .block__link { min-height: 44px; font-size: 0.875rem; }
+  .block__text { font-size: 1rem; }
+
+  .where__actions { gap: 10px; }
+  .where__actions .pill-btn { height: 48px; padding: 0 20px; font-size: 0.9375rem; }
+
+  .facts__row { padding: 14px 0; }
+  .facts dt { font-size: 0.9375rem; }
+  .facts dd { font-size: 1rem; }
+
+  .bd__review-reply strong { font-size: 0.8125rem; }
+
+  .ask { padding: 24px 28px; border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .ask:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .ask__text { font-size: 0.9375rem; }
+  .ask__text strong { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
+  .ask__go { height: 48px; padding: 0 22px; font-size: 0.9375rem; }
+
+  /* Acciones: pastillas de 52, como los botones de la portada nueva. */
+  .acts { gap: 10px; margin-top: 18px; }
+  .act {
+    min-height: 52px;
+    padding: 12px 20px;
+    border-radius: var(--r-pill);
+    font-size: 1rem;
+  }
+  .act:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .act small { font-size: 0.8125rem; }
+  .act--primary small { opacity: .85; }
+
+  .bd__pay-note, .bd__fee { font-size: 0.8125rem; }
+  .bd__fee .material-symbols-rounded { font-size: 18px; }
+}
+
+/* En claro, el ámbar del aviso de cancelar tarde como texto no llegaba al AA. */
+@media (prefers-color-scheme: light) {
+  .bd__fee--warn { color: #8A5A00; }
+}

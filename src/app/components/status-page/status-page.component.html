@@ -19,18 +19,22 @@
       }
     </div>
 
-    @if (eyebrow) {
-      <p class="status__eyebrow">{{ eyebrow }}</p>
-    }
-    <h1 class="status__title">{{ heading }}</h1>
-    @if (lead) {
-      <p class="status__lead">{{ lead }}</p>
-    }
+    <!-- El texto, junto. En escritorio va a la izquierda de Bip; en el móvil
+         (display: contents) es como si no estuviera.-->
+    <div class="status__text">
+      @if (eyebrow) {
+        <p class="status__eyebrow">{{ eyebrow }}</p>
+      }
+      <h1 class="status__title">{{ heading }}</h1>
+      @if (lead) {
+        <p class="status__lead">{{ lead }}</p>
+      }
 
-    <div class="status__extra"><ng-content></ng-content></div>
+      <div class="status__extra"><ng-content></ng-content></div>
 
-    <div class="status__actions"><ng-content select="[statusActions]"></ng-content></div>
+      <div class="status__actions"><ng-content select="[statusActions]"></ng-content></div>
 
-    <p class="status__note"><ng-content select="[statusNote]"></ng-content></p>
+      <p class="status__note"><ng-content select="[statusNote]"></ng-content></p>
+    </div>
   </div>
 </section>

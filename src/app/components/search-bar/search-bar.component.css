@@ -422,53 +422,39 @@
 
 
 /* ══════════════════════════════════════════
-   VARIANTE HERO
-   La misma barra, con el tamaño y el cristal que tenía el buscador de la
-   portada: es lo primero que se ve al entrar y compite con un titular de
-   2,5 rem, así que a 68 px de alto y con el filo menta.
+   VARIANTE HERO — diseño 2
+   Blanca y grande sobre el menta de la portada (los colores los fija el
+   propio hero, que declara el tema claro dentro). El botón dice «Buscar».
    ══════════════════════════════════════════ */
 
 .sbar--hero {
-  width: min(640px, 100%);
-  /* A ras del titular: `justify-self: center` es de la rejilla del header y
-     aquí solo la empujaba hacia dentro. */
+  width: min(700px, 100%);
   justify-self: start;
   margin-left: 0;
-  height: 72px;
-  /* 8 alrededor: con 4-6 el gris del campo activo iba casi pegado al filo
-     de la barra y se veía apretado. */
+  height: 80px;
   padding: 8px;
-  background: rgba(255, 255, 255, .06);
-  box-shadow:
-    inset 0 0 0 1.2px rgba(185, 235, 208, .25),
-    0 12px 40px rgba(0, 0, 0, .25);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  gap: 4px;
   transition: box-shadow .2s ease;
 }
 
-.sbar--hero:focus-within {
-  box-shadow:
-    inset 0 0 0 1.2px var(--clr-mint),
-    0 12px 40px rgba(0, 0, 0, .3),
-    0 0 0 3px var(--clr-mint-dim);
-}
-
-/* 14 y no 18: con el relleno de la barra, el texto del primer campo caía
-   48 px a la derecha del titular y la columna se veía torcida. */
-.sbar--hero .sbar__field { padding: 8px 18px; }
-.sbar--hero { gap: 4px; }
-.sbar--hero .sbar__label { font-size: 0.6875rem; }
+.sbar--hero .sbar__field { padding: 10px 20px; }
+.sbar--hero .sbar__label { font-size: 0.75rem; letter-spacing: 0.06em; color: var(--clr-text-2); }
 .sbar--hero .sbar__value,
-.sbar--hero .sbar__input { font-size: 0.9375rem; }
-.sbar--hero .sbar__sep { height: 30px; }
+.sbar--hero .sbar__input { font-size: 1rem; }
+.sbar--hero .sbar__sep { height: 32px; }
 
 .sbar--hero .sbar__go {
-  width: 52px;
-  height: 52px;
+  width: auto;
+  height: 64px;
+  gap: 8px;
+  padding: 0 26px 0 22px;
+  border-radius: var(--r-pill);
+  font-family: var(--ff);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.sbar--hero .sbar__go .material-symbols-rounded { font-size: 24px; }
+.sbar--hero .sbar__go .material-symbols-rounded { font-size: 22px; }
 
 /* En estrecho la barra del hero no cabe en una línea: se apila, que es lo que
    hace cualquier buscador de viajes en móvil. */
@@ -483,3 +469,16 @@
   .sbar--hero .sbar__sep { display: none; }
   .sbar--hero .sbar__go { width: 100%; border-radius: var(--r-pill); }
 }
+
+/* Diseño 2: los rótulos de la barra pequeña, a 12 px como mínimo. */
+.sbar__label { font-size: 0.75rem; letter-spacing: 0.04em; }
+.sbar__value,
+.sbar__input { font-size: 0.875rem; }
+.pop { border-radius: var(--r-xl); padding: 18px; }
+.pop__geo strong { font-size: 0.9375rem; }
+.pop__geo small { font-size: 0.8125rem; }
+.pop__or,
+.pop__section { font-size: 0.75rem; }
+.cal__weekdays span { font-size: 0.75rem; }
+.cal__day { font-size: 0.875rem; }
+.cal__slot { font-size: 0.875rem; }

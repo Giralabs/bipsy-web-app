@@ -97,7 +97,7 @@
               @if (categoryName) {
                 <p class="head__cat">{{ categoryName }}</p>
               }
-              <h1 class="head__title">{{ business.name }}</h1>
+              <h1 class="head__title">{{ business.name }}@if (business.verified) {&nbsp;<app-verified-badge class="head__seal" [size]="null" />}</h1>
             </div>
           </div>
 

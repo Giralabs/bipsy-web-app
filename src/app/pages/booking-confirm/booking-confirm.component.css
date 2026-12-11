@@ -52,3 +52,13 @@
 
 .bc__skeleton { height: 220px; margin-top: 24px; }
 .bc__skeleton--short { height: 72px; }
+
+/* ══════════ DISEÑO 2: escritorio ══════════ */
+@media (min-width: 1025px) {
+  .bc__value { padding: 16px 0; font-size: 1rem; }
+  .bc__text { padding: 18px 22px; font-size: .9375rem; line-height: 1.6; }
+  .bc__check { min-height: 56px; padding: 18px 22px; align-items: center; font-size: 1rem; }
+  .bc__check input { margin-top: 0; width: 22px; height: 22px; }
+  .bc__card-note { margin-top: 20px; font-size: .875rem; }
+  .bc__skeleton { border-radius: 28px; }
+}

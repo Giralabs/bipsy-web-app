@@ -1,18 +1,32 @@
 :host { display: block; }
 
-/* El pie es la única superficie que va a sangre: cierra la página. Se separa
-   por un filo, no por un cambio de color, para no competir con las tarjetas. */
+/* Diseño 2: el pie es un bloque oscuro de la marca, igual en los dos temas,
+   con las esquinas de arriba redondas. Cierra la página con el mismo carbón
+   que «Así funciona» y la tarjeta de Business. Sus colores son fijos: no
+   siguen al tema porque el fondo tampoco lo hace. */
 .footer {
-  margin-top: 64px;
-  padding: 56px 0 28px;
-  box-shadow: inset 0 0.5px 0 var(--clr-border);
+  --ft-text: #F5F7F6;
+  --ft-text-2: rgba(245, 247, 246, 0.74);
+  --ft-text-3: rgba(245, 247, 246, 0.6);
+  --ft-line: rgba(255, 255, 255, 0.1);
+
+  margin-top: var(--section-gap);
+  padding: 72px 0 32px;
+  border-radius: 44px 44px 0 0;
+  background: var(--blk-dark);
+  color: var(--ft-text);
+}
+
+.footer :focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--blk-dark), 0 0 0 5px var(--brand-mint);
 }
 
 .footer__inner {
-  width: min(1240px, 100% - 48px);
+  width: min(var(--page-w), 100% - 2 * var(--page-gutter));
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
   gap: 40px;
   align-items: start;
 }
@@ -20,30 +34,30 @@
 /* ── Marca ── */
 .footer__brand { max-width: 380px; }
 
-.footer__logo { height: 30px; width: auto; display: block; object-fit: contain; }
+.footer__logo { height: 34px; width: auto; display: block; object-fit: contain; }
 
 .footer__claim {
-  margin-top: 14px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--clr-text-2);
+  margin-top: 18px;
+  font-family: var(--ff-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ft-text);
 }
 
-.footer__stores { margin-top: 20px; display: flex; gap: 10px; }
+.footer__stores { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
 
-.footer__store { display: block; height: 38px; transition: opacity .2s ease; }
-.footer__store:hover { opacity: .8; }
+.footer__store { display: block; height: 42px; border-radius: 8px; transition: opacity var(--dur-2) var(--ease-out); }
+.footer__store:hover { opacity: .85; }
 .footer__store img { height: 100%; width: auto; display: block; }
 
-/* ── Redes ──
-   Botón redondo con el relleno de las píldoras sobre el suelo: `--clr-subtle`
-   y no la tarjeta, que en claro es blanco sobre casi blanco. */
-.footer__socials { margin-top: 16px; display: flex; gap: 10px; }
+/* ── Redes ── */
+.footer__socials { margin-top: 20px; display: flex; gap: 10px; }
 
 .footer__social {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -51,61 +65,59 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  background: var(--clr-subtle);
-  color: var(--clr-text-2);
-  transition: background-color .2s ease, color .2s ease, transform .12s ease;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ft-text);
+  transition: background-color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out);
 }
 
-.footer__social:hover { color: var(--clr-text); }
+.footer__social:hover { background: rgba(255, 255, 255, 0.16); }
 .footer__social:active { transform: scale(.94); }
-.footer__social svg { width: 18px; height: 18px; fill: currentColor; }
+.footer__social svg { width: 19px; height: 19px; fill: currentColor; }
 
 /* ── Columnas de enlaces ── */
-.footer__col { display: flex; flex-direction: column; gap: 10px; }
+.footer__col { display: flex; flex-direction: column; gap: 12px; }
 
 .footer__title {
-  margin-bottom: 4px;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--clr-text-3);
+  color: var(--brand-mint);
 }
 
-.footer__col a {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--clr-text-2);
-  text-decoration: none;
-  transition: color .2s ease;
+.footer__col a,
+.footer__cookies {
   width: fit-content;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ft-text-2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-radius: 4px;
+  transition: color var(--dur-2) var(--ease-out);
 }
 
-.footer__col a:hover { color: var(--clr-text); }
+.footer__col a:hover,
+.footer__cookies:hover { color: var(--ft-text); text-decoration: underline; text-underline-offset: 3px; }
 
-/* El correo es largo y rompe la rejilla si no se le deja cortar. */
-.footer__col a { overflow-wrap: anywhere; }
-
-/* «Configurar cookies» is a button (it opens the notice, it goes nowhere)
-   dressed as one more link of its column. */
+/* «Configurar cookies» es un botón (abre el aviso, no lleva a ningún sitio)
+   vestido de un enlace más de su columna. */
 .footer__cookies {
   padding: 0;
   border: 0;
   background: none;
-  font: 500 0.875rem var(--ff);
-  color: var(--clr-text-2);
+  font-family: var(--ff);
   text-align: left;
   cursor: pointer;
 }
 
-.footer__cookies:hover { color: var(--clr-text); }
-
 /* ── Quién está detrás ── */
 .footer__bottom {
-  width: min(1240px, 100% - 48px);
-  margin: 40px auto 0;
+  width: min(var(--page-w), 100% - 2 * var(--page-gutter));
+  margin: 56px auto 0;
   padding-top: 24px;
-  box-shadow: inset 0 0.5px 0 var(--clr-border);
+  box-shadow: inset 0 1px 0 var(--ft-line);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -118,22 +130,22 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--clr-text-3);
-  transition: color .2s ease;
+  color: var(--ft-text-3);
+  transition: color var(--dur-2) var(--ease-out);
 }
 
-.footer__by:hover { color: var(--clr-text-2); }
+.footer__by:hover { color: var(--ft-text); }
 
-/* El logotipo de Giralabs, más pequeño que el de Bipsy: aquí la marca del
-   producto manda y la de la casa acompaña. */
+/* El logotipo de Giralabs, más pequeño que el de Bipsy: aquí manda la marca
+   del producto y la de la casa acompaña. */
 .footer__by-logo { height: 20px; width: auto; display: block; object-fit: contain; }
 
 .footer__legalline {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--clr-text-3);
+  color: var(--ft-text-3);
 }
 
 @media (max-width: 1100px) {
@@ -142,7 +154,7 @@
 }
 
 @media (max-width: 560px) {
-  .footer { margin-top: 48px; padding: 40px 0 24px; }
+  .footer { padding: 48px 0 24px; border-radius: 32px 32px 0 0; }
   .footer__inner,
   .footer__bottom { width: calc(100% - 32px); }
   .footer__inner { grid-template-columns: 1fr; }

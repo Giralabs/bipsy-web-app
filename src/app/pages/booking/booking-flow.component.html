@@ -328,7 +328,7 @@
             }
           </div>
           <div class="bfa__body">
-            <p class="bfa__biz">{{ business.name }}</p>
+            <p class="bfa__biz">{{ business.name }}@if (business.verified) {&nbsp;<app-verified-badge [size]="null" />}</p>
             @if (business.address || business.city) {
               <p class="bfa__addr">
                 {{ business.address }}@if (business.address && business.city) {, }{{ business.city }}

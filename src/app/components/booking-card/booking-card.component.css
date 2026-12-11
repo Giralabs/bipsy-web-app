@@ -158,3 +158,41 @@
   .bk-card__rebook-label { display: inline; }
   .bk-card__rebook .material-symbols-rounded { font-size: 18px; }
 }
+
+/* ══════════ DISEÑO 2 ══════════
+   La tarjeta se despega con la sombra suave en claro; en escritorio, la foto
+   con su propio canto redondo dentro de la tarjeta, el servicio en Bricolage
+   y «Repetir» del alto táctil cómodo. Ninguna letra por debajo de 12 px. */
+.bk-card { box-shadow: var(--shadow-soft); }
+.bk-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.bk-card__business { font-size: 0.875rem; }
+.bk-card__awaiting { font-size: 0.8125rem; }
+
+@media (prefers-color-scheme: light) {
+  /* El ámbar de la app como texto sobre blanco no llega al AA. */
+  .bk-card__awaiting { color: #8A5A00; }
+}
+
+@media (min-width: 1025px) {
+  .bk-card { --bk-h: 128px; border-radius: 26px; }
+  .bk-card:hover { background: var(--clr-surface); box-shadow: var(--shadow-soft), 0 0 0 2px var(--clr-border); }
+
+  .bk-card__photo {
+    flex-basis: calc(var(--bk-h) - 20px);
+    width: calc(var(--bk-h) - 20px);
+    height: calc(var(--bk-h) - 20px);
+    margin: 10px 0 10px 10px;
+    border-radius: 18px;
+  }
+
+  .bk-card__info { padding: 16px 16px 16px 20px; }
+  .bk-card__service { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  .bk-card:hover .bk-card__service { color: var(--clr-accent-ink); }
+  .bk-card__business { margin-top: 3px; font-size: 0.9375rem; }
+  .bk-card__when { margin-top: 10px; font-size: 0.9375rem; }
+  .bk-card__aside { padding: 18px 20px 18px 0; }
+  .bk-card__price { font-size: 1.125rem; }
+
+  .bk-card__rebook { height: 44px; padding: 0 18px 0 14px; font-size: 0.875rem; }
+  .bk-card__rebook:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+}

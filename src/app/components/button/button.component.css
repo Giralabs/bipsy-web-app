@@ -140,3 +140,19 @@
 }
 
 .btn-icon--trailing { order: 2; }
+
+/* ══════════ DISEÑO 2 ══════════
+   Letra un punto más grande en los tamaños pequeños (nada por debajo de
+   14 px en un botón) y el anillo de foco de toda la web. En escritorio la
+   forma es la píldora de la web nueva; en el móvil se queda el radio de la
+   app (28). */
+.bipsy-btn--small { font-size: 0.875rem; }
+.bipsy-btn--medium { font-size: 0.9375rem; }
+
+.bipsy-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+@media (min-width: 1025px) {
+  .bipsy-btn { border-radius: var(--r-pill); }
+  .bipsy-btn--large { height: 56px; font-size: 1rem; }
+  .bipsy-btn--secondary:not(.bipsy-btn--on-card) { box-shadow: var(--shadow-soft); }
+}

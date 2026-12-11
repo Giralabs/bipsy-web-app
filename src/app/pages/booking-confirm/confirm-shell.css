@@ -180,3 +180,51 @@
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
+
+/* ══════════ DISEÑO 2 (diciembre de 2026) ══════════
+   El móvil sigue siendo la pantalla de la app: solo sube la letra fina. En
+   escritorio, el mismo lenguaje que la portada y la ficha: título grande y
+   apretado, antetítulo en el verde de acento y tarjetas con sombra suave. */
+.cf__fineprint { font-size: .8125rem; }
+
+@media (min-width: 1025px) {
+  .cf { padding: 56px var(--page-gutter) var(--section-gap); }
+  .cf__inner { max-width: 1120px; }
+
+  .cf__head { margin-bottom: 40px; }
+  .cf__head .flow__back { margin-bottom: 24px; }
+
+  .cf__eyebrow {
+    margin-bottom: 12px;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--clr-accent-ink);
+  }
+
+  .cf__title {
+    font-size: var(--fs-display);
+    letter-spacing: var(--track-tight);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .cf__grid { grid-template-columns: minmax(0, 1fr) 384px; gap: 64px; }
+  .cf__side { top: 112px; }
+
+  /* Las listas agrupadas de la columna, como tarjetas de la ficha. */
+  .cf .form-group__box { border-radius: 28px; box-shadow: var(--shadow-soft); }
+
+  .cf__actions { margin-top: 36px; }
+  .cf__actions > * { min-width: 240px; }
+  .cf__fineprint { margin-top: 20px; font-size: .875rem; line-height: 1.55; }
+
+  .cf__card { border-radius: 32px; box-shadow: var(--shadow-soft); }
+  .cf__card-head { padding: 26px 26px 20px; }
+  .cf__card-service { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; }
+  .cf__card-business { margin-top: 6px; font-size: .9375rem; }
+  .cf__card-list { padding: 6px 26px 12px; }
+  .cf__card-row { padding: 14px 0; }
+  .cf__card-row dt,
+  .cf__card-row dd { font-size: .9375rem; }
+}

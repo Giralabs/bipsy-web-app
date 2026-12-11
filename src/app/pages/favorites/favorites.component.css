@@ -42,3 +42,29 @@
   .fav__empty { flex-direction: column; align-items: flex-start; gap: 12px; }
   .fav__empty-text { flex: none; width: 100%; }
 }
+
+/* ══════════ DISEÑO 2 ══════════
+   La rejilla con el aire de Buscar, el vacío como una tarjeta con sombra
+   suave y «Te pueden gustar» con titular de sección. */
+.fav__empty-text p { font-size: 0.9375rem; }
+
+@media (min-width: 1025px) {
+  .fav__grid { grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 40px 24px; margin-top: 40px; }
+  .fav__skeleton { height: auto; aspect-ratio: 4 / 3.75; }
+
+  .fav__empty {
+    gap: 24px;
+    margin-top: 40px;
+    padding: 28px 32px;
+    border-radius: 32px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .fav__heart { font-size: 52px; color: var(--clr-accent-ink); }
+  .fav__empty-text h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .fav__empty-text p { margin-top: 6px; font-size: 1rem; line-height: 1.5; }
+
+  .fav__suggest { margin-top: 72px; }
+  .fav__suggest-title { font-size: 1.875rem; font-weight: 800; letter-spacing: var(--track-tight); }
+  .fav__suggest .fav__grid { margin-top: 24px; }
+}

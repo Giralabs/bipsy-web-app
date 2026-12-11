@@ -71,3 +71,18 @@
   .inbox { padding: 20px 12px 24px; }
   .inbox__state { padding-top: 48px; }
 }
+
+/* ══════════ DISEÑO 2 · ESCRITORIO ══════════
+   El título con la escala de las demás páginas y el hueco de la derecha con
+   Bip en su mesa: es lo primero que se ve sin conversación abierta. */
+@media (min-width: 1025px) {
+  .inbox--split .inbox__top { padding: 32px 8px 16px; }
+  .inbox--split .inbox__heading { font-size: 2rem; letter-spacing: var(--track-tight); line-height: 1.05; }
+  .inbox__sub { margin-top: 0; font-size: 1rem; }
+
+  .inbox__pane .empty-state { max-width: 420px; }
+  .inbox__pane .empty-state h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+  .inbox__pane .empty-state p { font-size: 1rem; line-height: 1.55; }
+}
+
+.inbox__bip { width: 200px; height: auto; margin-bottom: 8px; }

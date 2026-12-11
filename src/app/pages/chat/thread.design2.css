@@ -1,0 +1,71 @@
+/* ══════════ DISEÑO 2 · HILO ══════════
+   Va después de thread.component.css y la pisa donde hace falta.
+
+   En todas las anchuras: ningún texto por debajo de 12 px. Las fechas, los
+   avisos y la hora de las burbujas estaban a 11 y costaban de leer. */
+.day span,
+.system span,
+.booking__text small,
+.media--placeholder small,
+.doc__text small,
+.meta,
+.meta__retry { font-size: 0.75rem; }
+
+/* La hora un poco más ancha a 12 px: el hueco que la deja al final de la
+   línea crece lo mismo. */
+.bubble__spacer { width: 48px; }
+.bubble__spacer--mine { width: 70px; }
+.bubble__spacer--failed { width: 104px; }
+
+/* ══ Escritorio ══
+   El chat de la web con la misma piel que el resto: título grande, cabecera
+   con aire, burbujas más redondas y un compositor de 52 como los botones. */
+@media (min-width: 1025px) {
+  .th-side__title {
+    padding: 32px 8px 16px;
+    font-size: 2rem;
+    letter-spacing: var(--track-tight);
+    line-height: 1.05;
+  }
+
+  .th__head { min-height: 76px; padding: 12px 16px 12px 8px; }
+  .th-layout--split .th__head { padding-left: 20px; }
+  .th__names strong { font-size: 1.0625rem; font-weight: 800; }
+  .th__handler { font-size: 0.8125rem; }
+
+  .th__scroll { padding: 16px 28px; }
+
+  .bubble-row { padding: 5px 0; }
+  .bubble { max-width: 70%; border-radius: 22px; }
+  .bubble__body { padding: 10px 16px; }
+  .bubble__text { font-size: 1rem; line-height: 1.45; }
+  .meta--inline { right: 16px; bottom: 11px; }
+
+  .day span { padding: 6px 14px; font-size: 0.8125rem; }
+  .system span { padding: 6px 14px; font-size: 0.8125rem; }
+
+  .bubble__action { min-height: 44px; border-radius: var(--r-pill); font-size: 0.875rem; }
+
+  /* El compositor: campo y botones al mismo alto, 52. */
+  .th-layout--split .composer { gap: 10px; padding: 12px 28px 20px 20px; }
+  .composer__btn { width: 52px; height: 52px; }
+  .composer__btn .material-symbols-rounded { font-size: 24px; }
+  .composer__field {
+    min-height: 52px;
+    padding: 15px 20px;
+    border-radius: 26px;
+    box-shadow: var(--shadow-soft);
+  }
+  .composer__field:focus-visible { box-shadow: var(--ring-soft), var(--shadow-soft); }
+
+  .attach-menu { min-width: 240px; padding: 8px; border-radius: 20px; }
+  .attach-menu__item { min-height: 48px; border-radius: 14px; }
+
+  .th-layout--split .closed {
+    margin: 4px 28px 20px;
+    padding: 16px 20px;
+    border-radius: 20px;
+    font-size: 0.9375rem;
+    box-shadow: var(--shadow-soft);
+  }
+}

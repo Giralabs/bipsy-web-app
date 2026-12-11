@@ -1,0 +1,246 @@
+/* Ficha de un negocio, diseño 2 (diciembre de 2026).
+   Va después de business-detail.component.css y solo cambia el escritorio,
+   salvo unos puntos de letra en el móvil para que nada baje de 12 px.
+
+   La idea: la portada grande y redonda como el hero de la portada, el logo
+   del negocio montado sobre su borde, el nombre con el tamaño de un titular
+   y, al lado, una tarjeta de reserva con la cabecera en menta de la marca. */
+
+/* ── Móvil: solo legibilidad ── */
+.service__meta,
+.service__place,
+.review__date { font-size: .8125rem; }
+.service__meta .material-symbols-rounded,
+.service__place .material-symbols-rounded { font-size: 14px; }
+.review__reply strong { font-size: .75rem; }
+.policy__group { font-size: .75rem; }
+
+@media (min-width: 1025px) {
+  /* ══════════ PORTADA ══════════ */
+  .hero { width: min(var(--page-w), 100% - 2 * var(--page-gutter)); margin-top: 16px; }
+
+  .cover {
+    max-height: 480px;
+    border-radius: 40px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Sin foto: una franja menta de la marca, no un bloque gris. */
+  .cover--empty {
+    height: 220px;
+    background: linear-gradient(140deg, var(--brand-mint-3) 0%, var(--brand-mint) 45%, var(--brand-mint-2) 100%);
+  }
+  .cover--empty .img-placeholder { background: transparent; color: var(--brand-forest); }
+
+  .cover__bar { top: 32px; width: min(var(--page-w), 100% - 2 * var(--page-gutter)); padding: 0 12px; }
+  .cover__btn { width: 48px; height: 48px; }
+  .cover__btn .material-symbols-rounded { font-size: 22px; }
+  .cover__btn:focus-visible { box-shadow: 0 0 0 3px rgba(0, 0, 0, .5), 0 0 0 5px #fff; }
+
+  /* ══════════ CUERPO ══════════ */
+  .detail__body {
+    width: min(var(--page-w), 100% - 2 * var(--page-gutter));
+    padding: 0 0 var(--section-gap);
+    grid-template-columns: minmax(0, 1fr) 384px;
+    gap: 64px;
+  }
+
+  /* El logo va debajo de la portada, al lado del nombre. Montado sobre el
+     borde chocaba con la esquina redondeada y parecía que se pisaban. */
+  .head { padding-top: 36px; }
+  .head__name { align-items: center; gap: 24px; }
+  .head__logo {
+    width: 104px;
+    height: 104px;
+    box-shadow: 0 0 0 1px var(--clr-border), var(--shadow-soft);
+  }
+
+  .head__cat {
+    margin-bottom: 8px;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--clr-accent-ink);
+  }
+
+  .head__title {
+    font-size: var(--fs-display);
+    letter-spacing: var(--track-tight);
+    line-height: .98;
+    padding-bottom: 4px;
+  }
+
+  .head__meta { margin-top: 18px; gap: 14px; font-size: 1rem; }
+  .rating { font-size: 1.0625rem; }
+  .rating__star { font-size: 22px; }
+  .rating__count { font-size: 1rem; }
+  .head__loc .material-symbols-rounded { font-size: 18px; }
+  .head__loc--link { color: var(--clr-accent-ink); font-weight: 600; }
+  .head__loc--link:hover .head__loc-text { text-decoration: underline; text-underline-offset: 3px; }
+
+  .head__desc { margin-top: 20px; font-size: 1.125rem; line-height: 1.6; }
+
+  .social { margin-top: 20px; gap: 10px; }
+  .social__btn { width: 44px; height: 44px; color: var(--clr-accent-ink); box-shadow: var(--shadow-soft); }
+
+  /* ══════════ SECCIONES ══════════ */
+  .sec { margin-top: 56px; padding-top: 48px; border-top-color: var(--clr-border); }
+  .sec + .sec { margin-top: 56px; }
+
+  .sec__title {
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: var(--track-tight);
+    line-height: 1.05;
+  }
+
+  .sec__empty { padding: 40px 24px; border-radius: 28px; background: var(--clr-surface); box-shadow: var(--shadow-soft); margin-top: 20px; font-size: .9375rem; }
+
+  .sec__more {
+    height: 48px;
+    margin-top: 8px;
+    padding: 0 22px;
+    border-radius: var(--r-pill);
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    box-shadow: var(--shadow-soft);
+  }
+  .sec__more:hover:not(:disabled) { background: var(--clr-surface-hover); }
+
+  .gallery { margin-top: 24px; gap: 12px; }
+  .gallery__item { border-radius: 22px; }
+  .gallery__item:focus-visible { box-shadow: var(--focus-ring); outline: none; }
+
+  /* ── Servicios: una carta en su tarjeta, con filos entre filas ── */
+  .services {
+    margin-top: 24px;
+    padding: 8px;
+    border-radius: 32px;
+    background: var(--clr-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .service {
+    min-height: 92px;
+    padding: 0 12px 0 16px;
+    border-radius: 24px;
+    box-shadow: none;
+  }
+
+  /* El filo entre filas, recto y con margen: una sombra interior se curvaba
+     con las esquinas de la fila. Se esconde junto a la fila señalada. */
+  .services li { position: relative; }
+  .services li + li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: var(--clr-border);
+  }
+  .services li:hover::before,
+  .services li:hover + li::before,
+  .services li:focus-within::before,
+  .services li:focus-within + li::before { opacity: 0; }
+  .service:hover,
+  .service:focus-visible { background: var(--clr-surface-hover); box-shadow: none; }
+  .service:focus-visible { box-shadow: inset 0 0 0 2px var(--clr-mint); outline: none; }
+
+  .service__thumb { flex-basis: 68px; width: 68px; height: 68px; margin: 12px 0; border-radius: 18px; }
+  .service__info { padding: 18px 16px; gap: 6px; }
+  .service__name { font-size: 1.0625rem; font-weight: 700; }
+  .service__desc { font-size: .875rem; line-height: 1.5; }
+  .service__meta { gap: 6px; font-size: .875rem; }
+  .service__price { margin-left: 10px; font-size: 1rem; font-weight: 800; color: var(--clr-text); }
+
+  .service__go-label {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px;
+    background: var(--clr-field);
+    font-size: .875rem;
+  }
+
+  .service:hover .service__go-label,
+  .service:focus-visible .service__go-label { background: var(--clr-mint); color: var(--clr-mint-text); }
+
+  /* ── Valoraciones ── */
+  .reviews { margin-top: 24px; column-gap: 20px; }
+  .review { margin-bottom: 20px; border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .review__body { padding: 22px; }
+  .review__avatar { width: 44px; height: 44px; }
+  .review__who strong { font-size: 1rem; font-weight: 700; }
+  .review__star { font-size: 16px; }
+  .review__text { margin-top: 14px; font-size: 1rem; line-height: 1.6; }
+  .review__reply { padding: 18px 22px; }
+  .review__reply p { font-size: .9375rem; }
+  .rating--md { font-size: 1rem; }
+  .rating--md .rating__star { font-size: 20px; }
+
+  /* ── Políticas ── */
+  .policy__group { margin-top: 20px; font-size: .8125rem; letter-spacing: .08em; color: var(--clr-accent-ink); }
+  .policy__list { margin-top: 10px; gap: 8px; }
+  .policy__list li { font-size: 1rem; }
+
+  /* ══════════ TARJETA DE RESERVA ══════════ */
+  .detail__aside { top: 104px; margin-top: 32px; }
+
+  .side { border-radius: 32px; box-shadow: var(--shadow-soft); }
+
+  /* La cabecera de la tarjeta, en el menta de la marca y con el tema claro
+     dentro: el botón sale carbón en los dos temas. */
+  .side__book {
+    padding: 28px 28px 26px;
+    background: linear-gradient(140deg, var(--brand-mint-3) 0%, var(--brand-mint) 55%, var(--brand-mint-2) 100%);
+    color: var(--brand-ink);
+    --clr-text: #1A2529;
+    --clr-text-2: #33413B;
+    --clr-text-3: #4A5751;
+    --clr-surface: #FFFFFF;
+    --clr-surface-hover: #F0F3F1;
+    --clr-mint: #1A2529;
+    --clr-mint-hover: #2E343B;
+    --clr-mint-text: #C0EED3;
+    --clr-border: rgba(26, 37, 41, .12);
+  }
+
+  .side__book :focus-visible { box-shadow: 0 0 0 3px var(--brand-mint), 0 0 0 5px var(--brand-ink); outline: none; }
+
+  .side__eyebrow { font-size: .8125rem; font-weight: 800; letter-spacing: .08em; color: var(--brand-green); }
+
+  .side__lead {
+    margin: 10px 0 22px;
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    color: var(--brand-ink);
+  }
+
+  .side__note { margin-top: 18px; font-size: .875rem; color: #33413B; }
+  .side__note .material-symbols-rounded { color: var(--brand-forest); }
+
+  .side__group { padding: 10px 14px; }
+  .side__hours { padding: 24px 28px 28px; }
+  .side__title { font-family: var(--ff-display); font-size: 1.125rem; font-weight: 800; letter-spacing: -.01em; }
+  .side__title .material-symbols-rounded { color: var(--clr-accent-ink); }
+
+  .side-action { min-height: 56px; padding: 10px 14px; border-radius: 18px; font-size: 1rem; }
+  .side-action:focus-visible { box-shadow: inset 0 0 0 2px var(--clr-mint); outline: none; }
+  .side-action__icon { color: var(--clr-accent-ink); }
+  .side-action__label small { font-size: .875rem; }
+  .side-action__value { font-size: .9375rem; }
+
+  .schedule { gap: 12px; }
+  .schedule__row { font-size: .9375rem; }
+  .schedule__row em { color: var(--clr-accent-ink); font-weight: 700; }
+
+  /* ── Esqueleto con las mismas medidas ── */
+  .detail-skeleton__cover,
+  .detail-skeleton__body { width: min(var(--page-w), 100% - 2 * var(--page-gutter)); }
+  .detail-skeleton__cover { max-height: 480px; border-radius: 40px; margin-top: 16px; }
+  .detail-skeleton__body { grid-template-columns: 1fr 384px; gap: 64px; }
+  .detail-skeleton__aside { border-radius: 32px; }
+}

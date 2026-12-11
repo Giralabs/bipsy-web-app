@@ -80,7 +80,7 @@ const freshPager = (): RowPager => ({ page: 0, hasMore: false, loading: false })
     ComingSoonDirective,
   ],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css', './home-blocks.css']
+  styleUrls: ['./home.component.css', './home-blocks.css', './home-design2.css']
 })
 export class HomeComponent implements OnInit {
   // Los badges de las tiendas, del mismo sitio que la tira de descarga.

@@ -2,7 +2,7 @@
 
 .grp__header {
   padding: 0 6px 8px;
-  font-size: 0.6875rem;   /* labelSmall: 11 px */
+  font-size: 0.75rem;     /* labelSmall en la app (11); en la web, 12 como mínimo */
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;

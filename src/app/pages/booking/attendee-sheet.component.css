@@ -50,3 +50,13 @@
 
 /* Dentro de la hoja el bloque del formulario también va en relleno de campo. */
 .form-group__box { background: var(--clr-field); }
+
+/* ══════════ DISEÑO 2 ══════════
+   Ningún texto por debajo de 12 px. */
+.at__foot { font-size: .8125rem; }
+
+@media (min-width: 1025px) {
+  .at__box { border-radius: 22px; }
+  .at__row { min-height: 56px; padding: 14px 18px; font-size: 1rem; }
+  .at__foot { padding: 12px 6px 0; font-size: .875rem; }
+}

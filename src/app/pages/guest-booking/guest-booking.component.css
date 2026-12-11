@@ -73,3 +73,30 @@
   font-weight: 700;
   color: var(--clr-text);
 }
+
+/* ══════════ DISEÑO 2 (diciembre de 2026) ══════════
+   Sigue estrecha y centrada (llega desde un correo), pero con el título de la
+   casa, la letra fina más legible y la cita en una tarjeta con sombra suave. */
+.gb__lead--quiet { font-size: .875rem; color: var(--clr-text-2); }
+.gb__note { font-size: .875rem; color: var(--clr-text-2); }
+.gb__title { font-size: 1.75rem; letter-spacing: -.03em; line-height: 1.12; text-wrap: balance; }
+
+@media (min-width: 1025px) {
+  .gb { padding: 80px var(--page-gutter) var(--section-gap); }
+  .gb__inner { max-width: 560px; }
+  .gb__icon { font-size: 72px; margin-bottom: 20px; color: var(--clr-accent-ink); }
+  .gb__icon--off { color: var(--clr-danger); }
+  .gb__icon--wait,
+  .gb__icon--past { color: var(--clr-text-3); }
+  .gb__title { margin-bottom: 14px; font-size: clamp(2.25rem, 3.4vw, 2.75rem); letter-spacing: var(--track-tight); line-height: 1.05; }
+  .gb__lead { margin-bottom: 36px; max-width: 40ch; font-size: 1.0625rem; }
+  .gb__fee { margin-bottom: 32px; max-width: 44ch; padding: 18px 22px; border-radius: 22px; font-size: .9375rem; }
+
+  .gb__card { border-radius: 28px; box-shadow: var(--shadow-soft); }
+  .gb__row { padding: 16px 22px; font-size: .9375rem; }
+  .gb__row--total strong { font-family: var(--ff-display); font-size: 1.375rem; letter-spacing: -.02em; }
+  .gb__note { margin-top: 20px; max-width: 44ch; }
+
+  .gb__pick { margin-bottom: 32px; }
+  .gb__pick-title { margin-bottom: 16px; font-size: 1.125rem; font-weight: 800; }
+}
